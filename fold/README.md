@@ -23,7 +23,7 @@ Fold processes files on your device. The quick editor accepts JPEG, PNG and WebP
 Use Node 20+ and install the alpha in your project. The Node codec has no runtime dependencies.
 
 ```sh
-npm install silkglass-fold@alpha
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-fold-0.1.0-alpha.3.tgz
 ```
 
 Save a plain PNG as `cover.png` in your project and run the following in a CommonJS file.

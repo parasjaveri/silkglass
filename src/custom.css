@@ -19,7 +19,8 @@
 #targets button{border-radius:10px;padding:8px;flex:1}
 #targets button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #21160f15}
 #setup{line-height:1.4;margin:12px 0}
-#setup a{text-decoration:underline}
+#setup a,#setup button{text-decoration:underline;text-underline-offset:2px}
+#setup textarea{width:100%}
 #snippet{display:block;width:100%;resize:vertical;min-height:64px;padding:12px;border:0;background:#251f19;color:#ffeacf;border-radius:12px;font:12px/1.5 ui-monospace,monospace;letter-spacing:0;white-space:pre}
 #copyStatus{display:block;min-height:19px;text-align:center;margin-top:5px;font-size:13px}
 .bottom{margin-top:16px}

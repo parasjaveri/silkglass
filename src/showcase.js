@@ -76,7 +76,17 @@ function code(){
     a.onclick=e=>{e.preventDefault();saveFile(source(),id+'.js','text/javascript')};
     setup.replaceChildren('Save ',a,' beside your HTML, then paste the code in the body.');
   }else{
-    setup.textContent='Run npm install silkglass, then save this component as a .jsx file.';
+    const install=document.createElement('button');
+    install.type='button';install.textContent='Copy install command';
+    const command='npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.0.tgz';
+    install.onclick=async()=>{
+      try{await navigator.clipboard.writeText(command);$('#copyStatus').textContent='Install command copied.'}
+      catch{
+        const field=document.createElement('textarea');field.readOnly=true;field.value=command;
+        field.setAttribute('aria-label','Install command');setup.append(field);field.focus();field.select();
+      }
+    };
+    setup.replaceChildren(install,' for Silkglass 1.4.0 from GitHub Pages. Run it, then save the component as a .jsx file.');
   }
   if(!selected)setup.append(' Style your page with data-scheme.');
 }

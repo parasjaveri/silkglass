@@ -4,13 +4,14 @@ Drag the sun into night. Slide a glass highlight across your navigation. Draw a 
 
 [**Try the components**](https://parasjaveri.github.io/silkglass/) · [**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**npm**](https://www.npmjs.com/package/silkglass)
 
-Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. For a plain HTML project, you can also use the command line.
+Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. For the CLI and all three components, install the exact 1.4.0 build from GitHub Pages. Older npm versions lack these components.
 
 ```sh
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.0.tgz
 npx silkglass add eclipse --dir demo
 ```
 
-Open `demo/eclipse.html`. Keep the script and its MIT notice when you move it into your project. For React, run `npm install silkglass` and `npx silkglass add eclipse --react --dir components`. Choose `--next` for a Next.js client component. Existing files are never overwritten.
+Open `demo/eclipse.html`. Keep the script and its MIT notice when you move it into your project. For React, use the same install command and run `npx silkglass add eclipse --react --dir components`. Choose `--next` for a Next.js client component. Existing files are never overwritten.
 
 | Component | Install name | What to connect |
 | --- | --- | --- |
