@@ -82,3 +82,54 @@ footer a{min-height:44px;min-width:0}
 @media(max-width:380px){nav{gap:11px;padding:1px 10px}nav a{font-size:13px}nav svg{display:none}.actions{font-size:14px;gap:11px}.primary{padding-inline:14px;gap:7px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media print{canvas,header,#motion,.actions,.skip,.up{display:none}.hero{min-height:0;padding:36px 0}.section{padding:24px 0;break-inside:avoid}h1{font-size:48px}}
+
+/* The content decides which landmarks and actions the page needs. */
+.brief .hero{min-height:100svh}
+.intro,.entry>div,.section>*{min-width:0}
+.entry>div{width:100%}
+.entry img{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 22px}
+body[data-tone=cobalt]{--accent:#214dcc}
+body[data-tone=ember]{--accent:#b5320c}
+body[data-tone=iris]{--accent:#6923bc}
+.section a:hover h3,nav a:hover,.actions a:not(.primary):hover{color:var(--accent,var(--ink))}
+.journal{background:#fcfbf7;--content:min(87%,860px);--ink:#1a1917}
+.journal .hero,.gallery .hero{min-height:0;padding:clamp(80px,7.5vw,132px) 0 clamp(58px,6vw,108px);text-align:left}
+.journal .intro,.gallery .intro{width:var(--content)}
+.journal h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.062em}
+.journal.book h1{font-style:italic}
+.journal .intro p,.gallery .intro p{margin:22px 0 0;max-width:42ch}
+.journal canvas,.gallery canvas{mask-image:linear-gradient(90deg,transparent 33%,#0002 65%,#0009)}
+.journal .section{display:block;padding:clamp(36px,5vw,70px) 0}
+.journal h2,.gallery h2{font:540 17px/1.35 Inter,Arial,sans-serif!important;letter-spacing:-.02em!important;margin-bottom:30px;color:var(--accent,#585952)}
+.journal .entry{padding:32px 0}
+.journal .entry h3{font-size:clamp(28px,3.6vw,42px);line-height:1.15}
+.journal :is(.entry p,.about){font:400 clamp(19px,1.6vw,23px)/1.62 Georgia,serif;letter-spacing:-.012em;color:#3a3936;max-width:62ch}
+.journal .entry img{border-radius:6px}
+.gallery .intro{display:flex;align-items:baseline;justify-content:space-between;gap:5%}
+.gallery h1{font-size:clamp(50px,7.4vw,119px);line-height:.99;max-width:64%}
+.gallery .intro p{font-size:clamp(19px,1.6vw,24px);max-width:32ch;flex:1}
+.gallery #work{display:block;padding-top:34px}
+.gallery #work ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 3.5%}
+.gallery #work li:only-child{grid-column:1/-1}
+.gallery #work li{border:none}
+.gallery #work .entry{position:relative;padding:0}
+.gallery #work .entry img{border-radius:10px;transition:transform .32s}
+.gallery #work .entry h3{padding-right:38px}
+.gallery #work .entry svg{position:absolute;right:4px;top:5px}
+.gallery #work .entry:has(img) svg{top:14px;right:14px;border-radius:50%;background:white;width:39px;height:39px;padding:9px}
+.gallery #work .entry:hover img{transform:translateY(-3px)}
+:is(.gallery,.journal).brief .hero{min-height:100svh}
+:is(.gallery,.journal).brief .actions{justify-content:flex-start}
+.gallery.brief .intro{display:block}
+.gallery.brief h1{max-width:none}
+@media(max-width:760px){
+ .gallery .intro{display:block}
+ .gallery h1{max-width:100%}
+ .gallery #work ul{grid-template-columns:1fr;gap:40px}
+ .journal .hero,.gallery .hero{padding:62px 0 78px}
+ .journal .entry h3{font-size:30px}
+ .journal .intro p,.gallery .intro p{margin-top:20px}
+ .journal canvas,.gallery canvas{mask-image:linear-gradient(transparent 65%,#0009)}
+}
+@media(prefers-reduced-motion:reduce){.gallery #work .entry:hover img{transform:none}}
+@media print{.brief .hero,.gallery .hero,.journal .hero{min-height:0}.section img{max-height:45vh;object-fit:contain}}

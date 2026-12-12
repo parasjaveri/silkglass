@@ -1,45 +1,192 @@
 (() => {
-  const {createSite,website}=window.SilkglassSite;
+  'use strict';
+  const {createSite,readSite,website}=window.SilkglassSite;
   const find=q=>document.querySelector(q);
-  const form=find('form'), inputs=form.elements;
-  const preview=find('iframe');
-  const body=document.body;
-  const sections=['work','writing'];
-  const tell=message=>{
-    const status=find('[role=status]');
-    clearTimeout(tell.timer);
+  const form=find('form'), inputs=form.elements, preview=find('iframe');
+  const body=document.body, sections=['work','writing'];
+  const fields=['name','bio','email','about','motion','type','colour','layout'];
+  for(let j=-24;j<=24;j++){
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d','M-10 '+(53+j*1.1)+' C84 '+(100-j)+' 91 '+(73+j*.9)+' 181 80 S305 '+(100+j*.8)+' 360 '+(41-j));
+    find('#mobile-card svg').append(line);
+  }
+  const status=find('[role=status]'),review=find('#review');
+  const sampleArt=new Map();
+  // Two original example book covers. Only the demonstration uses them.
+  function bookCover(index){
+    if(sampleArt.has(index))return sampleArt.get(index);
+    const art=document.createElement('canvas');
+    art.width=1080;art.height=744;
+    const g=art.getContext('2d');
+    const bg=g.createLinearGradient(0,0,950,700);
+    bg.addColorStop(0,index?'#c6c9be':'#1933a5');bg.addColorStop(1,index?'#ede7d8':'#6571ec');
+    g.fillStyle=bg;g.fillRect(0,0,1080,744);
+    g.translate(540,372);g.rotate(index?.17:-.16);
+    g.shadowColor='#09102168';g.shadowBlur=40;g.shadowOffsetX=-26;g.shadowOffsetY=27;
+    g.fillStyle=index?'#fa6526':'#faf8ef';g.fillRect(-193,-268,386,536);
+    g.shadowColor='transparent';
+    g.fillStyle=index?'#260f06':'#172593';
+    if(index){
+      g.font='bold 48px Arial';
+      g.fillText('The pocket',-158,-189);g.fillText('library',-158,-141);
+      g.lineWidth=4;g.strokeStyle='#200d06';
+      g.save();
+      g.beginPath();g.rect(-162,-105,324,330);g.clip();
+      for(let i=0;i<25;i++){
+        g.beginPath();g.ellipse(-93,53,55+i*12,36+i*9,.76,0,Math.PI*2);g.stroke();
+      }
+      g.restore();
+      g.font='bold 13px Arial';g.fillText('FIELD GUIDES     /     VOL. 01',-158,246);
+    }else{
+      g.font='italic 98px Georgia,serif';g.fillText('Margin',-152,-151);
+      g.font='17px Georgia,serif';g.fillText('Notes on the art of reading',-146,-111);
+      for(let i=0;i<22;i++){
+        g.save();g.translate(-3,111);g.rotate((i-11)*.115);
+        g.fillRect(-5,-146,10,244);g.restore();
+      }
+    }
+    const spine=g.createLinearGradient(-193,0,-159,0);
+    for(const [n,c] of [[0,'#0006'],[.24,'#0001'],[.35,'#fff5'],[.44,'#0002'],[.65,'#fff1'],[1,'transparent']])spine.addColorStop(n,c);
+    g.fillStyle=spine;g.fillRect(-193,-268,34,536);
+    const image=art.toDataURL('image/jpeg',.9);
+    sampleArt.set(index,image);
+    return image;
+  }
+  const storageKey='silkglass-draft-1:'+location.pathname;
+  const val=el=>el.value.trim();
+  const bytes=s=>new Blob([s]).size;
+  const size=n=>n<1000000?Math.ceil(n/1000)+' KB':(n/1000000).toFixed(1)+' MB';
+  let timer,saveTimer,edited=false,changed=false,paused=false,busy=0,toastTimer;
+  function tell(message,action,label='Undo'){
+    clearTimeout(toastTimer);
     status.textContent=message;
-    tell.timer=setTimeout(()=>status.textContent='',4300);
-  };
-  function add(key, row={}){
+    if(action){
+      const button=document.createElement('button');
+      button.textContent=label;
+      button.onclick=()=>{action();status.replaceChildren()};
+      status.append(button);
+    }
+    toastTimer=setTimeout(()=>status.replaceChildren(),action?15000:4600);
+  }
+  function updateRows(key){
+    const items=find('#'+key+' .items');
+    for (const row of items.children){
+      row.querySelector('.up').disabled=!row.previousElementSibling;
+      row.querySelector('.down').disabled=!row.nextElementSibling;
+    }
+    const count=items.childElementCount;
+    find('#'+key+' summary').dataset.count=count>1?count:'';
+  }
+  function showPhoto(field,photo,alt){
+    field.photo=photo;
+    const thumb=field.querySelector('img');
+    if(photo)thumb.src=photo;
+    else thumb.removeAttribute('src');
+    field.querySelector('.cover').hidden=!photo;
+    field.querySelector('.alt').value=alt||'';
+    field.querySelector('.pick').textContent=photo?'Replace image':'+ Add image';
+  }
+  async function convert(file){
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>25e6)
+      throw new Error('Choose a JPEG, PNG or WebP up to 25 MB.');
+    const src=URL.createObjectURL(file);
+    const photo=new Image();
+    try{
+      photo.src=src;
+      await photo.decode();
+      const canvas=document.createElement('canvas');
+      const ratio=Math.min(1,1920/Math.max(photo.naturalWidth,photo.naturalHeight));
+      canvas.width=Math.max(1,Math.round(photo.naturalWidth*ratio));
+      canvas.height=Math.max(1,Math.round(photo.naturalHeight*ratio));
+      const g=canvas.getContext('2d');
+      g.fillStyle='white';g.fillRect(0,0,canvas.width,canvas.height);
+      g.drawImage(photo,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL('image/jpeg',.88);
+    }finally{URL.revokeObjectURL(src)}
+  }
+  function add(key,row={}){
     const field=document.createElement('div');
     field.className='item';
     const title=key==='work'?'Project name':'Title';
+    const id=key==='work'?'project':'piece';
     field.innerHTML='<label>'+title+'<input class="title" maxlength="160"></label>'+
       '<label>Link <span>Optional</span><input class="url" inputmode="url" placeholder="https://" maxlength="2000"></label>'+
       '<label>Description <span>Optional</span><textarea class="description" rows="2" maxlength="3000"></textarea></label>'+
-      '<button type="button" class="remove">Remove</button>';
-    for(const prop of ['title','url','description'])field.querySelector('.'+prop).value=row[prop]||'';
-    const remove=field.querySelector('button');
-    remove.addEventListener('click',()=>{
-      field.remove();
-      find('#'+key+' .add').focus();
-      render();
-    });
-    find('#'+key+' .items').append(field);
-    return field.querySelector('input');
+      (key==='work'?'<input type="file" class="file" accept="image/jpeg,image/png,image/webp" hidden>'+
+        '<button type="button" class="pick">+ Add image</button>'+
+        '<div class="cover" hidden><img alt=""><button class="erase" type="button">Remove image</button>'+
+        '<label>Image description<textarea rows="2" maxlength="420" class="alt" placeholder="Describe the image for people who can’t see it."></textarea></label></div>':'')+
+      '<div class="manage"><button class="up" type="button" aria-label="Move '+id+' up">↑</button>'+
+      '<button class="down" type="button" aria-label="Move '+id+' down">↓</button>'+
+      '<button type="button" class="remove">Remove</button></div>';
+    const get=q=>field.querySelector('.'+q);
+    for(const prop of ['title','url','description'])get(prop).value=row[prop]||'';
+    const items=find('#'+key+' .items');
+    if(key==='work'){
+      showPhoto(field,row.image||'',row.alt);
+      get('pick').onclick=()=>get('file').click();
+      get('file').onchange=async e=>{
+        const file=e.target.files[0];e.target.value='';
+        if(!file)return;
+        busy++;
+        get('pick').disabled=true;
+        try{
+          const photo=await convert(file);
+          if(!field.isConnected)return;
+          showPhoto(field,photo,'');
+          commit(key);get('alt').focus();
+        }catch(err){tell(err.name==='Error'?err.message:'Could not read that image. Try another JPEG, PNG or WebP.')}
+        finally{busy--;get('pick').disabled=false}
+      };
+      get('erase').onclick=()=>{
+        const old=field.photo,alt=get('alt').value;
+        showPhoto(field,'','');commit(key);get('pick').focus();
+        tell('Image removed.',()=>{showPhoto(field,old,alt);commit(key)});
+      };
+    }
+    for(const dir of ['up','down']){
+      get(dir).onclick=()=>{
+        const prev=field.previousElementSibling, next=field.nextElementSibling;
+        if(dir==='up'&&prev)items.insertBefore(field,prev);
+        if(dir==='down'&&next)items.insertBefore(next,field);
+        updateRows(key);commit(key);get('title').focus();
+      };
+    }
+    get('remove').onclick=()=>{
+      const next=field.nextElementSibling;
+      field.remove();updateRows(key);commit(key);find('#'+key+' .add').focus();
+      tell(key==='work'?'Project removed.':'Piece removed.',()=>{
+        items.insertBefore(field,next?.isConnected?next:null);
+        updateRows(key);commit(key);get('title').focus();
+      });
+    };
+    items.append(field);
+    updateRows(key);
+    return get('title');
   }
   for(const key of sections){
-    find('#'+key+' .add').addEventListener('click',()=>add(key).focus());
+    find('#'+key+' .add').onclick=()=>add(key).focus();
     find('#'+key).addEventListener('toggle',e=>{
-      if(e.target.open && !e.target.querySelector('.item'))add(key);
+      if(e.target.open&&!e.target.querySelector('.item'))add(key);
     });
   }
-  const val=el=>el.value.trim();
-  function read(){
-    const data={};
-    for(const field of ['name','email','bio','about','motion','type','colour'])data[field]=val(inputs[field]);
+
+  // Preserve half-written text and incomplete addresses in the tab draft.
+  // Only validated, visible content is ever passed to the export.
+  function draft(){
+    const data=Object.fromEntries(fields.map(k=>[k,inputs[k].value]));
     data.glass=inputs.glass.value!=='solid';
+    for(const key of sections){
+      data[key]=Array.from(find('#'+key+' .items').children,row=>{
+        const value=prop=>row.querySelector('.'+prop)?.value||'';
+        return {title:value('title'),description:value('description'),url:value('url'),image:row.photo||'',alt:value('alt')};
+      });
+    }
+    return data;
+  }
+  function read(){
+    const data=draft();
+    data.name=val(inputs.name);data.email=val(inputs.email);
     inputs.name.setCustomValidity(data.name?'':'Enter your name to download your site.');
     inputs.email.setCustomValidity('');
     if(data.email && (!inputs.email.validity.valid||!/^[^\s@?&#%]+@[^\s@?&#%]+\.[^\s@?&#%]+$/.test(data.email))){
@@ -47,40 +194,85 @@
       data.email='';
     }
     for(const key of sections){
-      data[key]=Array.from(find('#'+key).querySelectorAll('.item'),row=>{
-        const get=prop=>row.querySelector('.'+prop);
-        const url=get('url'),title=get('title'),description=val(get('description'));
+      const rows=find('#'+key+' .items').children;
+      data[key].forEach((item,i)=>{
+        const url=rows[i].querySelector('.url'),title=rows[i].querySelector('.title');
         url.setCustomValidity('');
-        title.setCustomValidity((description||val(url))&&!val(title)?'Add a title to include this item.':'');
-        let link='';
-        try{link=website(val(url))}catch{url.setCustomValidity('Use an address like https://example.com.')}
-        return {title:val(title),url:link,description};
-      }).filter(row=>row.title);
+        title.setCustomValidity((item.description.trim()||item.url.trim()||item.image)&&!item.title.trim()?'Add a title to include this item.':'');
+        try{item.url=website(item.url)}catch{url.setCustomValidity('Use an address like https://example.com.');item.url=''}
+      });
+      data[key]=data[key].filter(row=>row.title.trim());
     }
     return data;
   }
-  let timer,edited=false;
+  function save(){
+    clearTimeout(saveTimer);
+    find('#clear').hidden=false;
+    const label=find('#local-state');
+    try{
+      sessionStorage.setItem(storageKey,JSON.stringify({data:draft(),edited}));
+      label.textContent='Draft saved in this tab';
+    }catch{
+      try{sessionStorage.removeItem(storageKey)}catch{}
+      label.textContent='Draft not saved. Download before leaving.';
+    }
+  }
+  function commit(section){
+    changed=true;
+    if(section!=='design')edited=true;
+    save();render(section);
+  }
+  function populate(data){
+    for(const key of fields)inputs[key].value=data[key]||'';
+    inputs.glass.value=data.glass?'glass':'solid';
+    for(const key of sections){
+      const items=find('#'+key+' .items');
+      items.replaceChildren();
+      for(const row of data[key])add(key,row);
+      find('#'+key).open=!!data[key].length;
+      updateRows(key);
+    }
+    find('#about').open=!!data.about;
+    status.replaceChildren();
+  }
   function render(section=''){
     clearTimeout(timer);
     const data=read();
     const sample=!edited&&!data.name&&!data.bio&&!data.email&&!data.about&&!data.work.length&&!data.writing.length;
-    const model=sample?{...example,colour:data.colour,motion:data.motion,type:data.type,glass:data.glass}:{...data,name:data.name||'Your name'};
+    const model=sample?{...example,colour:data.colour,motion:data.motion,type:data.type,glass:data.glass,layout:data.layout}:{...data,name:data.name||'Your name'};
+    if(sample&&data.layout==='gallery'){
+      model.work=example.work.map((r,i)=>({...r,image:bookCover(i),alt:i?'Orange field guide with contour lines':'Ivory reading journal with a blue geometric fan'}));
+    }
     find('#mode').textContent=sample?'Example site':'Your site';
-    find('.hint').textContent=sample?'Start typing to replace the example. Empty sections stay out of your site.':'Your download includes the font, styling and any animation you choose.';
+    find('.hint').textContent=sample?'Type your name to replace the example.':'Your site fits in one HTML file.';
     const doc=createSite(model);
+    find('#size').textContent=size(bytes(doc));
+    find('#mini').textContent=model.name;
+    find('#mobile-card').dataset.layout=model.layout;
+    find('#mobile-card').dataset.tone=model.colour;
+    find('#mobile-card').classList.toggle('serif',model.type==='serif');
+    find('#mobile-card').classList.toggle('no-art',model.motion==='plain');
     const jump=['work','writing','about'].includes(section)?section:'top';
-    // Preview links stay in this tab. The download uses the original links.
+    const bridge='function go(id,behavior){const el=document.getElementById(id);if(el)scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-92),behavior})}document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash){e.preventDefault();go(a.hash.slice(1),"auto")}if(e.target.closest("#motion"))parent.postMessage({paused:document.querySelector("#motion").getAttribute("aria-pressed")==="true"},"*")});go("'+jump+'","instant");'+(paused?'document.getElementById("motion")?.click();':'');
     preview.srcdoc=doc.replace('</head>','<style>*{animation:none!important}</style></head>')
       .replace(/href="(?:mailto:|https?:)[^"]*"/g,'aria-disabled="true" title="Links work in the downloaded site"')
-      .replace('</body>','<script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash){e.preventDefault();document.querySelector(a.hash).scrollIntoView()}});document.getElementById("'+jump+'")?.scrollIntoView({behavior:"instant"})<\/script></body>');
+      .replace('</body>','<script>'+bridge+'<\/script></body>');
   }
-  form.addEventListener('input',e=>{
-    e.target.setCustomValidity('');
-    if(!e.target.closest('#design'))edited=true;
-    clearTimeout(timer);
-    const section=e.target.closest('details')?.id;
-    timer=setTimeout(()=>render(section),section==='design'?0:145);
+  window.addEventListener('message',e=>{
+    if(e.source===preview.contentWindow&&typeof e.data?.paused==='boolean')paused=e.data.paused;
   });
+  form.addEventListener('input',e=>{
+    if(e.target.type==='file')return;
+    e.target.setCustomValidity('');
+    const section=e.target.closest('details')?.id;
+    const isStyle=section==='design'||e.target.name==='layout';
+    if(!isStyle)edited=true;
+    changed=true;clearTimeout(timer);clearTimeout(saveTimer);
+    saveTimer=setTimeout(save,120);
+    timer=setTimeout(()=>render(section),isStyle?0:160);
+  });
+  window.addEventListener('pagehide',()=>{if(changed)save()});
+  document.addEventListener('visibilitychange',()=>{if(changed&&document.hidden)save()});
   const switchView=on=>{
     body.classList.toggle('mobile-preview',on);
     find('#switch').textContent=on?'Edit site':'Preview';
@@ -88,6 +280,7 @@
     if(on)render();
   };
   find('#switch').onclick=()=>switchView(!body.classList.contains('mobile-preview'));
+  find('#mobile-card').onclick=()=>switchView(true);
   matchMedia('(max-width:800px)').addEventListener('change',()=>switchView(false));
   const zoom=on=>{
     body.classList.toggle('large',on);
@@ -109,8 +302,11 @@
     };
   }
   form.noValidate=true;
+  let exportText='';
   form.onsubmit=e=>{
     e.preventDefault();
+    if(changed)save();
+    if(busy){tell('Wait for the image to finish processing.');return}
     const data=read();
     const invalid=form.querySelector(':invalid');
     if(invalid){
@@ -119,38 +315,77 @@
       if(group)group.open=true;
       invalid.focus();invalid.reportValidity();return;
     }
+    render();
+    exportText=createSite(data);
+    const bytesTotal=bytes(exportText);
+    if(bytesTotal>25e6||data.work.length+data.writing.length>500){
+      tell('To keep the site editable, use up to 500 entries and 25 MB. Remove a file or shorten the list.');
+      return;
+    }
+    const rows=[...data.work,...data.writing], list=find('#review-links');
+    const links=rows.filter(r=>r.url);
+    const missing=data.work.filter(r=>r.image&&!r.alt.trim()).length;
+    list.replaceChildren();
+    const note=t=>{const p=document.createElement('p');p.textContent=t;list.append(p)};
+    const link=(label,dest)=>{
+      const row=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('span');
+      title.textContent=label;detail.textContent=dest;
+      row.append(title,detail);list.append(row);
+    };
+    find('#review-summary').textContent=data.name+' · '+size(bytesTotal)+' · One HTML file';
+    if(!data.bio.trim()&&!rows.length&&!data.about.trim())note('Your page has no introduction or work yet. A sentence about what you do would help visitors.');
+    if(!links.length&&!data.email)note('Visitors have no external links or contact address. Add one if you want them to take a next step.');
+    if(missing)note(missing===1?'One project image has no description.':missing+' images have no description.');
+    if(links.length||data.email)note('These addresses will be public. Check each one before sharing.');
+    for(const row of links)link(row.title,row.url);
+    if(data.email)link('Contact',data.email);
+    review.showModal();
+  };
+  find('#dismiss').onclick=()=>review.close();
+  find('#confirm').onclick=()=>{
     const link=document.createElement('a');
-    const url=URL.createObjectURL(new Blob([createSite(data)],{type:'text/html;charset=utf-8'}));
-    link.href=url;
-    link.download='index.html';
-    document.body.append(link);
-    link.click();
-    link.remove();
+    const url=URL.createObjectURL(new Blob([exportText],{type:'text/html;charset=utf-8'}));
+    link.href=url;link.download='index.html';
+    document.body.append(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
-    tell('Open index.html to check your site. Upload it to your host when ready.');
+    review.close();
+    tell('Check your downloaded site.',()=>{
+      switchView(false);
+      const guide=find('#guide');
+      guide.open=true;
+      guide.querySelector('summary').focus({preventScroll:true});
+      guide.scrollIntoView({block:'start'});
+    },'How to publish');
+  };
+  find('#clear').onclick=()=>{
+    if(!confirm('Clear the draft in this tab? Downloaded files will stay on your device.'))return;
+    clearTimeout(timer);clearTimeout(saveTimer);
+    try{sessionStorage.removeItem(storageKey)}catch{}
+    changed=edited=paused=false;
+    form.reset();populate({...example,name:'',email:'',bio:'',work:[],writing:[],about:'',layout:'signature'});
+    find('#clear').hidden=true;
+    find('#local-state').textContent='Edits stay in this tab';
+    render();inputs.name.focus();
   };
   find('#reopen').onclick=()=>find('#saved').click();
   find('#saved').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';
     if(!file)return;
     try{
-      if(file.size>6000000)throw Error();
-      const header=(await file.text()).match(/<meta name="silkglass" content="([^"]+)">/);
-      if(!header)throw Error();
-      const raw=JSON.parse(decodeURIComponent(header[1]));
-      if(!Array.isArray(raw.work)||!Array.isArray(raw.writing)||!raw.name||raw.work.length+raw.writing.length>500)throw Error();
-      const cleaned=createSite(raw);
-      const data=JSON.parse(decodeURIComponent(cleaned.match(/<meta name="silkglass" content="([^"]+)">/)[1]));
-      if(edited&&!confirm('Replace the current edits with this saved website?'))return;
-      for(const field of ['name','email','bio','about','colour','motion','type'])inputs[field].value=data[field];
-      inputs.glass.value=data.glass?'glass':'solid';
-      for(const key of sections){
-        find('#'+key+' .items').replaceChildren();
-        for(const row of data[key])add(key,row);
-        find('#'+key).open=!!data[key].length;
-      }
-      edited=true;render();inputs.name.focus();tell('Site reopened. You can keep editing.');
-    }catch{tell('Choose an HTML file downloaded from this editor.')}
+      if(file.size>25e6)throw Error();
+      const data=readSite(createSite(readSite(await file.text())));
+      if(changed&&!confirm('Replace the current edits with this saved website?'))return;
+      paused=false;populate(data);commit();inputs.name.focus();tell('Site reopened. You can keep editing.');
+    }catch{tell('Choose a Silkglass HTML file up to 25 MB. Your draft is unchanged.')}
   };
+  try{
+    const restored=JSON.parse(sessionStorage.getItem(storageKey));
+    if(restored?.data){
+      populate(restored.data);
+      edited=restored.edited;changed=true;
+      find('#clear').hidden=false;
+      find('#local-state').textContent='Draft restored in this tab';
+    }
+  }catch{find('#local-state').textContent='Download before leaving.'}
   render();
 })();

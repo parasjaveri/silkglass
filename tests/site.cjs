@@ -1,8 +1,14 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const {createSite,website} = require('../site.js');
+const {createSite,readSite,website} = require('../site.js');
 const sample=require('../example.json');
 const page=createSite(sample);
+for(const [name,layout] of [['gallery','gallery'],['journal','journal'],['portfolio','signature']]){
+  const example=fs.readFileSync(require.resolve('../'+name+'.html'),'utf8').trim();
+  const data=readSite(example);
+  assert.equal(data.layout,layout);
+  assert.equal(createSite(data).trim(),example);
+}
 assert.equal(page.trim(),fs.readFileSync(require.resolve('../portfolio.html'),'utf8').trim());
 const read = html => JSON.parse(decodeURIComponent(html.match(/<meta name="silkglass" content="([^"]+)">/)[1]));
 assert.equal(createSite(read(page)),page);
@@ -14,4 +20,24 @@ const me=createSite({name:'A & B',bio:'Words <pictures>',motion:'plain',work:[{t
 for(const value of ['A &amp; B','Words &lt;pictures&gt;','https://example.org/','data:font/woff2','MIT License','SIL OPEN FONT LICENSE'])assert.ok(me.includes(value));
 for(const value of ['<script>', '<canvas', 'hello@example.com','id="writing"','href="#about"','src="http'])assert.ok(!me.includes(value));
 assert.equal(createSite(read(me)),me);
-console.log('PASS · HTML, links, empty sections, embedded font, licences and reopening');
+const brief=createSite({name:'Sam'});
+assert.doesNotMatch(brief,/<nav|<footer|href="#top"|href="#main"/);
+assert.match(createSite({name:'Sam',email:'sam@example.org'}),/href="mailto:sam@example.org"/);
+const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+const model={...sample,layout:'gallery',work:[{title:'A'}, {title:'B',image,alt:'Cover & spine'}]};
+const gallery=createSite(model);
+assert.equal(gallery.split(image).length,2);
+assert.match(gallery,/alt="Cover &amp; spine"/);
+assert.equal(readSite(gallery).work[1].image,image);
+assert.equal(createSite(readSite(gallery)),gallery);
+assert.throws(()=>readSite(gallery.replace('data-cover="1"','data-cover="0"')));
+assert.throws(()=>readSite('<h1>Unrelated page</h1>'));
+assert.throws(()=>createSite({name:'X',work:[{title:'Example',image:'https://example.org/test.png'}]}));
+const journal=createSite({...model,layout:'journal'});
+assert.ok(journal.indexOf('id="writing"')<journal.indexOf('id="work"'));
+assert.ok(gallery.indexOf('id="work"')<gallery.indexOf('id="writing"'));
+assert.equal(createSite(readSite(journal)),journal);
+const legacy=read(page);
+delete legacy.layout;
+assert.equal(createSite(legacy),page);
+console.log('PASS · HTML, links, empty sections, embedded font, licences, layout order, image round-trip and reopening');

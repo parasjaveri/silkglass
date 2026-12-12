@@ -25,10 +25,18 @@
 </header>
 <main>
   <aside id="start">
-    <h1>Your own website.</h1>
-    <p class="lead">Add your name, work and writing. Download one HTML file you can host anywhere.</p>
+    <h1>Make your homepage.</h1>
+    <p class="lead">Add your work and writing. Keep the whole site in one editable HTML file.</p>
+    <div class="draft"><span id="local-state">Edits stay in this tab</span><button id="reopen" type="button">Open file</button><button id="clear" type="button" hidden>Reset</button></div>
+    <button id="mobile-card" type="button" aria-label="Preview your website"><svg viewBox="0 0 350 100" preserveAspectRatio="none" aria-hidden="true"></svg><span id="mini"></span><small>Preview ↗</small></button>
+    <input type="file" id="saved" accept=".html,text/html" hidden>
     <noscript><p>The editor needs JavaScript. <a href="portfolio.html">View the finished example</a> or download it to edit the HTML directly.</p></noscript>
     <form id="editor" autocomplete="off">
+      <fieldset class="layouts"><legend>Layout</legend>
+        <label><input type="radio" name="layout" value="signature" checked><span><svg viewBox="0 0 100 48" aria-hidden="true"><path d="M41 6h18M37 29h26M46 35h8"/><path stroke-width="5" d="M24 20h52"/><path stroke-width="1" d="M1 29Q26 54 54 42T99 32 M1 33Q26 51 54 44T99 27"/></svg>Signature</span></label>
+        <label><input type="radio" name="layout" value="journal"><span><svg viewBox="0 0 100 48" aria-hidden="true"><path d="M10 17h52M10 27h80M10 37h80M10 43h63"/><path stroke-width="5" d="M10 9h34"/></svg>Journal</span></label>
+        <label><input type="radio" name="layout" value="gallery"><span><svg viewBox="0 0 100 48" aria-hidden="true"><path stroke-width="5" d="M9 8h33"/><path d="M64 9h26M9 44h19M52 44h19"/><path fill="currentColor" stroke="none" d="M9 16h39v23H9zM52 16h39v23H52z"/></svg>Gallery</span></label>
+      </fieldset>
       <label>Your name<input required name="name" maxlength="80" placeholder="Noa Ellis" dir="auto" autocomplete="off"></label>
       <label>What do you do?<textarea name="bio" rows="3" maxlength="320" placeholder="I design tools for readers and write about the small details that shape them."></textarea></label>
       <label>Contact email <span>Optional</span><input name="email" type="email" maxlength="160" placeholder="hello@example.com"></label>
@@ -48,12 +56,16 @@
         <label>Navigation<select name="glass"><option value="glass">Glass</option><option value="solid">Solid</option></select></label>
       </details>
     </form>
-    <p class="privacy">Your edits stay in this tab. Download before closing it.</p>
-    <button id="reopen" type="button" class="text">Reopen a Silkglass HTML file</button>
-    <input type="file" id="saved" accept=".html,text/html" hidden>
+    <p class="privacy">Your draft stays in this browser tab. Download it before closing. Use <b>Open file</b> to edit a downloaded site.</p>
     <details id="guide"><summary>How to publish</summary>
-      <p>Download your site and open <b>index.html</b> to check it. Upload that one file to the public folder of a static host, such as GitHub Pages.</p>
-      <p>To update it later, reopen the file here and download a new copy. Only include details you want visitors to see.</p>
+      <ol>
+        <li>Open your download in a browser. Check the text, images and links. This copy is still on your device.</li>
+        <li>Make a new folder. Put only your downloaded site inside and name the file <b>index.html</b>. Leave the editor and your original photos out.</li>
+        <li>For a public link, sign in to <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">Netlify Drop ↗</a> and drop that folder onto the page. Anyone with the link can see what you share.</li>
+        <li>Open the public link on your phone. Check that a visitor can reach your work and contact you.</li>
+      </ol>
+      <p>Already have a host? Upload <b>index.html</b> to its web folder. You can also use <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a>.</p>
+      <p>Keep your copy. For updates, use <b>Open file</b>, download again and replace the site on the same host.</p>
       <a href="https://github.com/parasjaveri/silkglass#use-with-node" target="_blank" rel="noopener">Build with npm ↗</a>
     </details>
     <p class="by">By <a href="https://parasjaveri.com/" target="_blank" rel="noopener">Paras Javeri</a> · <a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></p>
@@ -65,10 +77,18 @@
       <button id="expand">Full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V4h6m12 6V4h-6M3 14v6h6m12-6v6h-6"/></svg></button>
     </div>
     <div class="frame"><iframe title="Personal website" sandbox="allow-scripts" src="about:blank"></iframe></div>
-    <p class="hint">Start typing to replace the example. Empty sections stay out of your site.</p>
+    <div class="preview-info"><p class="hint">Start typing to replace the example.</p><span id="size"></span></div>
   </section>
 </main>
 <p role="status" aria-live="polite"></p>
+<dialog id="review" aria-labelledby="review-title">
+  <button id="dismiss" aria-label="Close" type="button">×</button>
+  <h2 id="review-title">Check your site</h2>
+  <p id="review-summary"></p>
+  <div id="review-links"></div>
+  <button id="confirm" type="button">Download index.html</button>
+  <p>Downloading saves a copy on your device. You decide if and where to publish it.</p>
+</dialog>
 <script>/* template */</script>
 <script>/* generator */</script>
 <script>
