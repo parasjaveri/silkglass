@@ -6,9 +6,27 @@ const write=(name,body)=>fs.writeFileSync(join(__dirname,name),body.trimEnd()+'\
 const font=fs.readFileSync(join(__dirname,'assets/inter.woff2')).toString('base64');
 const eclipse=read('src/eclipse.js').replace('/*eclipse-styles*/',()=>JSON.stringify(read('src/eclipse.css')));
 write('eclipse.js',eclipse);
-write('eclipse.html',read('src/eclipse-demo.html')
-  .replace('/*font*/',()=>read('src/site.css').split('\n')[0].replace('assets/inter.woff2','data:font/woff2;base64,'+font))
-  .replace('/*toggle*/',()=>eclipse));
+function showcase(home){
+  const scripts={eclipse};
+  if(home)Object.assign(scripts,{glide:read('glide.js'),ink:read('ink.js')});
+  const sources=Object.entries(scripts).map(([id,js])=>'<script id="source-'+id+'">'+js+'</script>').join('\n');
+  let page=read('src/eclipse-demo.html');
+  if(home)page=page
+    .replace('<body>','<body class="home">')
+    .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>read('src/home.html'))
+    .replace('Eclipse · Silkglass','Silkglass · Interactive web components')
+    .replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Drag a solar eclipse, try magnetic navigation, or draw a signature. Customise open-source components and copy them into HTML, React or Next.js.">');
+  const url='https://parasjaveri.github.io/silkglass/'+(home?'':'eclipse.html');
+  return page.replace('/*font*/',()=>read('src/site.css').split('\n')[0].replace('assets/inter.woff2','data:font/woff2;base64,'+font))
+    .replace('<style>',()=>'<link rel="canonical" href="'+url+'">\n<meta property="og:image" content="https://parasjaveri.github.io/silkglass/assets/eclipse.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<style>')
+    .replace('</style>',()=>read('src/home.css')+'\n'+read('src/custom.css')+'\n</style>')
+    .replace('<!--custom-->',()=>read('src/custom.html'))
+    .replace('<!--sources-->',()=>sources+'\n<script type="text/plain" id="license">'+read('LICENSE')+'</script>\n<script>'+read('src/examples.js')+'</script>')
+    .replace('/*showcase*/',()=>read('src/showcase.js'))
+    .replace(/<\/body>\s*<\/html>$/,()=>'<!--\n'+read('assets/OFL.txt')+'\n-->\n</body>\n</html>');
+}
+write('eclipse.html',showcase(false));
+write('index.html',showcase(true));
 const theme={
   eclipse,
   css:read('src/site.css').replace('assets/inter.woff2','data:font/woff2;base64,'+font)+'\n'+
@@ -41,4 +59,4 @@ const editor=read('src/editor.html')
   .replace('/* fold-codec */',()=>read('fold/fold.js'))
   .replace('/* fold-studio */',()=>JSON.stringify(read('fold/index.html').replace('<body>','<body class="embedded">').replace(' autofocus>','>')).replace(/</g,'\\u003c'))
   .replace('/* studio actions */',()=>read('src/editor.js'));
-write('index.html',editor);
+write('studio.html',editor);

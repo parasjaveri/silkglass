@@ -1,0 +1,18 @@
+<dialog id="custom" aria-labelledby="customName">
+ <div class="panel">
+  <div class="row"><h2 id="customName">Eclipse</h2><button id="close" aria-label="Close">×</button></div>
+  <div id="preview"></div>
+  <form id="settings">
+    <label class="eonly">Width <output for="width"></output><input id="width" type="range" min="64" max="220" value="112" step="4"></label>
+    <label>Duration <output for="duration"></output><input id="duration" type="range" min="0" max="2000" step="20" value="1180"></label>
+    <label class="eonly">Glass <output for="glass"></output><input id="glass" type="range" min="0" max="100" value="100" step="5"></label>
+    <div class="row eonly"><label>Start in <select id="mode"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label><input id="remember" type="checkbox" checked> Remember choice</label></div>
+  </form>
+  <div id="targets" role="group" aria-label="Framework"><button aria-pressed="true">HTML</button><button aria-pressed="false">React</button><button aria-pressed="false">Next.js</button></div>
+  <p id="setup"></p>
+  <textarea id="snippet" aria-label="Integration code" spellcheck="false" readonly rows="5"></textarea>
+  <div class="row bottom"><button id="copyCode" class="cta">Copy code</button><button id="downloadDemo">Download example ↓</button></div>
+  <span id="copyStatus" role="status"></span>
+ </div>
+</dialog>

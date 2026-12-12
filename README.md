@@ -1,8 +1,24 @@
 # Silkglass
 
-Make a personal website for your work and writing. Keep it as a single HTML file or turn it into a postcard that unfolds in a browser.
+Drag the sun into night. Slide a glass highlight across your navigation. Draw a signature under your name. Each component works on its own, with no runtime dependencies.
 
-[**Make your site**](https://parasjaveri.github.io/silkglass/) · [**Signature**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Journal**](https://parasjaveri.github.io/silkglass/journal.html) · [**Gallery**](https://parasjaveri.github.io/silkglass/gallery.html) · [**npm**](https://www.npmjs.com/package/silkglass)
+[**Try the components**](https://parasjaveri.github.io/silkglass/) · [**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**npm**](https://www.npmjs.com/package/silkglass)
+
+Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. For a plain HTML project, you can also use the command line.
+
+```sh
+npx silkglass add eclipse --dir demo
+```
+
+Open `demo/eclipse.html`. Keep the script and its MIT notice when you move it into your project. For React, run `npm install silkglass` and `npx silkglass add eclipse --react --dir components`. Choose `--next` for a Next.js client component. Existing files are never overwritten.
+
+| Component | Install name | What to connect |
+| --- | --- | --- |
+| [Eclipse](https://parasjaveri.github.io/silkglass/#eclipse) | `eclipse` | Set your theme colours using `[data-scheme="dark"]`. |
+| [Glide](https://parasjaveri.github.io/silkglass/#glide) | `glide` | Replace the sample links with real routes. Mark the active link with `aria-current="page"`. |
+| [Ink](https://parasjaveri.github.io/silkglass/#ink) | `ink` | Wrap short text in an inline block. Use `--ink-color` for the stroke and `replay()` to draw it again. |
+
+All three support reduced motion. Call `destroy()` on unmount. The [optional coding-agent skill](skills/silkglass/SKILL.md) covers integration in existing apps. Copy its `silkglass` folder into your project's `.agents/skills/` to use `$silkglass` in Codex.
 
 ## Eclipse
 
@@ -26,14 +42,15 @@ To add the switch to an existing page, save [eclipse.js](https://raw.githubuserc
 </script>
 ```
 
-Omit `key` to avoid saving the visitor’s preference. Use `SilkglassEclipse.mount(button, { dark: false, onChange })` if your app manages its own theme. Set `--sg-w` on the button to change its width. The script requires no runtime packages or external images.
+Drag the lens and pause in the middle for the eclipse. Options include `width` in pixels, `duration` in milliseconds and `glass` from 0 to 1. Omit `key` to avoid saving a preference. Use `SilkglassEclipse.mount(button, { dark: false, onChange })` if your app manages its own theme. Set `--sg-w` on the button for a responsive width.
 
 ## Fold · A website in a postcard
 
-In the editor, enter your name and choose **Fold into a card → Save card**. On mobile, choose **Fold**. Try the [animated example](https://parasjaveri.github.io/silkglass/fold/media/Noa-Ellis.html) and tap its cover.
+In the [editor](https://parasjaveri.github.io/silkglass/studio.html), enter your name and choose **Fold into a card → Share card**. On mobile, choose **Fold**. Try the [animated example](https://parasjaveri.github.io/silkglass/fold/media/Noa-Ellis.html) and tap its cover.
 
 | Choose | What the recipient does |
 | --- | --- |
+| **Copy card link** | Opens the postcard immediately in the online viewer. For text portfolios that fit a 2,000-character URL. Anyone with the link can read the entire site. |
 | **Animated HTML** | Opens the file in a desktop browser and unfolds the card. With scripts off, the website opens directly. |
 | **Download PNG** | Saves the original attachment as a file and opens it in Fold. A normal photo app shows the cover. |
 | **Plain HTML** | Opens the website directly or publishes it on a static host. |
@@ -50,7 +67,7 @@ Try it offline. Unzip the kit, open `Fold.html` and drop in `Book-portfolio.png`
 
 ## The Silkglass editor
 
-[![Silkglass editor showing the Signature layout in dark mode](https://parasjaveri.github.io/silkglass/assets/studio.jpg?v=1.4.0)](https://parasjaveri.github.io/silkglass/)
+[![Silkglass editor showing the Signature layout in dark mode](https://parasjaveri.github.io/silkglass/assets/studio.jpg?v=1.4.0)](https://parasjaveri.github.io/silkglass/studio.html)
 
 I built [my homepage](https://parasjaveri.com/) around a short introduction, a few links and plenty of space for the words. Silkglass gives you that starting point without my personal content. Your page can include work, writing, an introduction and a contact address. Leave out anything you don’t need.
 
@@ -100,7 +117,7 @@ Use `layout` to choose `signature` (default), `journal` or `gallery`. A work ite
 
 ## Work offline
 
-Download the [current source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/heads/main.zip), unzip it and open `index.html` directly. To start with a complete example, choose **Open file** and select `portfolio.html`, `journal.html` or `gallery.html`. The npm package also includes the editor at `node_modules/silkglass/index.html`. For the latest editor and Eclipse, use the source ZIP. For development, run `npm ci --ignore-scripts --prefix fold`, `npm run build`, `npm test` and `npm test --prefix fold` in the repository. The examples are generated from [example.json](example.json).
+Download the [source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/heads/main.zip) and unzip it. Open `index.html` to try the components or `studio.html` for the editor. Choose **Open file** and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html). The npm package also includes the editor at `node_modules/silkglass/studio.html`. For development, run `npm ci --ignore-scripts --prefix fold`, `npm run build`, `npm test` and `npm test --prefix fold`. The examples are generated from [example.json](example.json).
 
 ## Existing components
 

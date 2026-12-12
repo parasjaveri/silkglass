@@ -50,7 +50,7 @@
     }
     g.restore();
   }
-  function mount(el,{dark=false,onChange=()=>{},onFrame=()=>{}}={}){
+  function mount(el,{dark=false,width,duration=1180,glass=1,onChange=()=>{},onFrame=()=>{}}={}){
     if(!document.getElementById('sg-eclipse-style')){
       const sheet=document.createElement('style');sheet.id='sg-eclipse-style';sheet.textContent=style;document.head.append(sheet);
     }
@@ -59,7 +59,10 @@
     const lens=el.lastElementChild,g=lens.firstChild.getContext('2d'),day=el.firstElementChild,moon=day.nextElementSibling;
     const sky=document.createElement('span');sky.className='sg-sky';sky.setAttribute('aria-hidden','true');el.prepend(sky);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    let current=+dark,frame=0;
+    const events=new AbortController(),listen=(name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
+    let current=+dark,frame=0,drag,swallow=false;
+    if(Number.isFinite(width))el.style.setProperty('--sg-w',Math.max(48,width)+'px');
+    el.style.setProperty('--sg-glass',clamp(glass));
     function show(t){
       current=t;
       const k=clamp(t),middle=Math.sin(k*Math.PI);
@@ -75,10 +78,10 @@
       cancelAnimationFrame(frame);
       el.setAttribute('aria-checked',String(dark));el.title=dark?'Switch to light mode':'Switch to dark mode';
       const from=current,to=+dark;
-      if(reduce.matches||!animate||Math.abs(to-from)<.005){show(to);return}
-      const start=performance.now(),duration=1180*Math.max(.4,Math.abs(to-from));
+      if(reduce.matches||!animate||duration<=0||Math.abs(to-from)<.005){show(to);return}
+      const start=performance.now(),length=duration*Math.max(.24,Math.abs(to-from));
       function tick(now){
-        const p=clamp((now-start)/duration);
+        const p=clamp((now-start)/length);
         // Two accelerations leave time for the gold rim at the midpoint.
         const k=.46*ease(p/.46)+.10*ease((p-.26)/.48)+.44*ease((p-.55)/.4)+.012*Math.sin(clamp((p-.84)/.16)*Math.PI);
         show(from+(to-from)*k);
@@ -86,12 +89,55 @@
       }
       frame=requestAnimationFrame(tick);
     }
-    el.onclick=()=>{set(!dark);onChange(dark)};
+    listen('pointerdown',e=>{
+      if(e.button!==0||!e.isPrimary||drag)return;
+      swallow=false;
+      drag={id:e.pointerId,x:e.clientX,last:e.clientX,at:e.timeStamp,speed:0,travel:el.getBoundingClientRect().width*.464};
+      el.setPointerCapture(e.pointerId);
+    });
+    listen('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x;
+      if(!drag.active){
+        if(Math.abs(dx)<3)return;
+        drag.active=true;drag.start=current;cancelAnimationFrame(frame);
+        el.setAttribute('data-dragging','');
+      }
+      const t=clamp(drag.start+dx/drag.travel);
+      drag.speed=(e.clientX-drag.last)/Math.max(8,e.timeStamp-drag.at)/drag.travel;
+      drag.at=e.timeStamp;drag.last=e.clientX;
+      // A soft detent lets the ring stay visible while the pointer is still.
+      const delta=t-.5;
+      show(.5+delta*ease((Math.abs(delta)-.035)/.095));
+    });
+    function finish(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      const d=drag;drag=null;
+      el.removeAttribute('data-dragging');
+      if(!d.active)return;
+      swallow=true;
+      const velocity=e.timeStamp-d.at<80?d.speed:0;
+      const projected=current+Math.max(-.22,Math.min(.22,velocity*85));
+      const next=e.type==='pointerup'?projected>=.5:dark;
+      const changed=next!==dark;
+      set(next);
+      if(changed)onChange(dark);
+    }
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])listen(name,finish);
+    listen('click',e=>{
+      if(swallow&&e.detail){swallow=false;e.preventDefault();return}
+      set(!dark);onChange(dark);
+    });
     set(dark,false);el.hidden=false;
-    return {set,get dark(){return dark}};
+    function destroy(){
+      cancelAnimationFrame(frame);events.abort();el.removeAttribute('data-dragging');
+      el.replaceChildren();el.hidden=true;el.classList.remove('sg-eclipse');
+      for(const name of ['--sg-w','--sg-glass','--night'])el.style.removeProperty(name);
+    }
+    return {set,destroy,get dark(){return dark}};
   }
   // Reflect the current choice in the page, even if storage is unavailable.
-  function page(el,{mode='system',key='',onChange=()=>{}}={}){
+  function page(el,{mode='system',key='',onChange=()=>{},onFrame=()=>{},...options}={}){
     const os=matchMedia('(prefers-color-scheme: dark)');
     const html=document.documentElement;
     const valid=value=>value==='dark'||value==='light';
@@ -106,20 +152,21 @@
       document.dispatchEvent(new CustomEvent('silkglass-scheme',{detail:dark}));
     }
     const active=()=>valid(mode)?mode==='dark':os.matches;
-    const control=mount(el,{dark:active(),onFrame:t=>apply(t>=.45),onChange(dark){
+    const control=mount(el,{...options,dark:active(),onFrame:t=>{apply(t>=.45);onFrame(t)},onChange(dark){
       mode=dark?'dark':'light';
       if(key)try{localStorage.setItem(key,mode)}catch{}
       onChange(mode);
       if(el.id==='appearance'&&window!==parent)parent.postMessage({type:'silkglass-appearance',mode},'*');
     }});
     function set(next,animate=true){mode=next;control.set(active(),animate)}
-    if(el.id==='appearance'&&window!==parent&&location.href==='about:srcdoc'){
-      addEventListener('message',e=>{
-        if(e.source===parent&&e.data?.type==='silkglass-preview'&&valid(e.data.mode))set(e.data.mode);
-      });
+    function preview(e){
+      if(e.source===parent&&e.data?.type==='silkglass-preview'&&valid(e.data.mode))set(e.data.mode);
     }
-    os.addEventListener('change',()=>{if(!valid(mode))set('system',false)});
-    return {set,get mode(){return mode}};
+    if(el.id==='appearance'&&window!==parent&&location.href==='about:srcdoc')addEventListener('message',preview);
+    function follow(){if(!valid(mode))set('system',false)}
+    os.addEventListener('change',follow);
+    function destroy(){control.destroy();os.removeEventListener('change',follow);removeEventListener('message',preview)}
+    return {set,destroy,get mode(){return mode}};
   }
   root.SilkglassEclipse={mount,page};
 })(globalThis);

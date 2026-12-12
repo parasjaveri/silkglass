@@ -11,7 +11,7 @@ live='live' in sys.argv
 def run(pw,engine):
  b=getattr(pw,engine).launch()
  errors=[]
- def tab(url='index.html',w=1366,h=830,js=True,reduce=True):
+ def tab(url='studio.html',w=1366,h=830,js=True,reduce=True):
   p=b.new_page(viewport={'width':w,'height':h},offline=not live or isinstance(url,Path),java_script_enabled=js,reduced_motion='reduce' if reduce else 'no-preference',color_scheme='light')
   p.set_default_timeout(10000)
   p.on('pageerror',lambda e:(errors.append(str(e)[:130]),print('ERROR',str(e)[:110],flush=True)))
@@ -70,6 +70,8 @@ def run(pw,engine):
  expect(f.locator('#editor')).not_to_be_visible()
  f.locator('#png').click()
  expect(f.locator('#summary')).to_contain_text('Inés Shah')
+ expect(f.locator('#shareLink')).not_to_be_visible()
+ expect(f.locator('#linkStatus')).to_contain_text('photos')
  animated=dl(f.locator('#animated'),'-card.html')
  f.locator('#png').click()
  png=dl(f.locator('#save'),'-card.png')

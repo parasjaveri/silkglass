@@ -38,7 +38,7 @@ const studio=(async()=>{
       hasOpened=false;$('#unfold').focus({preventScroll:true});
     }
   });
-  const detail=()=>origin==='example'?'Works offline with Fold':(png?'PNG · '+fmt(png.length)+' · ':'')+'Works offline with Fold';
+  const detail=()=>origin==='shared'?'Shared with Fold · Links open in a new tab':origin==='example'?'Works offline with Fold':(png?'PNG · '+fmt(png.length)+' · ':'')+'Works offline with Fold';
   function say(msg){
     clearTimeout(notice);$('#message').hidden=false;$('#message').textContent=msg;
     notice=setTimeout(()=>$('#message').hidden=true,6800);
@@ -53,7 +53,7 @@ const studio=(async()=>{
     const draft=document.createElement('canvas');draft.width=1600;draft.height=1000;
     const photo=next.coverIndex===undefined?null:await decode(next.site.work[next.coverIndex].image);
     if(n!==version)return false;
-    const color=FoldPrint.draw(draft,next,photo),middle=FoldPrint.center(next);
+    const color=FoldPrint.draw(draft,next,photo,kind==='shared'),middle=FoldPrint.center(next);
     const image=await new Promise(done=>draft.toBlob(done,'image/png'));
     if(!image)throw Error('Could not create the image. Try a smaller site.');
     const cover=new Uint8Array(await image.arrayBuffer());
@@ -72,7 +72,12 @@ const studio=(async()=>{
     $('#make').hidden=!example;
     $('#html span').textContent=example?'Save demo HTML':'Save website';
     $('#html').classList.toggle('primary',!example);
-    $('#clue').textContent=example?originalClue:'Tap to unfold. Save an animated website or a PNG with your site inside.';
+    $('#clue').textContent=example?originalClue:'Tap to unfold or share a link, animated HTML or PNG.';
+    if(kind==='shared'){
+      document.title=next.site.name+' · Fold';
+      $('h1').textContent=next.site.name;
+      $('#clue').textContent='Tap the card or drag its edge to open the website.';
+    }
     surface.getContext('2d').drawImage(draft,0,0);
     document.documentElement.style.setProperty('--sheet',color);
     for(const poster of document.querySelectorAll('.poster'))poster.style.backgroundImage='url('+middle+')';
@@ -205,6 +210,23 @@ const studio=(async()=>{
     }
   };
   $('#png').onclick=()=>{
+    const button=$('#shareLink'),status=$('#linkStatus'),field=$('#linkText');
+    field.hidden=true;field.value='';button.hidden=true;
+    try{
+      const url=SilkglassFold.cardLink(data);
+      field.value=url;button.hidden=false;
+      status.textContent='Opens the postcard directly. The link contains the site data. Keep the full link.';
+      button.onclick=async()=>{
+        try{
+          await navigator.clipboard.writeText(url);
+          status.textContent='Card link copied. Send the whole link to open this postcard.';
+        }catch{
+          field.hidden=false;field.focus();field.select();
+          status.textContent='Copy the selected link to share the postcard.';
+        }
+      };
+    }catch(error){status.textContent=error.message}
+    $('#animated').classList.toggle('primary',button.hidden);
     $('#manual').hidden=true;$('#copied').textContent='';
     const info=data.site;
     const count=info.work.length-(data.websiteRow?1:0);
@@ -265,7 +287,7 @@ const studio=(async()=>{
   }
   $('#file').onchange=e=>{const file=e.target.files[0];e.target.value='';open(file)};
   let count=0;
-  const files=e=>!embedded&&Array.from(e.dataTransfer?.types||[]).includes('Files');
+  const files=e=>!embedded&&!document.body.classList.contains('recipient')&&Array.from(e.dataTransfer?.types||[]).includes('Files');
   addEventListener('dragenter',e=>{if(files(e)){e.preventDefault();count++;if(!$('dialog[open]'))$('#drop').hidden=false}});
   addEventListener('dragover',e=>{if(files(e))e.preventDefault()});
   addEventListener('dragleave',()=>{count=Math.max(0,count-1);if(!count)$('#drop').hidden=true});
@@ -288,7 +310,17 @@ const studio=(async()=>{
     parent.postMessage({type:'fold-ready'},'*');
     return {paper};
   }
-  if(!version)await refresh(data,'example');
+  addEventListener('hashchange',e=>{
+    if([e.oldURL,e.newURL].some(url=>new URL(url).hash.startsWith('#card')))location.reload();
+  });
+  if(location.hash.startsWith('#card')){
+    try{await refresh(SilkglassFold.readLink(location.hash),'shared');paper.size()}
+    catch(error){
+      $('#sharedError p').textContent=error.message;
+      $('#sharedError').hidden=false;
+      return;
+    }
+  }else if(!version)await refresh(data,'example');
   document.body.dataset.ready='true';
   if(location.hash==='#open'&&!$('dialog[open]'))receive();
   return {paper};

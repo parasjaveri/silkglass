@@ -15,5 +15,10 @@
 .sg-eclipse .sg-sky{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(154deg,#ffffff4f,#b2a29235 49%,#fff9ee72),radial-gradient(ellipse at 65% 100%,#fff8e8,#c9c2bd80 65%,#ede7e080);opacity:calc(1 - var(--night,0))}
 .sg-eclipse[aria-checked=true] .sg-night,.sg-eclipse[aria-checked=false] .sg-day{opacity:0}
 .sg-eclipse:hover .sg-lens{filter:brightness(1.06)}
+.sg-eclipse{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+.sg-eclipse[data-dragging]{cursor:grabbing}
+.sg-eclipse .sg-lens::after,.sg-eclipse .sg-lens::before,.sg-eclipse::before{opacity:var(--sg-glass,1)}
+.sg-eclipse .sg-lens{background-color:rgb(255 245 230 / calc((1 - var(--sg-glass,1)) * .9))}
+.sg-eclipse[aria-checked=true] .sg-lens{background-color:rgb(32 29 28 / calc(1 - var(--sg-glass,1)))}
 @media(prefers-reduced-motion:reduce){.sg-eclipse{transition:none}}
 @media(forced-colors:active){.sg-eclipse,.sg-eclipse .sg-lens{outline:1px solid ButtonText}.sg-eclipse .sg-symbol{opacity:1!important}.sg-eclipse canvas{display:none}}

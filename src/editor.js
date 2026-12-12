@@ -59,7 +59,13 @@
     sampleArt.set(index,image);
     return image;
   }
-  const storageKey='silkglass-draft-1:'+location.pathname;
+  const storageKey='silkglass-draft-1:'+location.pathname.replace(/studio\.html$/,'');
+  try{
+    const old=storageKey+'index.html';
+    if(!sessionStorage.getItem(storageKey)&&sessionStorage.getItem(old)){
+      sessionStorage.setItem(storageKey,sessionStorage.getItem(old));sessionStorage.removeItem(old);
+    }
+  }catch{}
   const val=el=>el.value.trim();
   const bytes=s=>new Blob([s]).size;
   const size=n=>n<1000000?Math.ceil(n/1000)+' KB':(n/1000000).toFixed(1)+' MB';
@@ -340,6 +346,7 @@
     sourceSite=html;
     embedded=document.createElement('iframe');
     embedded.title='Fold preview and downloads';
+    embedded.allow='clipboard-write';
     embedded.setAttribute('sandbox','allow-scripts allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox');
     embedded.srcdoc=foldStudio;
     find('#fold-state').textContent='Preparing your card…';

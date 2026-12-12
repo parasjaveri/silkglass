@@ -1,7 +1,7 @@
 {
   "name": "silkglass",
   "version": "1.4.0",
-  "description": "Make a personal website for your work and writing. Export one self-contained HTML file in the browser or with Node.",
+  "description": "Interactive web components for HTML, React and Next.js. Try the Eclipse theme switch, Glide navigation, Ink signatures and an offline portfolio editor.",
   "author": {
     "name": "Paras Javeri",
     "url": "https://parasjaveri.com/"
@@ -28,10 +28,18 @@
     "portfolio"
   ],
   "main": "./silkglass.js",
+  "bin": { "silkglass": "./cli.cjs" },
   "browser": "./silkglass.js",
   "sideEffects": true,
   "files": [
     "index.html",
+    "studio.html",
+    "cli.cjs",
+    "src/examples.js",
+    "glide.js",
+    "ink.js",
+    "skills/silkglass/SKILL.md",
+    "fold/index.html",
     "eclipse.js",
     "eclipse.html",
     "example.json",

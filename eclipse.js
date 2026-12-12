@@ -1,7 +1,7 @@
 /*! Silkglass Eclipse · MIT · Copyright (c) 2026 Paras Javeri */
 (function(root){
   'use strict';
-  const style="/* One glass surface, scaled by the width of its button. */\n.sg-eclipse{--sg-w:108px;position:relative;isolation:isolate;display:inline-block;flex:none;vertical-align:middle;box-sizing:border-box;appearance:none;margin:0;border:0;padding:0;width:var(--sg-w);height:calc(var(--sg-w)*.43);border-radius:100vmax;cursor:pointer;color:#241c16;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent;box-shadow:0 .085em .24em #1c100d1f,inset .02em .045em .1em #fff,inset -.04em -.06em .09em #fff9,inset .025em .05em .15em #35281e47;backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);-webkit-backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);font-size:calc(var(--sg-w)*.075);line-height:1;transition:background-color .65s,box-shadow .66s,color .55s}\n.sg-eclipse:focus-visible{outline:3px solid #5086ff;outline-offset:5px}\n.sg-eclipse::before,.sg-eclipse .sg-lens::before{z-index:1;content:\"\";position:absolute;inset:0;padding:max(1px,.045em);border-radius:inherit;background:linear-gradient(147deg,#fffc 4%,white 14%,#57463f5e 32%,#fff8 48%,#24191355 63%,white 81%,#efdbc582);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}\n.sg-eclipse .sg-lens{position:absolute;z-index:2;top:5%;left:3.3%;width:47%;height:90%;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(ellipse at 55% 80%,#fff2e182,transparent 70%),linear-gradient(153deg,#fff8,#b3a69c3a 27%,#96897f47 47%,#fff8 82%,#44383142);box-shadow:.23em .29em .49em -.115em #190d064d,.04em .05em .09em #33211359,inset .04em .09em .13em #fff,inset .09em .14em .19em #3f291e70,inset -.07em -.09em .135em #fff9ed,inset -.105em -.135em .28em #41200d61;transform:translateX(0);overflow:hidden;pointer-events:none}\n.sg-eclipse .sg-lens::before{z-index:1;background:linear-gradient(145deg,#fff 7%,#ffffffe6 15%,#56463730 41%,#ede7dc24 65%,white 85%,#ffdabf)}\n.sg-eclipse::after{position:absolute;inset:0;border-radius:inherit;content:\"\";background:linear-gradient(150deg,#f9e5ca25,#08070960 54%,#bb9b8230),radial-gradient(ellipse at 10% 100%,#b8a28e70,#171516ac 53%,#39363638);opacity:var(--night,0);pointer-events:none;z-index:-1}\n.sg-eclipse .sg-lens::after{content:\"\";position:absolute;inset:-10% -29%;background:linear-gradient(151deg,#fff9 4%,transparent 35% 58%,#fff9ea29 59%,#fff7e24d 69%,#fff4 71%,transparent 86%);transform:translateX(var(--glint,0%))}\n.sg-eclipse .sg-symbol{position:absolute;z-index:1;width:10.2%;height:auto;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;top:50%;transform:translate(-50%,-50%);opacity:.78;pointer-events:none}\n.sg-eclipse .sg-day{left:26.8%}.sg-eclipse .sg-night{left:73.2%}\n.sg-eclipse .sg-lens canvas{position:absolute;inset:0;margin:auto;z-index:2;width:67%;height:auto;aspect-ratio:1;max-width:none;pointer-events:none}\n.sg-eclipse[aria-checked=true]{color:#fffbf3;box-shadow:0 .08em .45em #0602027d,inset .02em .045em .13em #fff5,inset -.03em -.05em .125em #fff5,inset .025em .05em .15em #000b}\n.sg-eclipse[aria-checked=true] .sg-lens{background:radial-gradient(ellipse at 56% 80%,#ffecd122,transparent 74%),linear-gradient(158deg,#f3e4d461,#3e3a393e 25%,#0807095e 47%,#211d1a55 80%,#facfa844);box-shadow:.14em .2em .44em -.08em #0009,.03em .05em .11em #0008,inset .045em .09em .123em #fff9,inset .11em .16em .16em #110d0b99,inset -.06em -.07em .145em #fff5e3d1,inset -.11em -.15em .27em #5540326b}\n.sg-eclipse[aria-checked=true] .sg-lens{transform:translateX(98.72%)}\n.sg-eclipse .sg-sky{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(154deg,#ffffff4f,#b2a29235 49%,#fff9ee72),radial-gradient(ellipse at 65% 100%,#fff8e8,#c9c2bd80 65%,#ede7e080);opacity:calc(1 - var(--night,0))}\n.sg-eclipse[aria-checked=true] .sg-night,.sg-eclipse[aria-checked=false] .sg-day{opacity:0}\n.sg-eclipse:hover .sg-lens{filter:brightness(1.06)}\n@media(prefers-reduced-motion:reduce){.sg-eclipse{transition:none}}\n@media(forced-colors:active){.sg-eclipse,.sg-eclipse .sg-lens{outline:1px solid ButtonText}.sg-eclipse .sg-symbol{opacity:1!important}.sg-eclipse canvas{display:none}}";
+  const style="/* One glass surface, scaled by the width of its button. */\n.sg-eclipse{--sg-w:108px;position:relative;isolation:isolate;display:inline-block;flex:none;vertical-align:middle;box-sizing:border-box;appearance:none;margin:0;border:0;padding:0;width:var(--sg-w);height:calc(var(--sg-w)*.43);border-radius:100vmax;cursor:pointer;color:#241c16;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent;box-shadow:0 .085em .24em #1c100d1f,inset .02em .045em .1em #fff,inset -.04em -.06em .09em #fff9,inset .025em .05em .15em #35281e47;backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);-webkit-backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);font-size:calc(var(--sg-w)*.075);line-height:1;transition:background-color .65s,box-shadow .66s,color .55s}\n.sg-eclipse:focus-visible{outline:3px solid #5086ff;outline-offset:5px}\n.sg-eclipse::before,.sg-eclipse .sg-lens::before{z-index:1;content:\"\";position:absolute;inset:0;padding:max(1px,.045em);border-radius:inherit;background:linear-gradient(147deg,#fffc 4%,white 14%,#57463f5e 32%,#fff8 48%,#24191355 63%,white 81%,#efdbc582);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}\n.sg-eclipse .sg-lens{position:absolute;z-index:2;top:5%;left:3.3%;width:47%;height:90%;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(ellipse at 55% 80%,#fff2e182,transparent 70%),linear-gradient(153deg,#fff8,#b3a69c3a 27%,#96897f47 47%,#fff8 82%,#44383142);box-shadow:.23em .29em .49em -.115em #190d064d,.04em .05em .09em #33211359,inset .04em .09em .13em #fff,inset .09em .14em .19em #3f291e70,inset -.07em -.09em .135em #fff9ed,inset -.105em -.135em .28em #41200d61;transform:translateX(0);overflow:hidden;pointer-events:none}\n.sg-eclipse .sg-lens::before{z-index:1;background:linear-gradient(145deg,#fff 7%,#ffffffe6 15%,#56463730 41%,#ede7dc24 65%,white 85%,#ffdabf)}\n.sg-eclipse::after{position:absolute;inset:0;border-radius:inherit;content:\"\";background:linear-gradient(150deg,#f9e5ca25,#08070960 54%,#bb9b8230),radial-gradient(ellipse at 10% 100%,#b8a28e70,#171516ac 53%,#39363638);opacity:var(--night,0);pointer-events:none;z-index:-1}\n.sg-eclipse .sg-lens::after{content:\"\";position:absolute;inset:-10% -29%;background:linear-gradient(151deg,#fff9 4%,transparent 35% 58%,#fff9ea29 59%,#fff7e24d 69%,#fff4 71%,transparent 86%);transform:translateX(var(--glint,0%))}\n.sg-eclipse .sg-symbol{position:absolute;z-index:1;width:10.2%;height:auto;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;top:50%;transform:translate(-50%,-50%);opacity:.78;pointer-events:none}\n.sg-eclipse .sg-day{left:26.8%}.sg-eclipse .sg-night{left:73.2%}\n.sg-eclipse .sg-lens canvas{position:absolute;inset:0;margin:auto;z-index:2;width:67%;height:auto;aspect-ratio:1;max-width:none;pointer-events:none}\n.sg-eclipse[aria-checked=true]{color:#fffbf3;box-shadow:0 .08em .45em #0602027d,inset .02em .045em .13em #fff5,inset -.03em -.05em .125em #fff5,inset .025em .05em .15em #000b}\n.sg-eclipse[aria-checked=true] .sg-lens{background:radial-gradient(ellipse at 56% 80%,#ffecd122,transparent 74%),linear-gradient(158deg,#f3e4d461,#3e3a393e 25%,#0807095e 47%,#211d1a55 80%,#facfa844);box-shadow:.14em .2em .44em -.08em #0009,.03em .05em .11em #0008,inset .045em .09em .123em #fff9,inset .11em .16em .16em #110d0b99,inset -.06em -.07em .145em #fff5e3d1,inset -.11em -.15em .27em #5540326b}\n.sg-eclipse[aria-checked=true] .sg-lens{transform:translateX(98.72%)}\n.sg-eclipse .sg-sky{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(154deg,#ffffff4f,#b2a29235 49%,#fff9ee72),radial-gradient(ellipse at 65% 100%,#fff8e8,#c9c2bd80 65%,#ede7e080);opacity:calc(1 - var(--night,0))}\n.sg-eclipse[aria-checked=true] .sg-night,.sg-eclipse[aria-checked=false] .sg-day{opacity:0}\n.sg-eclipse:hover .sg-lens{filter:brightness(1.06)}\n.sg-eclipse{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}\n.sg-eclipse[data-dragging]{cursor:grabbing}\n.sg-eclipse .sg-lens::after,.sg-eclipse .sg-lens::before,.sg-eclipse::before{opacity:var(--sg-glass,1)}\n.sg-eclipse .sg-lens{background-color:rgb(255 245 230 / calc((1 - var(--sg-glass,1)) * .9))}\n.sg-eclipse[aria-checked=true] .sg-lens{background-color:rgb(32 29 28 / calc(1 - var(--sg-glass,1)))}\n@media(prefers-reduced-motion:reduce){.sg-eclipse{transition:none}}\n@media(forced-colors:active){.sg-eclipse,.sg-eclipse .sg-lens{outline:1px solid ButtonText}.sg-eclipse .sg-symbol{opacity:1!important}.sg-eclipse canvas{display:none}}";
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>(x=clamp(x),x*x*(3-2*x));
   // Draw the eclipse at a fixed resolution. Only the moving glyph is rasterized.
@@ -50,7 +50,7 @@
     }
     g.restore();
   }
-  function mount(el,{dark=false,onChange=()=>{},onFrame=()=>{}}={}){
+  function mount(el,{dark=false,width,duration=1180,glass=1,onChange=()=>{},onFrame=()=>{}}={}){
     if(!document.getElementById('sg-eclipse-style')){
       const sheet=document.createElement('style');sheet.id='sg-eclipse-style';sheet.textContent=style;document.head.append(sheet);
     }
@@ -59,7 +59,10 @@
     const lens=el.lastElementChild,g=lens.firstChild.getContext('2d'),day=el.firstElementChild,moon=day.nextElementSibling;
     const sky=document.createElement('span');sky.className='sg-sky';sky.setAttribute('aria-hidden','true');el.prepend(sky);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-    let current=+dark,frame=0;
+    const events=new AbortController(),listen=(name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
+    let current=+dark,frame=0,drag,swallow=false;
+    if(Number.isFinite(width))el.style.setProperty('--sg-w',Math.max(48,width)+'px');
+    el.style.setProperty('--sg-glass',clamp(glass));
     function show(t){
       current=t;
       const k=clamp(t),middle=Math.sin(k*Math.PI);
@@ -75,10 +78,10 @@
       cancelAnimationFrame(frame);
       el.setAttribute('aria-checked',String(dark));el.title=dark?'Switch to light mode':'Switch to dark mode';
       const from=current,to=+dark;
-      if(reduce.matches||!animate||Math.abs(to-from)<.005){show(to);return}
-      const start=performance.now(),duration=1180*Math.max(.4,Math.abs(to-from));
+      if(reduce.matches||!animate||duration<=0||Math.abs(to-from)<.005){show(to);return}
+      const start=performance.now(),length=duration*Math.max(.24,Math.abs(to-from));
       function tick(now){
-        const p=clamp((now-start)/duration);
+        const p=clamp((now-start)/length);
         // Two accelerations leave time for the gold rim at the midpoint.
         const k=.46*ease(p/.46)+.10*ease((p-.26)/.48)+.44*ease((p-.55)/.4)+.012*Math.sin(clamp((p-.84)/.16)*Math.PI);
         show(from+(to-from)*k);
@@ -86,12 +89,55 @@
       }
       frame=requestAnimationFrame(tick);
     }
-    el.onclick=()=>{set(!dark);onChange(dark)};
+    listen('pointerdown',e=>{
+      if(e.button!==0||!e.isPrimary||drag)return;
+      swallow=false;
+      drag={id:e.pointerId,x:e.clientX,last:e.clientX,at:e.timeStamp,speed:0,travel:el.getBoundingClientRect().width*.464};
+      el.setPointerCapture(e.pointerId);
+    });
+    listen('pointermove',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x;
+      if(!drag.active){
+        if(Math.abs(dx)<3)return;
+        drag.active=true;drag.start=current;cancelAnimationFrame(frame);
+        el.setAttribute('data-dragging','');
+      }
+      const t=clamp(drag.start+dx/drag.travel);
+      drag.speed=(e.clientX-drag.last)/Math.max(8,e.timeStamp-drag.at)/drag.travel;
+      drag.at=e.timeStamp;drag.last=e.clientX;
+      // A soft detent lets the ring stay visible while the pointer is still.
+      const delta=t-.5;
+      show(.5+delta*ease((Math.abs(delta)-.035)/.095));
+    });
+    function finish(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      const d=drag;drag=null;
+      el.removeAttribute('data-dragging');
+      if(!d.active)return;
+      swallow=true;
+      const velocity=e.timeStamp-d.at<80?d.speed:0;
+      const projected=current+Math.max(-.22,Math.min(.22,velocity*85));
+      const next=e.type==='pointerup'?projected>=.5:dark;
+      const changed=next!==dark;
+      set(next);
+      if(changed)onChange(dark);
+    }
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])listen(name,finish);
+    listen('click',e=>{
+      if(swallow&&e.detail){swallow=false;e.preventDefault();return}
+      set(!dark);onChange(dark);
+    });
     set(dark,false);el.hidden=false;
-    return {set,get dark(){return dark}};
+    function destroy(){
+      cancelAnimationFrame(frame);events.abort();el.removeAttribute('data-dragging');
+      el.replaceChildren();el.hidden=true;el.classList.remove('sg-eclipse');
+      for(const name of ['--sg-w','--sg-glass','--night'])el.style.removeProperty(name);
+    }
+    return {set,destroy,get dark(){return dark}};
   }
   // Reflect the current choice in the page, even if storage is unavailable.
-  function page(el,{mode='system',key='',onChange=()=>{}}={}){
+  function page(el,{mode='system',key='',onChange=()=>{},onFrame=()=>{},...options}={}){
     const os=matchMedia('(prefers-color-scheme: dark)');
     const html=document.documentElement;
     const valid=value=>value==='dark'||value==='light';
@@ -106,20 +152,21 @@
       document.dispatchEvent(new CustomEvent('silkglass-scheme',{detail:dark}));
     }
     const active=()=>valid(mode)?mode==='dark':os.matches;
-    const control=mount(el,{dark:active(),onFrame:t=>apply(t>=.45),onChange(dark){
+    const control=mount(el,{...options,dark:active(),onFrame:t=>{apply(t>=.45);onFrame(t)},onChange(dark){
       mode=dark?'dark':'light';
       if(key)try{localStorage.setItem(key,mode)}catch{}
       onChange(mode);
       if(el.id==='appearance'&&window!==parent)parent.postMessage({type:'silkglass-appearance',mode},'*');
     }});
     function set(next,animate=true){mode=next;control.set(active(),animate)}
-    if(el.id==='appearance'&&window!==parent&&location.href==='about:srcdoc'){
-      addEventListener('message',e=>{
-        if(e.source===parent&&e.data?.type==='silkglass-preview'&&valid(e.data.mode))set(e.data.mode);
-      });
+    function preview(e){
+      if(e.source===parent&&e.data?.type==='silkglass-preview'&&valid(e.data.mode))set(e.data.mode);
     }
-    os.addEventListener('change',()=>{if(!valid(mode))set('system',false)});
-    return {set,get mode(){return mode}};
+    if(el.id==='appearance'&&window!==parent&&location.href==='about:srcdoc')addEventListener('message',preview);
+    function follow(){if(!valid(mode))set('system',false)}
+    os.addEventListener('change',follow);
+    function destroy(){control.destroy();os.removeEventListener('change',follow);removeEventListener('message',preview)}
+    return {set,destroy,get mode(){return mode}};
   }
   root.SilkglassEclipse={mount,page};
 })(globalThis);

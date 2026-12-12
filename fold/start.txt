@@ -7,7 +7,9 @@ For another example, drop Book-portfolio.png into the viewer or choose Open file
 
 To start fresh, open Fold.html in a new tab, choose Make my card and type your name. Add a photo, project title and story. You can also load a website exported by Silkglass and choose a project image as the cover in Edit card.
 
-Choose Save card, then Animated HTML for a card that unfolds in a desktop browser. Choose Plain HTML for a website without the opening animation. Switch between light and dark using the sun and moon.
+Choose Share card, then Animated HTML for a card that unfolds in a desktop browser. Choose Plain HTML for a website without the opening animation. Switch between light and dark using the sun and moon.
+
+For a small text card, choose Copy card link. Anyone with the full link can read the whole portfolio. Recipients need the online viewer to open the link.
 
 For a picture, use Copy message for recipient and Download PNG. Send the original PNG as a file with that message. Ordinary photo apps show a picture. Screenshots or apps that strip metadata can lose the site. A QR code opens the creator’s website or the Fold file opener. Anyone with a card can read the full portfolio inside. Share only the details you intend to make public.
 

@@ -19,6 +19,8 @@
 <style>/*css*/</style>
 </head>
 <body>
+<script>if(location.hash.startsWith('#card'))document.body.classList.add('recipient')</script>
+<div id="sharedError" hidden><p role="alert"></p><a href="index.html">Open Fold</a></div>
 <header>
   <div class="brand"><svg viewBox="0 0 36 32" width="32" aria-hidden="true"><path d="M0 8 11 1v23L0 31zm12.6 0 11-7v23l-11 7zm12.6 0L36 1v23l-10.8 7z"/></svg><b>Fold</b><span>by Silkglass</span></div>
   <div class="menu"><button id="fold-theme" hidden></button><button id="explain">How it works</button><button id="open">Open file <svg viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></button></div>
@@ -26,12 +28,12 @@
 </header>
 <main>
   <div class="headline"><h1>A website inside <em>a PNG.</em></h1>
-  <p id="clue">Tap the card to see two projects. Send your own as a PNG that opens in Fold.</p></div>
+  <p id="clue">Tap to unfold the example. Share your own as a link, HTML or PNG.</p></div>
 <!--stage-->
   <div id="controls">
     <div id="closedActions"><button id="edit"><span>Make my card</span> <svg viewBox="0 0 20 20"><path d="m3 17 1-5 10-10 4 4-10 10zM11 5l4 4"/></svg></button>
     <button class="primary" id="unfold">Unfold website <svg viewBox="0 0 20 20"><path d="M2 10h16M11 3l7 7-7 7"/></svg></button>
-    <button id="png">Save card <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
+    <button id="png">Share card <svg viewBox="0 0 20 20"><path d="M10 14V2m-5 5 5-5 5 5M3 13v5h14v-5"/></svg></button></div>
     <div id="openActions" hidden><button id="refold"><svg viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Fold back</button>
     <button class="primary" id="make">Make my card</button>
     <button id="html"><span>Save demo HTML</span> <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
@@ -84,8 +86,8 @@
 <dialog id="guide">
  <button class="x" aria-label="Close">×</button>
  <h2>How Fold works</h2>
- <h3>Make a card</h3><p>Choose <b>Make my card</b>. Add a project photo and its story, or start with your name alone. For more projects, open a <a href="https://parasjaveri.github.io/silkglass/" target="_blank" rel="noopener noreferrer">Silkglass</a> HTML export and choose <b>Edit card</b> to pick your cover.</p>
- <h3>Send the original</h3><p>Choose <b>Save card</b>, then <b>Download PNG</b>. Send it as a file with the viewer link. Screenshots and image compression can lose the website. The QR opens your chosen address or Fold’s file opener if you leave the address blank.</p>
+ <h3>Make a card</h3><p>Choose <b>Make my card</b>. Add a project photo and its story, or start with your name alone. For more projects, open a <a href="https://parasjaveri.github.io/silkglass/studio.html" target="_blank" rel="noopener noreferrer">Silkglass</a> HTML export and choose <b>Edit card</b> to pick your cover.</p>
+ <h3>Share a card</h3><p>Choose <b>Share card</b>. Copy a link for a small text card or send <b>Animated HTML</b> for a card with photos. For a PNG, send the original file with the viewer link. Screenshots and image compression can lose the website. The QR opens your chosen address or Fold’s file opener if you leave the address blank.</p>
  <h3>Send a card that opens directly</h3><p>Choose <b>Animated HTML</b>. Open the file in a desktop browser and click the card to unfold it. <b>Plain HTML</b> opens the site straight away. Both work offline.</p>
  <h3>Open a card</h3><p>Drop the original PNG into Fold, or choose <b>Open file</b>. The picture holds the site’s text, project images, links and design settings. <b>Save website</b> gives you an editable Silkglass HTML file.</p>
  <p>Send the PNG with <a href="https://parasjaveri.github.io/silkglass/fold/" target="_blank" rel="noopener noreferrer">the Fold viewer link</a> or the <a href="https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip" download>offline kit</a>. External links need internet access.</p>
@@ -93,7 +95,10 @@
 </dialog>
 <dialog id="review" aria-labelledby="reviewTitle"><button class="x" aria-label="Close">×</button><h2 id="reviewTitle">Share your site</h2>
  <p id="summary"></p><div id="list"></div>
- <p><b>Anyone with the file can see everything inside.</b></p>
+ <p><b>Anyone with the link or file can read the entire site.</b></p>
+ <button id="shareLink" class="primary" type="button">Copy card link</button>
+ <textarea id="linkText" hidden readonly rows="2" aria-label="Card link"></textarea>
+ <p class="privacy" id="linkStatus" role="status"></p>
  <button id="animated" class="primary">Animated HTML ↓</button>
  <p class="privacy">Open in a desktop browser. Tap the postcard to unfold your site, even offline.</p>
  <p id="animationError" role="alert" hidden></p>

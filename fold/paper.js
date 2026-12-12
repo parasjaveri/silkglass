@@ -119,5 +119,5 @@ function foldPaper(rendered,change,scope=document){
     reduce.removeEventListener('change',preference);
   }
   size();load(rendered);
-  return {load,go,dispose,seek:n=>{cancelAnimationFrame(frame);frame=null;draw(n)},get progress(){return t}};
+  return {load,go,size,dispose,seek:n=>{cancelAnimationFrame(frame);frame=null;draw(n)},get progress(){return t}};
 }

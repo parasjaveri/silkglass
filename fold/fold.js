@@ -120,5 +120,30 @@
     const {url,ink,coverIndex}=saved?JSON.parse(decodeURIComponent(saved[1])):{};
     return clean({url,ink,coverIndex,...options,site:readSite(html),quick:false});
   }
-  return Object.freeze({pack,unpack,fromHTML,clean,makeCard,cardFields});
+  const linkPrefix='https://parasjaveri.github.io/silkglass/fold/#card=';
+  const maxToken=2000-linkPrefix.length;
+  const checksum=bytes=>crc(bytes).toString(16).padStart(8,'0');
+  function cardLink(input){
+    const model=clean(input);
+    if([...model.site.work,...model.site.writing].some(row=>row.image))
+      fail('This card has photos. Send the animated HTML to keep every image.');
+    const bytes=enc.encode(JSON.stringify(model));
+    if(4*Math.ceil(bytes.length/3)+9>maxToken)fail('Too much text for one link. Send the animated HTML to keep everything.');
+    const text=btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+    return linkPrefix+text+'.'+checksum(bytes);
+  }
+  function readLink(hash){
+    const message='This card link is incomplete or unsupported. Ask for the full link or the animated HTML.';
+    const token=hash.startsWith('#card=')?hash.slice(6):'';
+    if(token.length>maxToken||!/^[-_a-zA-Z0-9]+\.[0-9a-f]{8}$/.test(token))fail(message);
+    try{
+      const [text,sum]=token.split('.');
+      const bytes=Uint8Array.from(atob(text.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+      if(checksum(bytes)!==sum)fail(message);
+      const obj=JSON.parse(dec.decode(bytes));
+      if(obj.version!==1||[...obj.site.work,...obj.site.writing].some(row=>row.image))fail(message);
+      return clean(obj);
+    }catch{fail(message)}
+  }
+  return Object.freeze({pack,unpack,fromHTML,clean,makeCard,cardFields,cardLink,readLink});
 });

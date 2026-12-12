@@ -61,3 +61,13 @@ for(const scheme of ['light','dark']){
  assert.equal(reopened.url,'https://example.org/');
 }
 console.log('Day and night modes, animated HTML cover and QR restoration PASS');
+{
+  const check=require('node:assert/strict');
+  const {makeCard,cardLink,readLink}=require('./fold.js');
+  const card=makeCard({name:'Ana 李',bio:'Design & type',title:'Atlas',link:'example.org'});
+  const link=cardLink(card);
+  check.ok(link.length<=2000);
+  check.deepEqual(readLink(new URL(link).hash),card);
+  check.throws(()=>readLink(new URL(link).hash.slice(0,-3)),/incomplete/);
+  check.throws(()=>cardLink({...card,site:{...card.site,about:'abc'.repeat(1500)}}),/Too much text/);
+}
