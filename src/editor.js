@@ -1,10 +1,17 @@
 (() => {
   'use strict';
-  const {createSite,readSite,website}=window.SilkglassSite;
+  const {createSite,website}=window.SilkglassSite;
   const find=q=>document.querySelector(q);
   const form=find('form'), inputs=form.elements, preview=find('iframe');
   const body=document.body, sections=['work','writing'];
-  const fields=['name','bio','email','about','motion','type','colour','layout'];
+  const fields=['name','bio','email','about','motion','type','colour','layout','scheme'];
+  if(location.protocol==='file:')find('.eclipse-demo').href='https://parasjaveri.github.io/silkglass/eclipse.html';
+  const appearance=SilkglassEclipse.page(find('#studio-theme'),{mode:'system',onChange(mode){
+    inputs.scheme.value=mode;changed=true;save();
+    preview.contentWindow.postMessage({type:'silkglass-preview',mode},'*');
+    find('#size').textContent=size(bytes(createSite(visibleModel(read()))));
+  }});
+  let cardOptions={};
   for(let j=-24;j<=24;j++){
     const line=document.createElementNS('http://www.w3.org/2000/svg','path');
     line.setAttribute('d','M-10 '+(53+j*1.1)+' C84 '+(100-j)+' 91 '+(73+j*.9)+' 181 80 S305 '+(100+j*.8)+' 360 '+(41-j));
@@ -210,7 +217,7 @@
     find('#clear').hidden=false;
     const label=find('#local-state');
     try{
-      sessionStorage.setItem(storageKey,JSON.stringify({data:draft(),edited}));
+      sessionStorage.setItem(storageKey,JSON.stringify({data:draft(),edited,card:options()}));
       label.textContent='Draft saved in this tab';
     }catch{
       try{sessionStorage.removeItem(storageKey)}catch{}
@@ -222,8 +229,15 @@
     if(section!=='design')edited=true;
     save();render(section);
   }
-  function populate(data){
+  function options(){
+    const {url,ink,cover}=cardOptions;
+    const coverIndex=cover?.isConnected&&cover.photo?Array.from(find('#work .items').children).filter(row=>row.querySelector('.title').value.trim()).indexOf(cover):-1;
+    return {url,ink,coverIndex:coverIndex<0?undefined:coverIndex};
+  }
+  function populate(data,card={}){
     for(const key of fields)inputs[key].value=data[key]||'';
+    inputs.scheme.value=data.scheme||'system';
+    appearance.set(inputs.scheme.value,false);
     inputs.glass.value=data.glass?'glass':'solid';
     for(const key of sections){
       const items=find('#'+key+' .items');
@@ -233,16 +247,25 @@
       updateRows(key);
     }
     find('#about').open=!!data.about;
+    cardOptions={url:card.url,ink:card.ink,cover:Array.from(find('#work .items').children).filter(row=>row.querySelector('.title').value.trim())[card.coverIndex]};
     status.replaceChildren();
+  }
+  function exampleSite(data){
+    const model={...example,colour:data.colour,motion:data.motion,type:data.type,glass:data.glass,layout:data.layout,scheme:data.scheme};
+    if(data.layout==='gallery'){
+      model.work=example.work.map((r,i)=>({...r,image:bookCover(i),alt:i?'Orange field guide with contour lines':'Ivory reading journal with a blue geometric fan'}));
+    }
+    return model;
+  }
+  function isExample(data){
+    return !edited&&!data.name&&!data.bio&&!data.email&&!data.about&&!data.work.length&&!data.writing.length;
+  }
+  function visibleModel(data){
+    return isExample(data)?exampleSite(data):{...data,name:data.name||'Your name'};
   }
   function render(section=''){
     clearTimeout(timer);
-    const data=read();
-    const sample=!edited&&!data.name&&!data.bio&&!data.email&&!data.about&&!data.work.length&&!data.writing.length;
-    const model=sample?{...example,colour:data.colour,motion:data.motion,type:data.type,glass:data.glass,layout:data.layout}:{...data,name:data.name||'Your name'};
-    if(sample&&data.layout==='gallery'){
-      model.work=example.work.map((r,i)=>({...r,image:bookCover(i),alt:i?'Orange field guide with contour lines':'Ivory reading journal with a blue geometric fan'}));
-    }
+    const data=read(),sample=isExample(data),model=visibleModel(data);
     find('#mode').textContent=sample?'Example site':'Your site';
     find('.hint').textContent=sample?'Type your name to replace the example.':'Your site fits in one HTML file.';
     const doc=createSite(model);
@@ -259,13 +282,20 @@
       .replace('</body>','<script>'+bridge+'<\/script></body>');
   }
   window.addEventListener('message',e=>{
-    if(e.source===preview.contentWindow&&typeof e.data?.paused==='boolean')paused=e.data.paused;
+    if(e.source!==preview.contentWindow)return;
+    if(typeof e.data?.paused==='boolean')paused=e.data.paused;
+    if(e.data?.type==='silkglass-appearance'&&['dark','light'].includes(e.data.mode)){
+      inputs.scheme.value=e.data.mode;
+      appearance.set(e.data.mode);
+      changed=true;save();
+    }
   });
   form.addEventListener('input',e=>{
     if(e.target.type==='file')return;
     e.target.setCustomValidity('');
     const section=e.target.closest('details')?.id;
     const isStyle=section==='design'||e.target.name==='layout';
+    if(e.target.name==='scheme')appearance.set(inputs.scheme.value);
     if(!isStyle)edited=true;
     changed=true;clearTimeout(timer);clearTimeout(saveTimer);
     saveTimer=setTimeout(save,120);
@@ -303,11 +333,50 @@
   }
   form.noValidate=true;
   let exportText='';
+  const cardDialog=find('#card-studio');
+  let embedded,sourceSite,exampleCard=false;
+  function showCard(html,sample=false){
+    exampleCard=sample;
+    sourceSite=html;
+    embedded=document.createElement('iframe');
+    embedded.title='Fold preview and downloads';
+    embedded.setAttribute('sandbox','allow-scripts allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox');
+    embedded.srcdoc=foldStudio;
+    find('#fold-state').textContent='Preparing your card…';
+    cardDialog.append(embedded);
+    cardDialog.showModal();
+  }
+  find('#back').onclick=()=>cardDialog.close();
+  cardDialog.onclose=()=>{embedded?.remove();embedded=null;sourceSite=''};
+  window.addEventListener('message',e=>{
+    if(!embedded||e.source!==embedded.contentWindow||!cardDialog.open)return;
+    if(e.data?.type==='fold-ready'){
+      embedded.contentWindow.postMessage({type:'fold-site',html:sourceSite,options:exampleCard?{}:options()},'*');
+    }
+    if(e.data?.type==='fold-error')find('#fold-state').textContent='Could not prepare a card. Try a smaller project image.';
+    if(e.data?.type==='fold-scheme'){
+      const mode=e.data.scheme;
+      if(mode!=='light'&&mode!=='dark')return;
+      inputs.scheme.value=mode;appearance.set(mode,false);commit('design');
+    }
+    if(e.data?.type==='fold-cover'){
+      const {ink,url,coverIndex}=e.data;
+      const rows=Array.from(find('#work .items').children).filter(row=>row.querySelector('.title').value.trim());
+      if(!exampleCard)cardOptions={url,ink,cover:rows[coverIndex]};
+      find('#fold-state').textContent=exampleCard?'Example card':'Your draft stays here';
+      if(changed)save();
+    }
+  });
   form.onsubmit=e=>{
     e.preventDefault();
     if(changed)save();
     if(busy){tell('Wait for the image to finish processing.');return}
     const data=read();
+    const fold=e.submitter===find('#fold-site');
+    if(fold&&isExample(data)){
+      // Let visitors explore using the visible example without touching the draft.
+      showCard(createSite(exampleSite(data)),true);return;
+    }
     const invalid=form.querySelector(':invalid');
     if(invalid){
       switchView(false);
@@ -322,6 +391,7 @@
       tell('To keep the site editable, use up to 500 entries and 25 MB. Remove a file or shorten the list.');
       return;
     }
+    if(fold){showCard(exportText);return}
     const rows=[...data.work,...data.writing], list=find('#review-links');
     const links=rows.filter(r=>r.url);
     const missing=data.work.filter(r=>r.image&&!r.alt.trim()).length;
@@ -372,16 +442,18 @@
     const file=e.target.files[0];e.target.value='';
     if(!file)return;
     try{
-      if(file.size>25e6)throw Error();
-      const data=readSite(createSite(readSite(await file.text())));
+      const png=/\.png$/i.test(file.name)||file.type==='image/png';
+      if(file.size>(png?32e6:25e6))throw Error();
+      const card=png?SilkglassFold.unpack(new Uint8Array(await file.arrayBuffer())):SilkglassFold.fromHTML(await file.text());
+      const data=card.site;
       if(changed&&!confirm('Replace the current edits with this saved website?'))return;
-      paused=false;populate(data);commit();inputs.name.focus();tell('Site reopened. You can keep editing.');
-    }catch{tell('Choose a Silkglass HTML file up to 25 MB. Your draft is unchanged.')}
+      paused=false;populate(data,card);commit();inputs.name.focus();tell('Site reopened. You can keep editing.');
+    }catch{tell('Choose a Silkglass HTML file up to 25 MB or an original Fold PNG up to 32 MB. Your draft is unchanged.')}
   };
   try{
     const restored=JSON.parse(sessionStorage.getItem(storageKey));
     if(restored?.data){
-      populate(restored.data);
+      populate(restored.data,restored.card);
       edited=restored.edited;changed=true;
       find('#clear').hidden=false;
       find('#local-state').textContent='Draft restored in this tab';

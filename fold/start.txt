@@ -1,15 +1,15 @@
 FOLD BY SILKGLASS
-0.1.0-alpha.2
+0.1.0-alpha.3
 
 Extract this folder. Open Fold.html in a browser with JavaScript and click the orange card.
 
 For another example, drop Book-portfolio.png into the viewer or choose Open file. The PNG holds both book covers and the portfolio text. Choose Save website to get an editable HTML file.
 
-To start fresh, open Fold.html in a new tab, choose Make my card and type your name. Add a photo, project title and story. You can also load a website exported by Silkglass 1.3 and choose a project image as the cover in Edit card.
+To start fresh, open Fold.html in a new tab, choose Make my card and type your name. Add a photo, project title and story. You can also load a website exported by Silkglass and choose a project image as the cover in Edit card.
 
-Choose Save PNG. Use Copy message for recipient and send the original PNG as a file with that message. Ordinary photo apps show a picture. Screenshots or apps that strip metadata can lose the site. A QR code opens the creator’s website or the Fold file opener. Anyone with a card can read the full portfolio inside. Share only the details you intend to make public.
+Choose Save card, then Animated HTML for a card that unfolds in a desktop browser. Choose Plain HTML for a website without the opening animation. Switch between light and dark using the sun and moon.
 
-To share the site without a viewer, choose Download HTML in the same window. Open index.html directly in a desktop browser.
+For a picture, use Copy message for recipient and Download PNG. Send the original PNG as a file with that message. Ordinary photo apps show a picture. Screenshots or apps that strip metadata can lose the site. A QR code opens the creator’s website or the Fold file opener. Anyone with a card can read the full portfolio inside. Share only the details you intend to make public.
 
 The offline viewer contains the software and font licences. Links to other sites require a connection.
 

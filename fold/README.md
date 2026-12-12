@@ -4,15 +4,15 @@ Send your portfolio as a picture. Open the original PNG in Fold to get the edita
 
 [**Make a card**](https://parasjaveri.github.io/silkglass/fold/) · [**Open a PNG**](https://parasjaveri.github.io/silkglass/fold/#open) · [**Download the offline kit**](https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip) · [**Watch the demo**](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.mp4?v=2)
 
-**See it work in a browser.** [Open the file picker](https://parasjaveri.github.io/silkglass/fold/#open). Save the book designer’s PNG from that window, then choose it. Both book covers appear. In our offline test, the recovered HTML matched the 277,828-byte [original](https://parasjaveri.github.io/silkglass/gallery.html) byte for byte.
+**See it work in a browser.** [Open the file picker](https://parasjaveri.github.io/silkglass/fold/#open). Save the book designer’s PNG from that window, then choose it. Both book covers appear. Alternatively, [open the animated card](https://parasjaveri.github.io/silkglass/fold/media/Noa-Ellis.html) directly and tap its cover.
 
 ## Try it
 
 1. [Open the viewer](https://parasjaveri.github.io/silkglass/fold/) or unzip the offline kit and open `Fold.html` in a browser with JavaScript. Drag the orange card left or choose **Unfold website**. Use **Fold back** to return.
 2. Choose **Make my card**. Enter your name and add a photo, project title, story or contact details. For a full portfolio, open a Silkglass HTML export or an HTML file from `examples/`. Choose **Edit card** to select a project image for the cover.
-3. Choose **Save PNG**. Only include information you are ready to share. The data is public to anyone with the file.
-4. Choose **Copy message for recipient** and **Download PNG**. Send the original as a file with that message. The recipient follows the viewer link and chooses the PNG. For direct viewing in a desktop browser, choose **Download HTML** instead.
-5. Choose **Save website** to get `index.html`. To edit that website in [Silkglass](https://parasjaveri.github.io/silkglass/), choose **Open file** and select the HTML.
+3. Use the sun and moon switch to change the theme. Choose **Save card**. Only include information you are ready to share. The data is public to anyone with the file.
+4. For a PNG, choose **Copy message for recipient** and **Download PNG**. Send the original as a file with that message. The recipient follows the viewer link and chooses the PNG. For a self-contained postcard, choose **Animated HTML**. The recipient opens it in a desktop browser and clicks the card. Choose **Plain HTML** to skip the animation.
+5. Choose **Save website** to get `index.html`. To edit that website in [Silkglass](https://parasjaveri.github.io/silkglass/), choose **Open file** and select the HTML or the original Fold PNG.
 
 A normal image viewer displays a static poster. Sites that resize pictures or remove metadata may discard the portfolio. Screenshots and printed cards do not contain the recoverable site. The QR opens your chosen website or the Fold file opener. You still need the original PNG to recover the portfolio. External links need an internet connection.
 
@@ -42,11 +42,13 @@ writeFileSync('recovered.html', createSite(unpack(card).site), {flag:'wx'})
 
 Find the browser viewer at `node_modules/silkglass-fold/index.html`. The low-level codec preserves the supplied PNG pixels and metadata. Remove any private information first. Generate your own visible QR when supplying a cover directly.
 
-Use `npm ci --ignore-scripts`, `npm run build` and `npm test` in the source folder. Edit `paper.js` for the two folding axes, `print.js` for the name-seeded metal sculpture, and `studio.js` for the interface. The three sample exports are from Silkglass 1.3.0.
+Use `npm ci --ignore-scripts`, `npm run build` and `npm test` in the source folder. Edit `paper.js` for the two folding axes, `print.js` for the name-seeded metal sculpture, and `studio.js` for the interface. The three sample exports are from Silkglass 1.4.0.
 
 ## Format
 
-Fold 0.1.0-alpha.2 uses the Silkglass 1.3 renderer. Optional `quick` and `websiteRow` flags distinguish projects from generated website links. Optional `coverIndex` selects an existing project image for the browser postcard. The first alpha lacked these fields. Check older files for duplicate links before sending. Complex portfolios keep their project data and remain editable through the Silkglass editor.
+The 0.1.0-alpha.3 source uses the Silkglass 1.4 renderer. Older PNGs reopen with the current renderer, so their HTML can differ. The optional site setting `scheme` selects light or dark mode. Older readers may ignore it. Optional `quick` and `websiteRow` flags distinguish projects from generated website links. Optional `coverIndex` selects an existing project image for the browser postcard. The first alpha lacked these fields. Check older files for duplicate links before sending. Complex portfolios keep their project data and remain editable through the Silkglass editor.
+
+Animated HTML keeps the original site markup and a `silkglass-card` meta tag with the QR address, paper colour and cover index. Its temporary cover uses the same two hinges as Fold. Direct links to sections and browsers without JavaScript skip the cover. Some mail apps block HTML attachments, so check the file on the receiving device.
 
 One standard PNG iTXt chunk immediately precedes IEND. Keyword `Silkglass Fold`, no compression, empty language and translated keyword, UTF-8 JSON with fields `version`, `url`, `ink` and `site`. The reader checks chunk boundaries, CRCs and version. A CRC detects accidental damage, not authorship. Only the recognised fields, text, HTTP(S) addresses and embedded JPEG, PNG or WebP pictures are used to regenerate the page with the bundled renderer. Extra HTML edits are not stored. This is not an arbitrary webpage archive. Preserve the original HTML when archiving.
 

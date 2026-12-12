@@ -18,7 +18,21 @@ assert.equal(website(''),'');
 assert.throws(()=>website('file:///tmp/letter'));
 const me=createSite({name:'A & B',bio:'Words <pictures>',motion:'plain',work:[{title:'Test',url:'example.org'}]});
 for(const value of ['A &amp; B','Words &lt;pictures&gt;','https://example.org/','data:font/woff2','MIT License','SIL OPEN FONT LICENSE'])assert.ok(me.includes(value));
-for(const value of ['<script>', '<canvas', 'hello@example.com','id="writing"','href="#about"','src="http'])assert.ok(!me.includes(value));
+for(const value of ['<canvas aria-hidden="true">','hello@example.com','id="writing"','href="#about"','src="http'])assert.ok(!me.includes(value));
+// The plain layout includes the theme switch but no running wave renderer.
+assert.equal(me.match(/<script>/g).length,1);
+assert.ok(me.includes('id="appearance"')&&!me.includes('id="motion"'));
+for(const scheme of ['light','dark','system']){
+  const html=createSite({...sample,scheme});
+  assert.equal(readSite(html).scheme||'system',scheme);
+  assert.ok(html.includes('data-scheme="'+scheme+'"'));
+  assert.equal(createSite(readSite(html)),html);
+}
+assert.equal(createSite({...sample,scheme:'unknown'}),page);
+for(const file of ['site.js','assets/theme.js','gallery.html','portfolio.html','journal.html']){
+  const pinned='../fold/'+(file.endsWith('html')?'examples/':'')+file;
+  assert.ok(fs.readFileSync(require.resolve('../'+file)).equals(fs.readFileSync(require.resolve(pinned))),file+' differs in Fold');
+}
 assert.equal(createSite(read(me)),me);
 const brief=createSite({name:'Sam'});
 assert.doesNotMatch(brief,/<nav|<footer|href="#top"|href="#main"/);

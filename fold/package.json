@@ -1,6 +1,6 @@
 {
   "name": "silkglass-fold",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "description": "Create and recover Silkglass portfolios in PNG postcards.",
   "author": "Paras Javeri (https://parasjaveri.com/)",
   "homepage": "https://parasjaveri.github.io/silkglass/fold/",
@@ -39,6 +39,10 @@
     "studio.js",
     "index.tpl",
     "style.css",
+    "stage.css",
+    "stage.tpl",
+    "card.js",
+    "card.css",
     "build.cjs",
     "test.cjs",
     "examples/*.html"

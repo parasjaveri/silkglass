@@ -1,6 +1,6 @@
 {
   "name": "silkglass",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Make a personal website for your work and writing. Export one self-contained HTML file in the browser or with Node.",
   "author": {
     "name": "Paras Javeri",
@@ -32,6 +32,8 @@
   "sideEffects": true,
   "files": [
     "index.html",
+    "eclipse.js",
+    "eclipse.html",
     "example.json",
     "site.js",
     "assets/theme.js",

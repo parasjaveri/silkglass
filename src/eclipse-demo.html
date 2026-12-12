@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipse · Silkglass</title>
+<meta name="description" content="Switch between sunlight and moonlight on silk. A small, open-source dark mode switch for your website.">
+<meta name="theme-color" content="#e8e1d8">
+<style>
+/*font*/
+*{box-sizing:border-box}
+body{margin:0;background:#ede6dd;color:#281f19;font:510 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.025em}
+main{min-height:100svh;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+#cloth,#cloth canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cloth{z-index:-1;background:linear-gradient(153deg,#e3dacf,#fff7f0,#a59b91)}
+header,footer{position:absolute;left:4vw;right:4vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{top:4vh}footer{bottom:4vh;font-size:14px}
+a{text-decoration:none;color:inherit;padding:10px 0}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+header a:first-child{font-size:23px;font-weight:620;letter-spacing:-.07em;display:flex;align-items:center;gap:7px}
+header a,footer a,footer span{text-shadow:0 1px 8px #fff8}
+[data-night] :is(header a,footer a,footer span){text-shadow:0 1px 8px #000,0 1px 2px #0008}
+svg{width:34px;fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round}
+#eclipse{--sg-w:min(61vw,94vh,820px)}
+footer a{display:flex;align-items:center;gap:7px}
+footer svg{width:18px;stroke-width:1.6}
+@media(max-width:680px){#eclipse{--sg-w:84vw}header,footer{left:6vw;right:6vw;font-size:13px}header a:first-child{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<div id="cloth" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+<header><a href="./"><svg aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a><a href="./">Make a site ↗</a></header>
+<button id="eclipse" type="button" hidden></button>
+<noscript>Turn on JavaScript to try the eclipse switch.</noscript>
+<footer><span>Switch the light</span><a href="https://github.com/parasjaveri/silkglass#eclipse">Get the code ↗</a></footer>
+</main>
+<script>/*toggle*/</script>
+<script>
+const [day,night]=document.querySelectorAll('#cloth canvas');
+function silk(){
+  // Static highlights and shadows in the local tangent space of three silk folds.
+  // Two cached rasters mean the transition needs just one compositor layer.
+  const ratio=Math.min(2,devicePixelRatio,2020/Math.max(innerWidth,innerHeight));
+  const w=Math.max(1,Math.round(innerWidth*ratio)),h=Math.max(1,Math.round(innerHeight*ratio));
+  const bell=x=>Math.exp(-x*x),clamp=x=>Math.min(1,Math.max(0,x));
+  const light=day.getContext('2d'),shadow=night.getContext('2d');
+  day.width=night.width=w;day.height=night.height=h;
+  const a=light.createImageData(w,h),b=shadow.createImageData(w,h);
+  let seed=41;
+  for(let i=0;i<w;i++){
+    const x=(i+.5)/w;
+    const ridge=.28-.245*(.5-.5*Math.cos(Math.PI*x))+.017*Math.cos(9*x);
+    const drape=-.12+.96*x+.093*Math.sin(4.8*x-.3);
+    const silk=1.185-.826*x+.042*Math.cos(3.4*x-.6);
+    const glare=bell((x-.75)/.16),silver=bell((x-.177)/.23),satin=bell((x-.64)/.24);
+    for(let j=0;j<h;j++){
+      const y=(j+.5)/h,d=y-drape,f=y-silk,r=y-ridge;
+      const z=(i+w*j)*4;
+      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+      const fuzz=((seed>>>24)/255-.5);
+      let l,n,shine,u;
+      if(f>0){
+        u=f+.06*Math.sin(x*3.5+f*2);
+        shine=(.26+.7*satin)*bell(f/.008)+.36*bell(f/.068);
+        n=11+94*bell((x-.81)/.43)*bell((f+.04)/.33)+48*satin*bell(f/.14)+64*shine-18*bell((f-.31)/.14);
+        l=211-34*bell((f-.31)/.19)+23*bell(f/.12)+32*shine+9*Math.sin(6*f+4*x);
+      }else if(d>0){
+        u=d*(.77+.15*x)+.31*x+.092*Math.sin(4.6*x+1.4*d)-.09*d*d;
+        shine=bell(d/.006)*(.17+silver)+.50*bell(f/.019)*satin;
+        n=12+silver*(146*bell((d-.23)/.21)+34*bell(d/.46))+80*shine+105*bell(f/.115)*satin+14*bell((y-.9)/.18);
+        l=185+41*silver*bell((d-.23)/.22)-34*bell((d-.54)/.26)+47*shine+40*bell(f/.12)+13*Math.sin(8*d+5*x);
+      }else{
+        u=r*.55+.025*Math.sin(x*3.5+4*r);
+        shine=glare*bell(r/.012)+.4*bell(d/.013);
+        n=10+(r<0?60*glare*bell(r/.076):11+48*bell(r/.17)*glare)+33*shine+
+          62*bell(d/.09)*silver+44*satin*bell(f/.095)+42*glare*bell(r/.055);
+        l=239-(r>0?27*(1-bell(r/.12)):0)+8*Math.sin(x*6+y*9)+20*shine-20*silver*bell(d/.19);
+      }
+      const weave=4.8*Math.sin(u*h*2.75+1.24*Math.sin(u*h*.378)+.2*fuzz)+2.3*Math.sin(u*h*1.38+x*6);
+      const grain=weave+fuzz*9;
+      l+=grain*.55;n+=grain*clamp(n/83);
+      const warm=Math.min(1,n/108);
+      a.data[z]=l+10;a.data[z+1]=l+2;a.data[z+2]=l-5;a.data[z+3]=255;
+      b.data[z]=n+warm*17;b.data[z+1]=n+warm*3;b.data[z+2]=n+1-warm*9;b.data[z+3]=255;
+    }
+  }
+  light.putImageData(a,0,0);shadow.putImageData(b,0,0);
+}
+const el=document.querySelector('#eclipse');
+let resize;
+function renderCloth(){clearTimeout(resize);resize=setTimeout(silk,120)}
+window.addEventListener('resize',renderCloth);
+silk();
+if(location.protocol==='file:')for(const a of document.querySelectorAll('a[href="./"]'))a.href='https://parasjaveri.github.io/silkglass/';
+SilkglassEclipse.mount(el,{dark:matchMedia('(prefers-color-scheme:dark)').matches,onFrame(p){
+  night.style.opacity=Math.min(1,Math.max(0,p*2.2-.22));
+  document.body.toggleAttribute('data-night',p>.45);
+  document.body.style.color=p>.45?'#fff8f0':'#271e17';
+  document.querySelector('[name=theme-color]').content=p>.45?'#100f10':'#ede6dd';
+}});
+</script>
+</body>
+</html>

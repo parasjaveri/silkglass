@@ -1,0 +1,11 @@
+:root[data-scheme=dark]{color-scheme:dark;--ink:#f7f6f2;--line:#ffffff2b;background:#111114}
+[data-scheme=dark] body{background:#111114}
+[data-scheme=dark] body.journal{background:#181714;--ink:#faf6ec}
+[data-scheme=dark] :is(.intro p,.entry p,.about,footer){color:#c7c6c5}
+[data-scheme=dark] :is(.journal,.gallery) h2{color:var(--accent,#d0cec9)}
+[data-scheme=dark] :is(.primary,.gallery #work .entry:has(img) svg){color:#151515;background:var(--ink)}
+[data-scheme=dark] :is(.skip,nav,#motion){color:var(--ink);background:#242428}
+[data-scheme=dark] .glass :is(nav,#motion){background:linear-gradient(120deg,#393937df,#19191cc7);box-shadow:inset 0 1px 2px #fff2,0 6px 25px #0004}
+[data-scheme=dark] body[data-tone=cobalt]{--accent:#94b4ff}
+[data-scheme=dark] body[data-tone=iris]{--accent:#cca6ff}
+[data-scheme=dark] body[data-tone=ember]{--accent:#ffa884}

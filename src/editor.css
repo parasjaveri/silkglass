@@ -12,7 +12,10 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .logo{font-size:25px;font-weight:620;letter-spacing:-.067em}
 .logo svg{width:40px;height:40px;stroke-width:2.8}
 .repo{margin-left:auto}
-@media(max-width:800px){.bar .try-fold{display:none}}
+.bar .try-fold{gap:0;font-size:15px;min-height:44px}
+.try-fold svg{width:20px;height:20px;stroke:none;fill:#eb5126;margin-right:8px}
+.try-fold span{margin-left:.21em}
+#studio-theme{--sg-w:96px}
 #download,#switch{font-weight:550;border-radius:90px;padding:0 21px;min-height:44px;background:var(--ink);color:#fff;justify-content:center;gap:0}
 #download span{margin-left:.22em}
 #download svg{margin-left:14px}
@@ -128,6 +131,8 @@ iframe{display:block;border:none;width:100%;height:100%}
 [role=status] button{min-height:36px;font-weight:600;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
 [role=status]:not(:empty){border-radius:18px;z-index:9}
 .preview-info{justify-content:space-between;align-self:stretch}
+.eclipse-demo{color:var(--ink);font-size:13px;letter-spacing:-.02em;white-space:nowrap;text-underline-offset:4px}
+@media(max-width:1050px){.preview-info #size{display:none}.hint{text-align:left}}
 #size{white-space:nowrap;font-size:13px;color:#53565b;font-variant-numeric:tabular-nums}
 .large .preview-info{display:none}
 dialog{border:none;border-radius:24px;box-shadow:0 22px 110px #0003;max-height:90dvh;width:min(92vw,480px);padding:clamp(22px,4vw,34px);color:var(--ink)}
@@ -157,3 +162,53 @@ dialog p{color:#55585e;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
  #mobile-card[data-layout=journal]{background:#fcfbf7}
  #mobile-card.no-art svg{display:none}
 }
+.bar{gap:clamp(14px,2vw,34px)}
+#card-studio{max-width:none;width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:0;margin:0;overscroll-behavior:contain;overflow:hidden}
+#card-studio .return{display:flex;align-items:center;justify-content:space-between;padding:0 4vw;height:52px;border-bottom:1px solid var(--line);gap:12px}
+#back{min-height:44px;white-space:nowrap;font-weight:560}
+#fold-state{font-size:13px;color:var(--muted);text-align:right}
+#card-studio iframe{height:calc(100% - 52px)}
+html:has(#card-studio[open]){overflow:hidden}
+@media(max-width:800px){
+ .bar{gap:9px;padding:0 3vw}
+ .bar .try-fold{font-size:14px;margin-left:auto}
+ .bar .try-fold span{display:none}
+ #switch{margin:0}
+ #studio-theme{--sg-w:84px;margin-left:auto}
+}
+@media(max-width:560px){
+ .bar{gap:6px}
+ #studio-theme{--sg-w:78px}
+ .logo{font-size:19px}
+ .logo svg{width:25px}
+ .bar .try-fold{margin:0;padding:0 6px}
+ .try-fold svg{display:none}
+ #switch,#download{padding:0 10px;font-size:13px}
+ #download svg{display:none}
+}
+@media(max-width:455px){
+ .bar .logo{font-size:0;gap:0}
+ .bar .logo svg{display:block;width:30px}
+ #studio-theme{margin:0 auto}
+ .bar .try-fold{font-size:13px}
+ #back{font-size:14px}
+ #fold-state{font-size:12px}
+}
+@media(max-width:365px){
+ #studio-theme{--sg-w:67px}
+ .bar{gap:3px;padding:0 2vw}
+ .bar .logo svg{width:25px}
+ #switch,#download{padding:0 7px}
+}
+:root[data-scheme=dark]{color-scheme:dark;--ink:#f5f4f2;--line:#353538;--muted:#b1b0b3;background:#131315}
+[data-scheme=dark] :is(.bar,dialog){background:#19191c}
+[data-scheme=dark] .stage{background:#0d0d0f}
+[data-scheme=dark] :is(input,textarea,select,#switch,.sizes,.layouts label span,#mobile-card,.cover img){background:#222225;color:var(--ink);border-color:#414145}
+[data-scheme=dark] :is(.sizes [aria-pressed=true],.layouts input:checked+span,.layouts label:hover span){background:#39393c;color:#fff;border-color:#ddd}
+[data-scheme=dark] :is(#confirm,#download,[role=status]:not(:empty)){background:#faf9f6;color:#111}
+[data-scheme=dark] :is(.frame,.manage button){border-color:#404043;background:#19191b}
+[data-scheme=dark] :is(input,textarea,select):focus{outline-color:#e5e4e1}
+[data-scheme=dark] :is(input,textarea)::placeholder{color:#a09fa3}
+[data-scheme=dark] :is(#size,dialog p,#guide ol){color:#c6c3c1}
+[data-scheme=dark] #design i{box-shadow:0 0 0 1px #ffffff50}
+@media(prefers-reduced-motion:no-preference){body,.bar,.stage,dialog,input,textarea,select,.layouts label span{transition:background-color .4s,color .4s,border-color .4s}}

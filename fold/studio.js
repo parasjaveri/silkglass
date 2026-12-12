@@ -8,8 +8,26 @@ const studio=(async()=>{
   ],writing:[],layout:'gallery',type:'serif',colour:'ember',motion:'plain',glass:false};
   let data=clean({site:sample,url:'https://parasjaveri.com/'}),siteHTML=createSite(data.site);
   let origin='example',version=0,png,notice,loadID=0,hasOpened=false;
+  const embedded=document.body.classList.contains('embedded');
+  function updateMode(scheme,fromPreview=false){
+    if(embedded)parent.postMessage({type:'fold-scheme',scheme},'*');
+    // The scheme changes the embedded site, not the printed artwork.
+    if(coverBytes){
+      data=clean({...data,site:{...data.site,scheme}});
+      siteHTML=createSite(data.site);
+      paper.load(siteHTML,fromPreview);
+      png=pack(coverBytes,data);
+    }
+  }
+  const appearance=SilkglassEclipse.page($('#fold-theme'),{mode:'system',onChange:updateMode});
+  addEventListener('message',e=>{
+    if(e.source!==$('#viewer iframe')?.contentWindow||e.data?.type!=='silkglass-appearance'||!['dark','light'].includes(e.data.mode))return;
+    appearance.set(e.data.mode);
+    updateMode(e.data.mode,true);
+  });
+  let coverBytes,art,inside;
   const originalClue=$('#clue').textContent;
-  const surface=$('canvas'),fmt=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1000))+' KB';
+  const surface=$('#front canvas'),fmt=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1000))+' KB';
   const viewer='https://parasjaveri.github.io/silkglass/fold/#open';
   const paper=foldPaper(siteHTML,open=>{
     $('#detail').textContent=open?'Live preview · Web links open in a new tab':detail();
@@ -38,16 +56,23 @@ const studio=(async()=>{
     const color=FoldPrint.draw(draft,next,photo),middle=FoldPrint.center(next);
     const image=await new Promise(done=>draft.toBlob(done,'image/png'));
     if(!image)throw Error('Could not create the image. Try a smaller site.');
-    const result=pack(new Uint8Array(await image.arrayBuffer()),next);
+    const cover=new Uint8Array(await image.arrayBuffer());
+    const result=pack(cover,next);
     if(n!==version)return false;
+    coverBytes=cover;inside=middle;art=photo;
     origin=kind;data=next;siteHTML=createSite(next.site);png=result;
+    if(kind!=='example')appearance.set(next.site.scheme||'system',false);
     const example=kind==='example';
     $('#try').hidden=!example;
-    $('#edit span').textContent=example?'Make my card':'Edit card';
+    $('#edit span').textContent=embedded?'Edit cover':example?'Make my card':'Edit card';
+    if(embedded){
+      $('h1').textContent='Your site, folded.';
+      parent.postMessage({type:'fold-cover',url:next.url,ink:next.ink,coverIndex:next.coverIndex},'*');
+    }
     $('#make').hidden=!example;
     $('#html span').textContent=example?'Save demo HTML':'Save website';
     $('#html').classList.toggle('primary',!example);
-    $('#clue').textContent=example?originalClue:'Save the PNG and send it as a file. Open the original in Fold to get the website back.';
+    $('#clue').textContent=example?originalClue:'Tap to unfold. Save an animated website or a PNG with your site inside.';
     surface.getContext('2d').drawImage(draft,0,0);
     document.documentElement.style.setProperty('--sheet',color);
     for(const poster of document.querySelectorAll('.poster'))poster.style.backgroundImage='url('+middle+')';
@@ -141,7 +166,12 @@ const studio=(async()=>{
     $('#projecturl').value=fields?.link||'';
     $('#form').elements.ink.value=data.ink;
     $('#warning').textContent='';
-    $('#editor').showModal();$('#editor').scrollTop=0;$('#name').focus({preventScroll:true});
+    if(embedded){
+      $('#editTitle').textContent='Postcard cover';
+      $('#editinfo').textContent='Change the paper or QR link here. Go back to the editor to change your site.';
+      $('#apply').textContent='Update cover';
+    }
+    $('#editor').showModal();$('#editor').scrollTop=0;$(embedded?'#url':'#name').focus({preventScroll:true});
   };
   $('#form').onsubmit=async e=>{
     e.preventDefault();$('#apply').disabled=true;
@@ -150,7 +180,7 @@ const studio=(async()=>{
       if(!name)throw Error('Enter your name.');
       const url=website($('#url').value),ink=$('#form').elements.ink.value;
       const next=simple
-        ?makeCard({name,bio,url,ink,title:$('#project').value,link:$('#projecturl').value,
+        ?makeCard({name,bio,url,ink,scheme:appearance.mode,title:$('#project').value,link:$('#projecturl').value,
           description:$('#story').value,email:$('#email').value,image:photoSrc,alt:$('#alt').value,showCover:$('#usePhoto').checked})
         :clean({site:{...data.site,name,bio},url,ink,quick:false,
           coverIndex:$('#coverChoice').value===''?undefined:Number($('#coverChoice').value)});
@@ -178,7 +208,7 @@ const studio=(async()=>{
     $('#manual').hidden=true;$('#copied').textContent='';
     const info=data.site;
     const count=info.work.length-(data.websiteRow?1:0);
-    $('#summary').textContent=[info.name,fmt(png.length),count?count+(count===1?' project':' projects'):'',info.writing.length?info.writing.length+(info.writing.length===1?' article':' articles'):''].filter(Boolean).join(' · ');
+    $('#summary').textContent=[info.name,fmt(png.length)+' PNG',count?count+(count===1?' project':' projects'):'',info.writing.length?info.writing.length+(info.writing.length===1?' article':' articles'):''].filter(Boolean).join(' · ');
     const list=$('#list');list.replaceChildren();
     const row=t=>{const p=document.createElement('p');p.textContent=t;list.append(p)};
     if(data.url)row((data.websiteRow?'Website and QR code → ':'QR code → ')+data.url);
@@ -187,14 +217,26 @@ const studio=(async()=>{
     for(const entry of [...info.work.slice(0,count),...info.writing])row(entry.title+(entry.image?' + image':'')+(entry.url?' → '+entry.url:''));
     if(info.about)row('Includes your About section.');
     $('#message').hidden=true;
+    $('#animationError').hidden=true;
     $('#review').showModal();
+  };
+  $('#animated').onclick=()=>{
+    try{
+      const front=document.createElement('canvas');front.width=1600;front.height=1000;
+      FoldPrint.draw(front,data,art,true);
+      const html=animatedCard(siteHTML,data,front.toDataURL('image/jpeg',.94),inside);
+      const file=new Blob([html],{type:'text/html;charset=utf-8'});
+      if(file.size>25e6)throw Error('This card exceeds 25 MB. Try a smaller photo or save plain HTML.');
+      save(file,baseName()+'-fold.html');
+      $('#review').close();say('Open the HTML file in a browser to unfold your card.');
+    }catch(err){$('#animationError').hidden=false;$('#animationError').textContent=err.message}
   };
   $('#save').onclick=()=>{
     save(new Blob([png],{type:'image/png'}),baseName()+'-fold.png');
     $('#review').close();say('Send the PNG as a file with the Fold viewer link.');
   };
   async function open(file){
-    if(!file||$('dialog[open]:not(#receive)'))return;
+    if(embedded||!file||$('dialog[open]:not(#receive)'))return;
     const key=++loadID;
     $('#message').hidden=true;
     try{
@@ -223,12 +265,29 @@ const studio=(async()=>{
   }
   $('#file').onchange=e=>{const file=e.target.files[0];e.target.value='';open(file)};
   let count=0;
-  const files=e=>Array.from(e.dataTransfer?.types||[]).includes('Files');
+  const files=e=>!embedded&&Array.from(e.dataTransfer?.types||[]).includes('Files');
   addEventListener('dragenter',e=>{if(files(e)){e.preventDefault();count++;if(!$('dialog[open]'))$('#drop').hidden=false}});
   addEventListener('dragover',e=>{if(files(e))e.preventDefault()});
   addEventListener('dragleave',()=>{count=Math.max(0,count-1);if(!count)$('#drop').hidden=true});
   addEventListener('drop',e=>{e.preventDefault();count=0;$('#drop').hidden=true;open(e.dataTransfer.files[0])});
   await document.fonts.load('580 160px Inter').catch(()=>{});await document.fonts.ready;
+  if(embedded){
+    addEventListener('message',async e=>{
+      if(e.source!==parent||e.data?.type!=='fold-site'||version)return;
+      try{
+        const options=e.data.options;
+        const model=fromHTML(e.data.html,options);
+        if(!options.ink){
+          const first=model.site.work.findIndex(row=>row.image);
+          if(first>=0)model.coverIndex=first;
+        }
+        await refresh(model,'file');
+        document.body.dataset.ready='true';
+      }catch{parent.postMessage({type:'fold-error'},'*')}
+    });
+    parent.postMessage({type:'fold-ready'},'*');
+    return {paper};
+  }
   if(!version)await refresh(data,'example');
   document.body.dataset.ready='true';
   if(location.hash==='#open'&&!$('dialog[open]'))receive();

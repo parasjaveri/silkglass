@@ -1,12 +1,46 @@
 # Silkglass
 
-Make a personal website for your work and writing. Download it as one HTML file.
+Make a personal website for your work and writing. Keep it as a single HTML file or turn it into a postcard that unfolds in a browser.
 
 [**Make your site**](https://parasjaveri.github.io/silkglass/) · [**Signature**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Journal**](https://parasjaveri.github.io/silkglass/journal.html) · [**Gallery**](https://parasjaveri.github.io/silkglass/gallery.html) · [**npm**](https://www.npmjs.com/package/silkglass)
 
-## Fold · A website inside a PNG
+## Eclipse
 
-Put a photo, a story and a link on a postcard. Send the original PNG as a file. Open it in Fold to get your editable website back, images included.
+[**Try the glass switch**](https://parasjaveri.github.io/silkglass/eclipse.html) · [**Watch it move**](https://parasjaveri.github.io/silkglass/assets/eclipse.mp4) · [**Get the standalone script**](https://github.com/parasjaveri/silkglass/blob/main/eclipse.js)
+
+[![A ring of sunlight glints through the moving glass switch](https://parasjaveri.github.io/silkglass/assets/eclipse.jpg)](https://parasjaveri.github.io/silkglass/eclipse.html)
+
+Tap the sun or moon in the editor or preview. Choose **Design → Site opens in** to follow the visitor’s system or pick light or dark. Visitors can switch again. Keyboard users can press Space or Enter. With reduced motion enabled, the theme changes immediately.
+
+To add the switch to an existing page, save [eclipse.js](https://raw.githubusercontent.com/parasjaveri/silkglass/main/eclipse.js) beside your HTML and add the following snippet. The script draws the switch. Use the `data-scheme` attribute to style your page.
+
+```html
+<style>
+  :root { color-scheme: light; background: #fff; color: #151515 }
+  :root[data-scheme="dark"] { color-scheme: dark; background: #111114; color: #faf9f5 }
+</style>
+<button id="switch" hidden></button>
+<script src="./eclipse.js"></script>
+<script>
+  SilkglassEclipse.page(document.querySelector('#switch'), { mode: 'system', key: 'my-site-mode' })
+</script>
+```
+
+Omit `key` to avoid saving the visitor’s preference. Use `SilkglassEclipse.mount(button, { dark: false, onChange })` if your app manages its own theme. Set `--sg-w` on the button to change its width. The script requires no runtime packages or external images.
+
+## Fold · A website in a postcard
+
+In the editor, enter your name and choose **Fold into a card → Save card**. On mobile, choose **Fold**. Try the [animated example](https://parasjaveri.github.io/silkglass/fold/media/Noa-Ellis.html) and tap its cover.
+
+| Choose | What the recipient does |
+| --- | --- |
+| **Animated HTML** | Opens the file in a desktop browser and unfolds the card. With scripts off, the website opens directly. |
+| **Download PNG** | Saves the original attachment as a file and opens it in Fold. A normal photo app shows the cover. |
+| **Plain HTML** | Opens the website directly or publishes it on a static host. |
+
+Use **Open file** in Silkglass to edit any of these files. The PNG and animated HTML also remember the paper colour, cover selection and QR link. Anyone with the file can read the full site.
+
+For a quick postcard with a single photo and a story, use the standalone Fold editor.
 
 [**Make a card**](https://parasjaveri.github.io/silkglass/fold/) · [**Open a PNG**](https://parasjaveri.github.io/silkglass/fold/#open) · [**Offline kit**](https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip) · [**Watch the 10-second demo**](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.mp4?v=2) · [**Developer guide**](fold/README.md)
 
@@ -16,7 +50,7 @@ Try it offline. Unzip the kit, open `Fold.html` and drop in `Book-portfolio.png`
 
 ## The Silkglass editor
 
-[![Silkglass editor showing the Gallery layout with two book designs](https://parasjaveri.github.io/silkglass/assets/studio.jpg?v=1.3.0)](https://parasjaveri.github.io/silkglass/)
+[![Silkglass editor showing the Signature layout in dark mode](https://parasjaveri.github.io/silkglass/assets/studio.jpg?v=1.4.0)](https://parasjaveri.github.io/silkglass/)
 
 I built [my homepage](https://parasjaveri.com/) around a short introduction, a few links and plenty of space for the words. Silkglass gives you that starting point without my personal content. Your page can include work, writing, an introduction and a contact address. Leave out anything you don’t need.
 
@@ -60,13 +94,13 @@ const html = createSite({
 writeFileSync('index.html', html, { flag: 'wx' })
 ```
 
-Only `name` is required. Both lists accept objects with a title, optional description and optional HTTP or HTTPS link. Use `ink`, `cobalt`, `iris` or `ember` for colour, `sans` or `serif` for type, and `flow`, `still` or `plain` for motion. Set `glass: false` to use solid navigation. The generator has no runtime dependencies.
+Only `name` is required. In the 1.4 renderer, `scheme` accepts `system` (default), `light` or `dark`. Both lists accept objects with a title, optional description and optional HTTP or HTTPS link. Use `ink`, `cobalt`, `iris` or `ember` for colour, `sans` or `serif` for type, and `flow`, `still` or `plain` for motion. Set `glass: false` to use solid navigation. The generator has no runtime dependencies.
 
 Use `layout` to choose `signature` (default), `journal` or `gallery`. A work item can include an `image` with a base64 JPEG, PNG or WebP data URL and an `alt` description. The Node generator preserves image bytes, so resize and remove private metadata before embedding. Import `readSite` from the same module to recover the settings and images from an export and pass them back to `createSite`.
 
 ## Work offline
 
-Download the [1.3.0 source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/tags/v1.3.0.zip), unzip it and open `index.html` directly. To start with a complete example, choose **Open file** and select `portfolio.html`, `journal.html` or `gallery.html`. The npm package also includes the editor at `node_modules/silkglass/index.html`. Developers can change the source in `src/`, edit `site.js`, then run `npm run build` and `npm test` in the repository. The examples are generated from [example.json](example.json).
+Download the [current source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/heads/main.zip), unzip it and open `index.html` directly. To start with a complete example, choose **Open file** and select `portfolio.html`, `journal.html` or `gallery.html`. The npm package also includes the editor at `node_modules/silkglass/index.html`. For the latest editor and Eclipse, use the source ZIP. For development, run `npm ci --ignore-scripts --prefix fold`, `npm run build`, `npm test` and `npm test --prefix fold` in the repository. The examples are generated from [example.json](example.json).
 
 ## Existing components
 
@@ -74,6 +108,6 @@ Sites using the earlier wave component or [audio player](player.html) can contin
 
 ### Credits and licence
 
-Created by [Paras Javeri](https://parasjaveri.com/). The lens is an independent Canvas implementation inspired by [Bilal Abdullah Gürşen’s Liquid Glass UI](https://github.com/bilalgursen/liquid-glass).
+Created by [Paras Javeri](https://parasjaveri.com/). Silkglass draws the fabric, lens and eclipse in code. The built-in postcard editor includes [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) under MIT. Its notice is included in the embedded viewer. The earlier lens component is an independent Canvas implementation inspired by [Bilal Abdullah Gürşen’s Liquid Glass UI](https://github.com/bilalgursen/liquid-glass).
 
 The code, sample layout and original 32-second track *After Rain* are released under [MIT](LICENSE). The bundled [Inter](https://rsms.me/inter/) font is distributed under the [SIL Open Font License 1.1](assets/OFL.txt).

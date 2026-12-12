@@ -1,5 +1,5 @@
 (() => {
-  const canvas = document.querySelector('.hero canvas');
+  const canvas = document.querySelector('.hero>canvas');
   const context = canvas.getContext('2d');
   if (!context) return;
   const button = document.querySelector('#motion');
@@ -10,7 +10,12 @@
     ember:['#f94510','#fcac68','#d81f38'],
     iris:['#5d21bd','#b25be5','#4135d6']
   };
-  const ink = colours[document.body.dataset.tone] || colours.ink;
+  const night={
+    ink:['#fff3df','#c4b3a9','#fff8ed'],
+    cobalt:['#6b98ff','#cceaff','#8fb2ff'],
+    ember:['#ffc795','#ff9860','#ffdbb7'],
+    iris:['#b7a1ff','#ffbeef','#bfb4ff']
+  };
   let time=0, last=0, frame, visible=true, paused=false, w, h;
   function paint() {
     if(!w || !h)return;
@@ -18,7 +23,8 @@
     g.clearRect(0,0,w,h);
     const mobile=w<720;
     const gradient=g.createLinearGradient(0,0,w,0);
-    ink.forEach((colour,i)=>gradient.addColorStop(i/2,colour));
+    const palette=getComputedStyle(document.documentElement).colorScheme==='dark'?night:colours;
+    (palette[document.body.dataset.tone]||palette.ink).forEach((colour,i)=>gradient.addColorStop(i/2,colour));
     g.strokeStyle=gradient;
     const lines=Math.round(Math.min(w*.11+45,200));
     const base=mobile?.83:.76;
@@ -88,6 +94,7 @@
     paint();
   }
   resize();
+  document.addEventListener('silkglass-scheme',paint);
   if ('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize',resize);
   if(!button)return;

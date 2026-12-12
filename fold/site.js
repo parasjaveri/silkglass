@@ -81,28 +81,31 @@
     const style = (data.type==='serif'?'book ':'')+(data.glass===false?'solid':'glass')+' '+layout+(!first?' brief':'');
     const desc = intro || about || escape(name);
     Object.assign(settings,{colour:palette,motion,glass:data.glass!==false,type:data.type==='serif'?'serif':'sans',layout});
+    const scheme=['dark','light'].includes(data.scheme)?data.scheme:'system';
+    if(scheme!=='system')settings.scheme=scheme;
     const heading=layout==='signature'?'<span>Hi, I’m </span>'+(words.length?escape(words.join(' '))+' ':'')+'<span class="signed">'+escape(last)+'.'+underline+'</span>':escape(name);
     const art = motion==='plain' ? '' : '<canvas aria-hidden="true"></canvas>';
     const pause = motion==='flow' ? '<button id="motion" hidden type="button" aria-label="Pause animation" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/><path d="m6 4 13 8-13 8z"/></svg></button>' : '';
     return [
-      '<!doctype html>','<html lang="en" id="top">','<head>',
+      '<!doctype html>','<html lang="en" id="top" data-scheme="'+scheme+'">','<head>',
       '<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1">',
       '<title>'+escape(name)+'</title>','<meta name="description" content="'+desc+'">',
       '<meta property="og:title" content="'+escape(name)+'">','<meta property="og:description" content="'+desc+'">',
-      '<meta property="og:type" content="website">','<meta name="theme-color" content="#ffffff">',
+      '<meta property="og:type" content="website">','<meta name="theme-color" content="'+(scheme==='dark'?'#111114':'#ffffff')+'">',
       '<meta name="silkglass" content="'+encodeURIComponent(JSON.stringify(settings))+'">',
       '<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111"/><text text-anchor="middle" x="32" y="42" font-size="29" font-family="Arial,sans-serif" fill="white">'+escape(initials)+'</text></svg>')+'">',
       '<style>'+theme.css+'</style>','</head>',
       '<body class="'+style+'" data-tone="'+palette+'" data-motion="'+motion+'">',
       first?'<a href="#main" class="skip">Skip to content</a>':'',
       first?'<header><nav aria-label="Main"><a class="monogram" href="#top" aria-label="Back to top">'+escape(initials)+'</a>'+links.join(' ')+(mail ? href(mail,'Email '+arrow,'outward') : '')+'</nav></header>':'',
-      '<main id="main"><section class="hero">'+art+'<div class="intro">',
+      '<main id="main"><section class="hero"><button hidden id="appearance" type="button" aria-label="Dark mode"></button>'+art+'<div class="intro">',
       '<h1 dir="auto"'+(Array.from(name).length>23?' class="long"':'')+'>'+heading+'</h1>',
       intro ? '<p dir="auto">'+intro+'</p>' : '',
       (actions || contact) && (layout==='signature'||!first) ? '<div class="actions">'+actions+contact+'</div>' : '',
       '</div>'+pause+'</section>',
       ...sections.map(s=>'<section class="section" id="'+s.key+'"><h2>'+s.heading+'</h2>'+s.body+'</section>'),
       '</main>',first?'<footer>'+(mail?href(mail,escape(email)):escape(name))+' '+href('#top','Back to top '+arrow,'up')+'</footer>':'',
+      '<script>'+theme.eclipse+'\nSilkglassEclipse.page(document.getElementById("appearance"),{mode:document.documentElement.dataset.scheme,key:window===window.top?"silkglass-view:"+location.pathname:""});<\/script>',
       motion==='plain' ? '' : '<script>'+theme.motion+'<\/script>',
       '<!--\n'+theme.licences+'\n-->','</body>','</html>',''
     ].join('\n');

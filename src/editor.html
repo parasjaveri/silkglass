@@ -18,19 +18,20 @@
 </head>
 <body>
 <header class="bar">
-  <a class="logo" href="#start"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
+  <a class="logo" aria-label="Silkglass" href="#start"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
   <a class="repo" href="https://github.com/parasjaveri/silkglass" target="_blank" rel="noopener">GitHub ↗</a>
-  <a class="try-fold" href="https://parasjaveri.github.io/silkglass/fold/" target="_blank" rel="noopener">Try Fold ↗</a>
+  <button type="button" id="studio-theme" hidden></button>
+  <button class="try-fold" id="fold-site" type="submit" form="editor"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M0 8 11 1v23L0 31zm12.6 0 11-7v23l-11 7zm12.6 0 11-7v23l-10.8 7z"/></svg>Fold<span> into a card</span></button>
   <button id="switch">Preview</button>
   <button id="download" form="editor" type="submit">Download <span>HTML</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
 </header>
 <main>
   <aside id="start">
     <h1>Make your homepage.</h1>
-    <p class="lead">Add your work and writing. Keep the whole site in one editable HTML file.</p>
+    <p class="lead">Add your work and writing. Save a website or fold it into a postcard.</p>
     <div class="draft"><span id="local-state">Edits stay in this tab</span><button id="reopen" type="button">Open file</button><button id="clear" type="button" hidden>Reset</button></div>
     <button id="mobile-card" type="button" aria-label="Preview your website"><svg viewBox="0 0 350 100" preserveAspectRatio="none" aria-hidden="true"></svg><span id="mini"></span><small>Preview ↗</small></button>
-    <input type="file" id="saved" accept=".html,text/html" hidden>
+    <input type="file" id="saved" accept=".html,.htm,.png,text/html,image/png" hidden>
     <noscript><p>The editor needs JavaScript. <a href="portfolio.html">View the finished example</a> or download it to edit the HTML directly.</p></noscript>
     <form id="editor" autocomplete="off">
       <fieldset class="layouts"><legend>Layout</legend>
@@ -46,6 +47,7 @@
       <details id="about"><summary>About</summary><label>About you<textarea name="about" rows="5" maxlength="2500" placeholder="Something you’d tell a new collaborator."></textarea></label></details>
       <details id="design" open>
         <summary>Design</summary>
+        <label>Site opens in<select name="scheme"><option value="system">System mode</option><option value="light">Light mode</option><option value="dark">Dark mode</option></select></label>
         <fieldset><legend>Colour</legend>
           <label title="Ink"><input aria-label="Ink" type="radio" name="colour" value="ink" checked><i style="background:#161719"></i></label>
           <label title="Cobalt"><input aria-label="Cobalt" type="radio" name="colour" value="cobalt"><i style="background:#2759ef"></i></label>
@@ -58,7 +60,7 @@
       </details>
     </form>
     <p class="privacy">Your draft stays in this browser tab. Download it before closing. Use <b>Open file</b> to edit a downloaded site.</p>
-    <p class="privacy">Turn your downloaded HTML into a PNG postcard with <a href="https://parasjaveri.github.io/silkglass/fold/" target="_blank" rel="noopener">Fold ↗</a>.</p>
+    <p class="privacy"><b>Fold</b> makes an animated HTML postcard or a PNG. Reopen either with <b>Open file</b>.</p>
     <details id="guide"><summary>How to publish</summary>
       <ol>
         <li>Open your download in a browser. Check the text, images and links. This copy is still on your device.</li>
@@ -79,7 +81,7 @@
       <button id="expand">Full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V4h6m12 6V4h-6M3 14v6h6m12-6v6h-6"/></svg></button>
     </div>
     <div class="frame"><iframe title="Personal website" sandbox="allow-scripts" src="about:blank"></iframe></div>
-    <div class="preview-info"><p class="hint">Start typing to replace the example.</p><span id="size"></span></div>
+    <div class="preview-info"><p class="hint">Start typing to replace the example.</p><a class="eclipse-demo" href="eclipse.html" target="_blank" rel="noopener">Eclipse demo ↗</a><span id="size"></span></div>
   </section>
 </main>
 <p role="status" aria-live="polite"></p>
@@ -91,9 +93,14 @@
   <button id="confirm" type="button">Download index.html</button>
   <p>Downloading saves a copy on your device. You decide if and where to publish it.</p>
 </dialog>
+<dialog id="card-studio" aria-label="Fold your website">
+  <div class="return"><button id="back" type="button">← Back to editor</button><span id="fold-state" aria-live="polite">Preparing your card…</span></div>
+</dialog>
 <script>/* template */</script>
 <script>/* generator */</script>
+<script>/* fold-codec */</script>
 <script>
+const foldStudio=/* fold-studio */;
 const example=/* example */;
 /* studio actions */
 </script>

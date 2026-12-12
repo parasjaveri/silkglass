@@ -49,3 +49,15 @@ assert.equal(roundTrip(featured).coverIndex,0);
 assert.equal(fold.cardFields(featured),null);
 assert.equal(createSite(roundTrip(featured).site),createSite(showcase.site));
 console.log('Project photos, story, contact, cover selection and imported site preservation PASS');
+for(const scheme of ['light','dark']){
+ const card=quick({...fields,scheme});
+ assert.equal(card.site.scheme,scheme);
+ const cover=encodeURIComponent(JSON.stringify({url:'example.org',ink:'ice',coverIndex:0}));
+ const animated=createSite(card.site).replace('</head>','<meta name="silkglass-card" content="'+cover+'"></head>');
+ const reopened=fold.fromHTML(animated);
+ assert.deepEqual(reopened.site,card.site);
+ assert.equal(reopened.ink,'ice');
+ assert.equal(reopened.coverIndex,0);
+ assert.equal(reopened.url,'https://example.org/');
+}
+console.log('Day and night modes, animated HTML cover and QR restoration PASS');

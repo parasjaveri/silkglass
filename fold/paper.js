@@ -1,6 +1,6 @@
 /*! Silkglass Fold | MIT | Copyright (c) 2026 Paras Javeri */
-function foldPaper(rendered,change){
-  const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function foldPaper(rendered,change,scope=document){
+  const $=s=>scope.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const ground=$('#ground'),paper=$('#paper'),top=$('#top'),west=$('#west'),hit=$('#hit'),view=$('#viewer'),world=$('#world');
   let t=0,frame=null,W,H,cw,ch,off,gravity=0,ry=0,rx=0,drag=null,next=0;
   const clamp=n=>Math.max(0,Math.min(1,n)),ramp=n=>{n=clamp(n);return n*n*(3-2*n)};
@@ -12,11 +12,11 @@ function foldPaper(rendered,change){
     $(where).replaceChildren(el);
     return el;
   }
-  const live=surface('#viewer',true), upper=surface('#inside'),lower=surface('#bottom');
-  function load(html){
+  const live=scope===document?surface('#viewer',true):null, upper=surface('#inside'),lower=surface('#bottom');
+  function load(html,keepLive=false){
     const stable=html.replace(/<script>[\s\S]*?<\/script>/g,'').replace('</head>','<style>html{scroll-behavior:auto}*{animation:none!important;transition:none!important}</style></head>');
     upper.srcdoc=lower.srcdoc=stable;
-    live.srcdoc=html.replace(/href="(https?:[^"]+)"/g,'href="$1" rel="noopener noreferrer" target="_blank"');
+    if(live&&!keepLive)live.srcdoc=html.replace(/href="(https?:[^"]+)"/g,'href="$1" rel="noopener noreferrer" target="_blank"');
   }
   function draw(progress){
     t=clamp(progress);
@@ -56,16 +56,16 @@ function foldPaper(rendered,change){
     $('.headline').style.opacity=String(1-ramp(t*4.2));
     $('#controls').style.opacity=String(1-Math.sin(Math.PI*t)**2);
     $('#controls').inert=t>0&&t<1;
-    document.body.classList.toggle('viewing',t>.7);
+    if(live)document.body.classList.toggle('viewing',t>.7);
     $('#closedActions').hidden=t>.7;
     $('#openActions').hidden=t<=.7;
   }
   function size(){
     const area=$('#stage').getBoundingClientRect(), main=$('main').getBoundingClientRect();
-    W=Math.round(Math.min(1200,innerWidth*(innerWidth<710?.943:.89))/2)*2;
+    W=live?Math.round(Math.min(1200,innerWidth*(innerWidth<710?.943:.89))/2)*2:innerWidth;
     const extra=innerWidth<710||innerHeight<665?74:101;
     H=Math.round((main.height-extra-15)/2)*2;
-    H=Math.max(190,H);
+    H=live?Math.max(190,H):Math.max(190,main.height);
     cw=Math.min(innerWidth*.827,area.height*(innerHeight<=525?1.22:1.38),innerWidth*.49+145,800);
     ch=cw*.625;
     off=main.top+5+H*.5-area.top-area.height*.5;
@@ -110,8 +110,14 @@ function foldPaper(rendered,change){
   };
   hit.onpointercancel=()=>{if(drag){drag=null;go(0)}};
   hit.onclick=e=>{if(e.detail===0&&!frame)go(1)};
+  const preference=()=>go(next,true);
   addEventListener('resize',size);
-  reduce.addEventListener('change',()=>go(next,true));
+  reduce.addEventListener('change',preference);
+  function dispose(){
+    cancelAnimationFrame(frame);
+    removeEventListener('resize',size);
+    reduce.removeEventListener('change',preference);
+  }
   size();load(rendered);
-  return {load,go,seek:n=>{cancelAnimationFrame(frame);frame=null;draw(n)},get progress(){return t}};
+  return {load,go,dispose,seek:n=>{cancelAnimationFrame(frame);frame=null;draw(n)},get progress(){return t}};
 }

@@ -87,14 +87,14 @@
     if(site.email)fields.email=site.email;
     return fields;
   }
-  function makeCard({name,bio,url,ink,title,link,description,email,image,alt,showCover=true}){
+  function makeCard({name,bio,url,ink,title,link,description,email,image,alt,scheme,showCover=true}){
     title=String(title||'').trim();
     url=website(url);link=website(link);
     if(!title&&(link||image||String(description||'').trim()))fail('Add a title for that project.');
     const work=title?[{title,url:link,description,image,alt}]:[];
     const websiteRow=!!url&&url!==link;
     if(websiteRow)work.push({title:'My website',url});
-    return clean({quick:true,websiteRow,coverIndex:image&&showCover?0:undefined,site:{name,bio,email,layout:image?'gallery':'signature',motion:'plain',type:'serif',work,writing:[]},url,ink});
+    return clean({quick:true,websiteRow,coverIndex:image&&showCover?0:undefined,site:{name,bio,email,scheme,layout:image?'gallery':'signature',motion:'plain',type:'serif',work,writing:[]},url,ink});
   }
   function pack(png,model){
     const {start,payload}=inspect(png);
@@ -116,7 +116,9 @@
     return clean(obj);
   }
   function fromHTML(html,options={}){
-    return clean({...options,site:readSite(html),quick:false});
+    const saved=html.match(/<meta name="silkglass-card" content="([^"]+)">/);
+    const {url,ink,coverIndex}=saved?JSON.parse(decodeURIComponent(saved[1])):{};
+    return clean({url,ink,coverIndex,...options,site:readSite(html),quick:false});
   }
   return Object.freeze({pack,unpack,fromHTML,clean,makeCard,cardFields});
 });

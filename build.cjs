@@ -4,8 +4,15 @@ const {join}=require('node:path');
 const read=name=>fs.readFileSync(join(__dirname,name),'utf8').trim();
 const write=(name,body)=>fs.writeFileSync(join(__dirname,name),body.trimEnd()+'\n');
 const font=fs.readFileSync(join(__dirname,'assets/inter.woff2')).toString('base64');
+const eclipse=read('src/eclipse.js').replace('/*eclipse-styles*/',()=>JSON.stringify(read('src/eclipse.css')));
+write('eclipse.js',eclipse);
+write('eclipse.html',read('src/eclipse-demo.html')
+  .replace('/*font*/',()=>read('src/site.css').split('\n')[0].replace('assets/inter.woff2','data:font/woff2;base64,'+font))
+  .replace('/*toggle*/',()=>eclipse));
 const theme={
-  css:read('src/site.css').replace('assets/inter.woff2','data:font/woff2;base64,'+font),
+  eclipse,
+  css:read('src/site.css').replace('assets/inter.woff2','data:font/woff2;base64,'+font)+'\n'+
+    read('src/night.css')+'\n@media(prefers-color-scheme:dark){'+read('src/night.css').replaceAll('[data-scheme=dark]','[data-scheme=system]')+'}',
   motion:read('src/motion.js'),
   licences:read('LICENSE')+'\n\n'+read('assets/OFL.txt')
 };
@@ -21,10 +28,17 @@ const work=sample.work.map((row,i)=>covers[i]?{
   ...row,alt:covers[i],image:'data:image/jpeg;base64,'+fs.readFileSync(join(__dirname,'src/cover-'+i+'.jpg')).toString('base64')
 }:row);
 write('gallery.html',createSite({...sample,layout:'gallery',type:'serif',colour:'cobalt',work}));
+for(const path of ['assets/theme.js','site.js','gallery.html','portfolio.html','journal.html']){
+  fs.copyFileSync(join(__dirname,path),join(__dirname,'fold',path.endsWith('.html')?'examples':'',path));
+}
+require('./fold/build.cjs');
 const editor=read('src/editor.html')
+  .replace('<script>/* template */',()=>'<script>'+eclipse+'</script>\n<script>/* template */')
   .replace('/* studio */',()=>theme.css.split('\n')[0]+'\n'+read('src/editor.css'))
   .replace('/* template */',()=>read('assets/theme.js'))
   .replace('/* generator */',()=>read('site.js'))
   .replace('/* example */',()=>JSON.stringify(sample))
+  .replace('/* fold-codec */',()=>read('fold/fold.js'))
+  .replace('/* fold-studio */',()=>JSON.stringify(read('fold/index.html').replace('<body>','<body class="embedded">').replace(' autofocus>','>')).replace(/</g,'\\u003c'))
   .replace('/* studio actions */',()=>read('src/editor.js'));
 write('index.html',editor);
