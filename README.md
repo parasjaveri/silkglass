@@ -4,6 +4,16 @@ Make a personal website for your work and writing. Download it as one HTML file.
 
 [**Make your site**](https://parasjaveri.github.io/silkglass/) · [**Signature**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Journal**](https://parasjaveri.github.io/silkglass/journal.html) · [**Gallery**](https://parasjaveri.github.io/silkglass/gallery.html) · [**npm**](https://www.npmjs.com/package/silkglass)
 
+## Fold · A website inside a PNG
+
+Drag the orange card left to open a working portfolio. Make your own from a Silkglass export, then share the original PNG as a file. Open it in Fold to recover the website, including its project images. A screenshot keeps only the artwork.
+
+[**Try Fold**](https://parasjaveri.github.io/silkglass/fold/) · [**Offline kit**](https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip) · [**Watch the eight-second demo**](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.mp4) · [**Developer guide**](fold/README.md)
+
+[![An orange postcard unfolds into a working portfolio](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.gif)](https://parasjaveri.github.io/silkglass/fold/)
+
+## The Silkglass editor
+
 [![Silkglass editor showing the Gallery layout with two book designs](https://parasjaveri.github.io/silkglass/assets/studio.jpg?v=1.3.0)](https://parasjaveri.github.io/silkglass/)
 
 I built [my homepage](https://parasjaveri.com/) around a short introduction, a few links and plenty of space for the words. Silkglass gives you that starting point without my personal content. Your page can include work, writing, an introduction and a contact address. Leave out anything you don’t need.

@@ -1,0 +1,18 @@
+{
+  "name": "silkglass-fold",
+  "version": "0.1.0-alpha.1",
+  "description": "Create and recover Silkglass portfolios in PNG postcards.",
+  "author": "Paras Javeri (https://parasjaveri.com/)",
+  "homepage": "https://parasjaveri.github.io/silkglass/fold/",
+  "repository": {"type":"git","url":"git+https://github.com/parasjaveri/silkglass.git","directory":"fold"},
+  "bugs": {"url":"https://github.com/parasjaveri/silkglass/issues"},
+  "keywords": ["silkglass","png","portfolio","offline","postcard","animation"],
+  "publishConfig": {"access":"public","tag":"alpha","registry":"https://registry.npmjs.org/"},
+  "main": "fold.js",
+  "license": "MIT",
+  "files": ["fold.js","site.js","assets/theme.js","assets/OFL.txt","index.html","QR-LICENSE.txt","paper.js","print.js","studio.js","index.tpl","style.css","build.cjs","test.cjs","examples/*.html"],
+  "scripts": {"build":"node build.cjs","test":"node test.cjs"},
+  "devDependencies": {
+    "qrcode-generator": "2.0.4"
+  }
+}

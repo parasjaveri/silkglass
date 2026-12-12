@@ -1,0 +1,21 @@
+FOLD BY SILKGLASS
+0.1.0-alpha.1
+
+Extract this folder. Open Fold.html in a browser with JavaScript and click the orange card.
+
+For another example, drop Book-portfolio.png into the viewer or choose Open file. The PNG holds both book covers and the portfolio text. Choose Save website to get an editable HTML file.
+
+To start fresh, open Fold.html in a new tab, choose Edit card and type your name. You can also load a website exported by Silkglass 1.3.
+
+Share the original PNG as a file with the viewer link below. Ordinary photo apps show a picture. Screenshots or apps that strip metadata can lose the site. A QR code opens the public address chosen by the creator. Anyone with a card can read the full portfolio inside. Share only the details you intend to make public.
+
+The offline viewer contains the software and font licences. Links to other sites require a connection.
+
+Online viewer
+https://parasjaveri.github.io/silkglass/fold/
+
+Silkglass editor
+https://parasjaveri.github.io/silkglass/
+
+Source and developer guide
+https://github.com/parasjaveri/silkglass/tree/main/fold
