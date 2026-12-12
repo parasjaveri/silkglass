@@ -1,5 +1,5 @@
 /*!
- * Silkglass 1.1.0 | Copyright (c) 2026 Paras Javeri | MIT
+ * Silkglass 1.2.0 | Copyright (c) 2026 Paras Javeri | MIT
  * https://github.com/parasjaveri/silkglass
  */
 (() => {

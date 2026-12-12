@@ -1,11 +1,5 @@
-# Contributing to Silkglass
+# Contributing
 
-Open `index.html`, `portfolio.html` and `tests/smoke.html` directly. A build step is unnecessary. Use a local server on localhost or an HTTPS site when testing clipboard access.
+Change the editor in `src/editor.html`, `src/editor.css` and `src/editor.js`. Change the exported page in `site.js`, `src/site.css` and `src/motion.js`. Run `node build.cjs` and `node tests/site.cjs`. Include the rebuilt `index.html`, `portfolio.html` and `assets/theme.js` in your change.
 
-For a visual change, include a desktop and a narrow phone screenshot in your pull request.
-
-- Check the hero and navigation at 320, 390, 768 and 1440 pixels.
-- Make sure the text stays easy to read throughout a wave cycle.
-- Move the lens by touch, pointer and keyboard. Test a narrow frame and each lens shape.
-- Test pause, reduced motion, reset and the exported HTML.
-- Keep examples generic and use only assets you can redistribute.
+Test a real export with your own example. Check links, a long name, empty sections, keyboard navigation and reduced motion at phone and desktop widths. Download, open offline, reopen in the editor and export again. Test with JavaScript off in the exported page. Keep examples generic and preserve the font and software notices.

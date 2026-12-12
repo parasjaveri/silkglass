@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silkglass · Make a personal website</title>
+<meta name="description" content="Make a personal website for your work and writing. Edit it in your browser and download one HTML file. Free and open source.">
+<meta property="og:title" content="Silkglass · Make a personal website">
+<meta property="og:description" content="Put your work and writing on one page. Download the whole site as one HTML file.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://parasjaveri.github.io/silkglass/assets/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Personal website with typography, work, writing and a soft animated background">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://parasjaveri.github.io/silkglass/">
+<link rel="icon" href="assets/mark.svg">
+<style>/* studio */</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#start"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
+  <a class="repo" href="https://github.com/parasjaveri/silkglass" target="_blank" rel="noopener">GitHub ↗</a>
+  <button id="switch">Preview</button>
+  <button id="download" form="editor" type="submit">Download <span>HTML</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+</header>
+<main>
+  <aside id="start">
+    <h1>Your own website.</h1>
+    <p class="lead">Add your name, work and writing. Download one HTML file you can host anywhere.</p>
+    <noscript><p>The editor needs JavaScript. <a href="portfolio.html">View the finished example</a> or download it to edit the HTML directly.</p></noscript>
+    <form id="editor" autocomplete="off">
+      <label>Your name<input required name="name" maxlength="80" placeholder="Noa Ellis" dir="auto" autocomplete="off"></label>
+      <label>What do you do?<textarea name="bio" rows="3" maxlength="320" placeholder="I design tools for readers and write about the small details that shape them."></textarea></label>
+      <label>Contact email <span>Optional</span><input name="email" type="email" maxlength="160" placeholder="hello@example.com"></label>
+      <details id="work"><summary>Work</summary><div class="items"></div><button type="button" class="add">+ Add project</button></details>
+      <details id="writing"><summary>Writing</summary><div class="items"></div><button type="button" class="add">+ Add piece</button></details>
+      <details id="about"><summary>About</summary><label>About you<textarea name="about" rows="5" maxlength="2500" placeholder="Something you’d tell a new collaborator."></textarea></label></details>
+      <details id="design" open>
+        <summary>Design</summary>
+        <fieldset><legend>Colour</legend>
+          <label title="Ink"><input aria-label="Ink" type="radio" name="colour" value="ink" checked><i style="background:#161719"></i></label>
+          <label title="Cobalt"><input aria-label="Cobalt" type="radio" name="colour" value="cobalt"><i style="background:#2759ef"></i></label>
+          <label title="Iris"><input aria-label="Iris" type="radio" name="colour" value="iris"><i style="background:#8647dd"></i></label>
+          <label title="Ember"><input aria-label="Ember" type="radio" name="colour" value="ember"><i style="background:#ec562c"></i></label>
+        </fieldset>
+        <label>Type<select name="type"><option value="sans">Sans serif</option><option value="serif">Serif</option></select></label>
+        <label>Background<select name="motion"><option value="flow">Animated</option><option value="still">Still</option><option value="plain">Plain</option></select></label>
+        <label>Navigation<select name="glass"><option value="glass">Glass</option><option value="solid">Solid</option></select></label>
+      </details>
+    </form>
+    <p class="privacy">Your edits stay in this tab. Download before closing it.</p>
+    <button id="reopen" type="button" class="text">Reopen a Silkglass HTML file</button>
+    <input type="file" id="saved" accept=".html,text/html" hidden>
+    <details id="guide"><summary>How to publish</summary>
+      <p>Download your site and open <b>index.html</b> to check it. Upload that one file to the public folder of a static host, such as GitHub Pages.</p>
+      <p>To update it later, reopen the file here and download a new copy. Only include details you want visitors to see.</p>
+      <a href="https://github.com/parasjaveri/silkglass#use-with-node" target="_blank" rel="noopener">Build with npm ↗</a>
+    </details>
+    <p class="by">By <a href="https://parasjaveri.com/" target="_blank" rel="noopener">Paras Javeri</a> · <a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></p>
+  </aside>
+  <section class="stage" aria-label="Website preview">
+    <div class="tools"><span id="mode">Example site</span>
+      <div class="sizes"><button id="wide" aria-label="Desktop preview" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></svg></button>
+      <button id="phone" aria-label="Phone preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button></div>
+      <button id="expand">Full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V4h6m12 6V4h-6M3 14v6h6m12-6v6h-6"/></svg></button>
+    </div>
+    <div class="frame"><iframe title="Personal website" sandbox="allow-scripts" src="about:blank"></iframe></div>
+    <p class="hint">Start typing to replace the example. Empty sections stay out of your site.</p>
+  </section>
+</main>
+<p role="status" aria-live="polite"></p>
+<script>/* template */</script>
+<script>/* generator */</script>
+<script>
+const example=/* example */;
+/* studio actions */
+</script>
+</body>
+</html>

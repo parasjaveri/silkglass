@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {createSite,website} = require('../site.js');
+const sample=require('../example.json');
+const page=createSite(sample);
+assert.equal(page.trim(),fs.readFileSync(require.resolve('../portfolio.html'),'utf8').trim());
+const read = html => JSON.parse(decodeURIComponent(html.match(/<meta name="silkglass" content="([^"]+)">/)[1]));
+assert.equal(createSite(read(page)),page);
+assert.throws(()=>createSite({}));
+assert.equal(website('example.org/hello'),'https://example.org/hello');
+assert.equal(website(''),'');
+assert.throws(()=>website('file:///tmp/letter'));
+const me=createSite({name:'A & B',bio:'Words <pictures>',motion:'plain',work:[{title:'Test',url:'example.org'}]});
+for(const value of ['A &amp; B','Words &lt;pictures&gt;','https://example.org/','data:font/woff2','MIT License','SIL OPEN FONT LICENSE'])assert.ok(me.includes(value));
+for(const value of ['<script>', '<canvas', 'hello@example.com','id="writing"','href="#about"','src="http'])assert.ok(!me.includes(value));
+assert.equal(createSite(read(me)),me);
+console.log('PASS · HTML, links, empty sections, embedded font, licences and reopening');

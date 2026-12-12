@@ -1,0 +1,30 @@
+{
+  "name": "Noa Ellis",
+  "bio": "I design tools for readers and write about the small details that shape them.",
+  "work": [
+    {
+      "title": "Margin",
+      "description": "A reading app that opens a book at the last sentence you touched, even when you switch screens."
+    },
+    {
+      "title": "The pocket library",
+      "description": "A set of field guides for people getting to know their neighbourhood on foot."
+    }
+  ],
+  "writing": [
+    {
+      "title": "Drawing a quieter toolbar",
+      "description": "I printed the toolbar, cut it into pieces and kept the three buttons I could remember using that morning. The rest now live one click away."
+    },
+    {
+      "title": "The colour of paper at dusk",
+      "description": "I took the same book to the same seat every hour for a day. By dinner, the white page had gone the colour of tea. That became the evening palette for Margin."
+    }
+  ],
+  "about": "I’m a designer who keeps a paper notebook beside the keyboard. Lately I’ve been sketching ways to make long reads feel shorter on small screens.",
+  "email": "hello@example.com",
+  "colour": "ink",
+  "motion": "flow",
+  "glass": true,
+  "type": "sans"
+}
