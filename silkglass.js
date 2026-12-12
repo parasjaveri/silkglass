@@ -4,7 +4,7 @@
  */
 (() => {
   'use strict';
-  if (customElements.get('silk-glass')) return;
+  if (typeof customElements === 'undefined' || customElements.get('silk-glass')) return;
 
   const {sin, cos, PI, abs, sqrt, round, min, max} = Math;
   const clamp = (v, a, b) => min(max(v, a), b);

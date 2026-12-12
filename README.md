@@ -4,11 +4,29 @@ Give your website a moving backdrop that leaves room for the words. Drag the gla
 
 [**Try the playground**](https://parasjaveri.github.io/silkglass/#playground) · [**View the portfolio**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Download the kit**](https://github.com/parasjaveri/silkglass/archive/refs/tags/v1.0.0.zip)
 
-[![Silkglass. A circular glass lens bends fine black waves.](assets/preview.jpg)](https://parasjaveri.github.io/silkglass/)
+[![Silkglass. A circular glass lens bends fine black waves.](https://parasjaveri.github.io/silkglass/assets/preview.jpg)](https://parasjaveri.github.io/silkglass/)
 
 I built these waves for [my homepage](https://parasjaveri.com/). I liked how they looked at the edges of the screen. Behind a headline, they made the words harder to read. So the portfolio fades the lines where the reader's eyes land.
 
 Silkglass gives you two ways to use that design.
+
+## Install with npm
+
+```sh
+npm install silkglass
+```
+
+Import once in your browser entry point. This registers the custom element.
+
+```js
+import 'silkglass'
+```
+
+```html
+<silk-glass palette="ink" shape="circle" y=".65"></silk-glass>
+```
+
+For server-rendered apps, import the package on the client. For a plain HTML page, use the script below instead.
 
 ## Add the waves to an existing page
 
@@ -27,7 +45,7 @@ To host it yourself, copy [silkglass.js](silkglass.js) beside your page and use 
 
 ## Start with the portfolio
 
-[![Example portfolio with oversized type and a handwritten underline](assets/portfolio.jpg)](https://parasjaveri.github.io/silkglass/portfolio.html)
+[![Example portfolio with oversized type and a handwritten underline](https://parasjaveri.github.io/silkglass/assets/portfolio.jpg)](https://parasjaveri.github.io/silkglass/portfolio.html)
 
 ```sh
 git clone https://github.com/parasjaveri/silkglass.git
@@ -76,7 +94,7 @@ The effect uses Canvas 2D, Shadow DOM and custom elements. It needs a modern bro
 
 ### Test locally
 
-Open [tests/smoke.html](tests/smoke.html) to check the component in your browser. See [CONTRIBUTING.md](CONTRIBUTING.md) for the visual checks.
+Open [tests/smoke.html](https://parasjaveri.github.io/silkglass/tests/smoke.html) to check the component in your browser. See [CONTRIBUTING.md](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md) for the visual checks.
 
 ### Credits and licence
 
