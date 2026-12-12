@@ -92,3 +92,27 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f7;padding:20px
  .lab h2{font-size:clamp(21px,6.4vw,25px)}
  .reset{font-size:13px}
 }
+
+.player-section .row {gap:16px}
+.player-section silk-player {margin:36px 0 26px}
+.player-section .link,.player-caption button{flex:none}
+.player-caption {margin-bottom:24px}
+.player-caption p {max-width:53ch;color:var(--muted);font-size:17px;text-wrap:pretty}
+.player-code summary {grid-template-columns:1fr auto;gap:0;padding-block:16px}
+.player-code h3 {font-size:16px;font-weight:525;letter-spacing:-.02em}
+#player {scroll-margin-top:12px}
+#guide h3+pre {margin-top:20px}
+@media(max-width:720px){
+ .player-section .row {align-items:start;flex-wrap:wrap;gap:8px}
+ .player-section .row h2 {font-size:30px}
+ .player-section silk-player {margin:15px 0 22px}
+ .player-caption p {font-size:16px}
+ .player-caption button {margin:10px 0 8px}
+ .player-code summary::after {grid-column:2;grid-row:1}
+ .links,.top{gap:12px}
+ .links a[href="#guide"]{display:none}
+ .top .source svg{width:18px}
+}
+@media(max-width:380px){.links,.top{gap:9px}}
+
+.feedback:not(:empty){bottom:auto;top:18px;width:max-content;max-width:88vw}

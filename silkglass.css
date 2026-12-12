@@ -1,4 +1,4 @@
-/*! Silkglass 1.0.0 | MIT | Copyright (c) 2026 Paras Javeri */
+/*! Silkglass 1.1.0 | MIT | Copyright (c) 2026 Paras Javeri */
 @font-face {
   font-family: Inter;
   src: url("assets/inter.woff2") format("woff2");
@@ -165,3 +165,10 @@ details .copy {margin:0 0 32px 129px;font-size:18px}
   :root{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+body.listening {display:grid;place-items:center;min-height:100svh;background:#040713;color:white}
+.listening main {width:min(92%,1000px);margin:4vh auto}
+.listening silk-player {border:1px solid #ffffff26;border-radius:33px;box-shadow:0 25px 90px #08194b61;overflow:hidden}
+.under {display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(15px,1.8vw,20px);gap:12px 25px;flex-wrap:wrap;color:#cbd5f3;margin:28px 6px 0;letter-spacing:-.03em}
+.under a {color:white;font-weight:540}
+.under a:hover {text-decoration:underline}

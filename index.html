@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Silkglass · Animated waves and liquid glass for your website</title>
-  <meta name="description" content="Drag the glass and watch the waves bend. Copy the effect or start with a complete portfolio template. Free and open source.">
+  <title>Silkglass · A glass music player and animated waves</title>
+  <meta name="description" content="Drag the glass to skip through a song. Play your own music locally or copy the player into your site. Free and open source.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Silkglass · Animated waves and liquid glass for your website">
-  <meta property="og:description" content="Drag the glass and watch the waves bend. Copy the effect or start with a complete portfolio template. Free and open source.">
+  <meta property="og:title" content="Silkglass · A glass music player and animated waves">
+  <meta property="og:description" content="Drag the glass to skip through a song. Play your own music locally or copy the player into your site. Free and open source.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://parasjaveri.github.io/silkglass/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,13 +21,14 @@
   <link rel="stylesheet" href="demo.css">
   <script defer src="silkglass.js"></script>
   <script defer src="controls.js"></script>
+  <script defer src="player.js"></script>
   <script defer src="demo.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top wrap">
     <a class="logo" href="#top" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 54 50"><path pathLength="1" d="M3 19 C16 -9 36 47 51 15"/><path pathLength="1" d="M3 25 C16 -3 36 53 51 21"/><path pathLength="1" d="M3 31 C16 3 36 59 51 27"/><path pathLength="1" d="M3 37 C16 9 36 65 51 33"/></svg></a>
-    <nav class="links" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#playground">Playground</a><a href="#template">Template</a><a href="#guide">Guide</a></nav>
+    <nav class="links" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#player">Player</a><a href="#playground">Waves</a><a href="#template">Template</a><a href="#guide">Guide</a></nav>
     <a class="source link" href="https://github.com/parasjaveri/silkglass" aria-label="GitHub repository">GitHub <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </header>
   <main id="main">
@@ -35,14 +36,28 @@
       <silk-glass id="hero-wave" layout="hero" palette="ink" shape="none" aria-hidden="true"></silk-glass>
       <div class="intro wrap">
         <h1 id="title">Silk<span class="signed">glass<svg aria-hidden="true" viewBox="0 0 250 28" preserveAspectRatio="none"><path pathLength="1" d="M2 23C48 7 152 0 246 8C218 8 184 12 162 17"/></svg></span></h1>
-        <p>Give your website a moving backdrop that leaves room for the words.</p>
-        <p class="note">One script. <a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE">MIT licensed.</a></p>
+        <p>Drag the glass to move through a song. The waves follow the beat.</p>
+        <p class="note">Open source. <a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE">MIT licensed.</a></p>
         <div class="actions">
-          <a class="btn" href="#playground">Try the glass <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-          <a class="link" href="portfolio.html">View template <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="btn" href="#player">Play a song <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="link" href="#playground">Try the waves <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
       </div>
       <button class="icon playback" aria-controls="hero-wave" aria-label="Pause waves" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button>
+    </section>
+    <section id="player" class="wrap section player-section" aria-labelledby="listen">
+      <div class="row"><h2 id="listen">Drag the glass to seek.</h2>
+        <a href="player.html" class="link">Open player <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <silk-player src="assets/after-rain.mp3" track="After Rain" artist="Silkglass original">
+        <a href="assets/after-rain.mp3">Listen to After Rain</a>
+      </silk-player>
+      <div class="row player-caption">
+        <p>Try the original track or open a song from your device. Your file stays in your browser.</p>
+        <button type="button" class="btn" id="copy-player">Copy player HTML <svg class="copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v-2"/></svg></button>
+      </div>
+      <details class="player-code"><summary><h3>See the player code</h3></summary><pre><code id="player-html">&lt;script defer src="https://cdn.jsdelivr.net/npm/silkglass@1.1.0/player.js"&gt;&lt;/script&gt;
+&lt;silk-player&gt;&lt;/silk-player&gt;</code></pre></details>
     </section>
     <section class="wrap section lab" id="playground" aria-labelledby="try">
       <div class="row">
@@ -81,12 +96,19 @@
       <div><h2>Start with a portfolio.</h2>
       <p class="copy">Put your name, work and writing on one page. The waves fade behind your words.</p>
       <div class="actions"><a href="portfolio.html" class="btn">View template <svg class="right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-      <a class="link" href="https://github.com/parasjaveri/silkglass/archive/refs/tags/v1.0.0.zip">Download ZIP <svg class="download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+      <a class="link" href="https://github.com/parasjaveri/silkglass/archive/refs/tags/v1.1.0.zip">Download ZIP <svg class="download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
       <a class="example" href="portfolio.html" aria-label="Preview the portfolio template"><img src="assets/portfolio.jpg" width="1280" height="820" alt="Noa Ellis portfolio layout with ink waves and an animated underline" loading="lazy"></a>
     </section>
     <section class="wrap section split" id="guide">
       <h2>Use it on your site.</h2>
       <div class="instructions">
+        <h3>Start with npm</h3>
+        <pre><code>npm install silkglass</code></pre>
+        <p class="copy">In your browser entry point, import the player and the waves.</p>
+        <pre><code>import 'silkglass/player.js'
+import 'silkglass'</code></pre>
+        <h3>Music player</h3>
+        <p class="copy">Add <code>&lt;silk-player&gt;&lt;/silk-player&gt;</code>. Visitors can choose a local file. To offer a song, set <code>src</code> to an audio file on your own site.</p>
         <h3>Just the wave and lens</h3>
         <p class="copy">Choose a colour and a shape in the <a href="#playground" class="inline">playground</a>. Copy the HTML into your page where you want the wave to appear.</p>
         <h3>The whole layout</h3>

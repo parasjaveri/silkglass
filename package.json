@@ -1,16 +1,51 @@
 {
   "name": "silkglass",
-  "version": "1.0.0",
-  "description": "Flowing canvas waves and a draggable glass lens for your website. Includes a responsive portfolio template.",
-  "author": {"name": "Paras Javeri", "url": "https://parasjaveri.com/"},
+  "version": "1.1.0",
+  "description": "Animated waves, a glass lens and a music player you can scrub by dragging the glass. Includes a portfolio template.",
+  "author": {
+    "name": "Paras Javeri",
+    "url": "https://parasjaveri.com/"
+  },
   "license": "MIT",
   "homepage": "https://parasjaveri.github.io/silkglass/",
-  "repository": {"type": "git", "url": "git+https://github.com/parasjaveri/silkglass.git"},
-  "bugs": {"url": "https://github.com/parasjaveri/silkglass/issues"},
-  "keywords": ["web-component", "animated-background", "liquid-glass", "canvas", "waves", "portfolio-template", "generative-art"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parasjaveri/silkglass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/parasjaveri/silkglass/issues"
+  },
+  "keywords": [
+    "web-component",
+    "animated-background",
+    "liquid-glass",
+    "canvas",
+    "waves",
+    "portfolio-template",
+    "generative-art",
+    "audio-player",
+    "audio-visualizer",
+    "web-audio"
+  ],
   "main": "./silkglass.js",
   "browser": "./silkglass.js",
   "sideEffects": true,
-  "files": ["silkglass.js","silkglass.css","controls.js","portfolio.html","assets/mark.svg","assets/inter.woff2","assets/OFL.txt","assets/portfolio.jpg","assets/preview.jpg"],
-  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"}
+  "files": [
+    "silkglass.js",
+    "silkglass.css",
+    "controls.js",
+    "portfolio.html",
+    "assets/mark.svg",
+    "assets/inter.woff2",
+    "assets/OFL.txt",
+    "assets/portfolio.jpg",
+    "assets/preview.jpg",
+    "player.js",
+    "player.html",
+    "assets/after-rain.mp3"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

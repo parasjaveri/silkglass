@@ -16,7 +16,7 @@
     const attrs=['palette','shape','strength','speed','size'].map(attr);
     attrs.push('x="'+x.toFixed(3)+'"','y="'+y.toFixed(3)+'"');
     if (sample.hasAttribute('paused')) attrs.push('paused');
-    snippet.textContent='<script defer src="https://cdn.jsdelivr.net/gh/parasjaveri/silkglass@v1.0.0/silkglass.js"></script>\n'+
+    snippet.textContent='<script defer src="https://cdn.jsdelivr.net/npm/silkglass@1.1.0/silkglass.js"></script>\n'+
       '<silk-glass '+attrs.join(' ')+' style="display:block;height:360px"></silk-glass>';
   }
   function update(){
@@ -68,3 +68,22 @@
   });
   update();
 })();
+
+document.getElementById('copy-player').addEventListener('click', async e=>{
+  const button=e.currentTarget;
+  const code=document.getElementById('player-html');
+  const status=document.querySelector('.feedback');
+  try{
+    await navigator.clipboard.writeText(code.textContent);
+    status.textContent='Player HTML copied';
+  }catch{
+    code.closest('details').open=true;
+    const range=document.createRange();
+    range.selectNodeContents(code);
+    const selection=getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent='Code selected. Use your device’s copy command.';
+  }
+  setTimeout(()=>{status.textContent=''},2800);
+});

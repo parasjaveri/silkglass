@@ -1,14 +1,14 @@
 # Silkglass
 
-Give your website a moving backdrop that leaves room for the words. Drag the glass across the waves, then copy the HTML.
+Drag the glass to skip through a song. The waves respond to the music. Open a track from your device or try the original recording.
 
-[**Try the playground**](https://parasjaveri.github.io/silkglass/#playground) · [**View the portfolio**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Download the kit**](https://github.com/parasjaveri/silkglass/archive/refs/tags/v1.0.0.zip)
+[**Play After Rain**](https://parasjaveri.github.io/silkglass/player.html) · [**Try the waves**](https://parasjaveri.github.io/silkglass/#playground) · [**View the portfolio**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**npm**](https://www.npmjs.com/package/silkglass) · [**Download**](https://github.com/parasjaveri/silkglass/archive/refs/tags/v1.1.0.zip)
 
-[![Silkglass. A circular glass lens bends fine black waves.](https://parasjaveri.github.io/silkglass/assets/preview.jpg)](https://parasjaveri.github.io/silkglass/)
+[![Silkglass audio player with a glass playhead on blue waves](https://parasjaveri.github.io/silkglass/assets/preview.jpg)](https://parasjaveri.github.io/silkglass/player.html)
 
 I built these waves for [my homepage](https://parasjaveri.com/). I liked how they looked at the edges of the screen. Behind a headline, they made the words harder to read. So the portfolio fades the lines where the reader's eyes land.
 
-Silkglass gives you two ways to use that design.
+I wanted the glass to do something useful. In the player the lens shows the playback position. Dragging it changes what you hear.
 
 ## Install with npm
 
@@ -16,24 +16,45 @@ Silkglass gives you two ways to use that design.
 npm install silkglass
 ```
 
-Import once in your browser entry point. This registers the custom element.
+Import the components you want once in your browser entry point.
 
 ```js
-import 'silkglass'
+import 'silkglass/player.js' // Music player
+import 'silkglass'           // Standalone background
 ```
 
 ```html
+<silk-player></silk-player>
 <silk-glass palette="ink" shape="circle" y=".65"></silk-glass>
 ```
 
 For server-rendered apps, import the package on the client. For a plain HTML page, use the script below instead.
+
+## Add the player without a build step
+
+```html
+<script defer src="https://cdn.jsdelivr.net/npm/silkglass@1.1.0/player.js"></script>
+<silk-player></silk-player>
+```
+
+Select **Open audio** to play a local file. The component uses a browser object URL. It does not upload the selected song. For a default track, host the audio on the same origin as the page.
+
+```html
+<silk-player src="/audio/track.mp3" track="My song" artist="My artist"></silk-player>
+```
+
+- Drag or tap the wave to seek. With the seek control focused, use the left and right arrows to move one second at a time.
+- Pause, restart, or freeze the wave motion independently. Reduced motion keeps the transport functional.
+- The player reads frequency levels through Web Audio. The waves are a live visualisation, not a transcription. A browser without Web Audio can play the track without frequency analysis.
+- Serve your page over HTTP or HTTPS. Opening the example directly from disk can prevent the browser from analysing the bundled audio.
+- Playback depends on browser codec support. Use an MP3 and a server with byte-range support for seeking in large files.
 
 ## Add the waves to an existing page
 
 Paste these two lines into an HTML page. The script registers a web component. Include it once, even if you use several waves.
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/parasjaveri/silkglass@v1.0.0/silkglass.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/silkglass@1.1.0/silkglass.js"></script>
 <silk-glass palette="ink" shape="circle" y=".65"></silk-glass>
 ```
 
@@ -100,4 +121,4 @@ Open [tests/smoke.html](https://parasjaveri.github.io/silkglass/tests/smoke.html
 
 Created by [Paras Javeri](https://parasjaveri.com/). The lens is an independent Canvas implementation inspired by [Bilal Abdullah Gürşen’s Liquid Glass UI](https://github.com/bilalgursen/liquid-glass).
 
-Code and example layout are released under [MIT](LICENSE). The bundled [Inter](https://rsms.me/inter/) font is distributed under the [SIL Open Font License 1.1](assets/OFL.txt).
+The code, sample layout and original 32-second track *After Rain* are released under [MIT](LICENSE). The bundled [Inter](https://rsms.me/inter/) font is distributed under the [SIL Open Font License 1.1](assets/OFL.txt).

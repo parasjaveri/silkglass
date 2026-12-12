@@ -1,5 +1,5 @@
 /*!
- * Silkglass 1.0.0 | Copyright (c) 2026 Paras Javeri | MIT
+ * Silkglass 1.1.0 | Copyright (c) 2026 Paras Javeri | MIT
  * https://github.com/parasjaveri/silkglass
  */
 (() => {
@@ -166,7 +166,18 @@
     constructor() {
       super();
       const root=this.attachShadow({mode:'open'});
-      root.innerHTML = `<style>${styles}</style>
+      // Prefer a local stylesheet object so strict hosts do not need inline CSS.
+      if ('adoptedStyleSheets' in root && 'replaceSync' in CSSStyleSheet.prototype) {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(styles);
+        root.adoptedStyleSheets = [sheet];
+      } else {
+        const style = document.createElement('style');
+        style.textContent = styles;
+        root.append(style);
+      }
+      const ui = document.createElement('template');
+      ui.innerHTML = `
         <canvas class="field" aria-hidden="true"></canvas>
         <button type="button" class="lens" aria-label="Move glass with arrow keys. Press Home to reset." title="Drag to move. Click to reset.">
           <canvas aria-hidden="true"></canvas>
@@ -176,6 +187,7 @@
             <circle cx="9.5" cy="20" r="1.85"/><circle cx="16.5" cy="20" r="1.85"/>
           </svg>
         </button>`;
+      root.append(ui.content);
       this.field=root.querySelector('.field');
       this.lens=root.querySelector('button');
       this.glass=this.lens.querySelector('canvas');
