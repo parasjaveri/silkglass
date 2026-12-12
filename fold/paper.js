@@ -66,7 +66,7 @@ function foldPaper(rendered,change){
     const extra=innerWidth<710||innerHeight<665?74:101;
     H=Math.round((main.height-extra-15)/2)*2;
     H=Math.max(190,H);
-    cw=Math.min(innerWidth*.827,area.height*1.38,innerWidth*.49+145,800);
+    cw=Math.min(innerWidth*.827,area.height*(innerHeight<=525?1.22:1.38),innerWidth*.49+145,800);
     ch=cw*.625;
     off=main.top+5+H*.5-area.top-area.height*.5;
     world.style.width=W+'px';world.style.height=H+'px';world.style.perspective=Math.round(Math.max(W,H)*2.4)+'px';

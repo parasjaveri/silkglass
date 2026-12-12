@@ -6,10 +6,12 @@
 <title>Fold by Silkglass</title>
 <link rel="canonical" href="https://parasjaveri.github.io/silkglass/fold/">
 <meta property="og:title" content="Fold by Silkglass · A website inside a PNG">
-<meta property="og:description" content="Drag a postcard open to explore a portfolio. Make your own and save it as a PNG.">
+<meta property="og:description" content="Put your work on a postcard. Open the original PNG in Fold to get your portfolio back, photos and all.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parasjaveri.github.io/silkglass/fold/">
-<meta property="og:image" content="https://parasjaveri.github.io/silkglass/fold/media/Fold-preview.jpg">
+<meta property="og:image" content="https://parasjaveri.github.io/silkglass/fold/media/Fold-preview.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An orange Fold postcard with a chrome sculpture and a QR code">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Fold your Silkglass site into a PNG. Drop the original image back in to unfold your portfolio, even offline.">
@@ -117,6 +119,82 @@ a{color:inherit;text-underline-offset:3px}
 @media(max-height:665px){.viewing #detail{display:none}main{min-height:0}.viewing #controls{margin-bottom:5px}}
 @media(max-width:710px) and (max-height:665px){main{min-height:500px}.headline p{margin-top:6px}#closedActions,#openActions{gap:5px 18px}#detail{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#copy{width:100%;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+#copied{color:#51534e;font-size:14px;text-align:center}
+.meta,.direct,#identity,#photoTools,.check{display:flex;align-items:center}
+.meta{margin-top:12px;gap:15px;justify-content:center}
+.meta #detail{margin:0;min-height:0}
+.meta #try,.direct button{min-height:24px;text-decoration:underline;text-underline-offset:3px;font-size:13px;letter-spacing:-.02em}
+.viewing .meta{margin-top:6px}
+.viewing #try{display:none}
+.direct{border-top:1px solid #18181620;gap:12px;margin-top:16px;padding-top:16px;justify-content:center}
+.direct span,.privacy,#photoInfo{font-size:13px;color:#585852}
+.direct button{white-space:nowrap}
+.privacy{text-align:center}
+#receiveError{color:#a42100}
+#editor{width:min(620px,95vw);padding:28px 32px}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+#form>*{grid-column:1/-1}
+#form h2,#form p,#form label,#form fieldset,#apply{margin:0}
+#form>#editinfo{margin:-7px 0 2px}
+#identity{gap:15px;align-items:end}
+#identity label{flex:1;min-width:0}
+#identity button{font-size:14px;gap:8px}
+#addPhoto{border-radius:10px;border:1px solid #211e1a34;min-height:46px;padding:4px 12px}
+#thumb{width:34px;height:34px;object-fit:cover;border-radius:5px}
+#photoTools{gap:10px}
+#removePhoto{color:#942e0b}
+#photoFields .check{margin-top:9px;gap:7px}
+#usePhoto{width:16px;margin:0;accent-color:#232321}
+#coverChoice{display:block;width:100%;font:inherit;font-size:16px;margin-top:6px;border-radius:10px;border:1px solid #16161035;background:white;color:inherit;padding:10px}
+#personal{display:contents}
+#form label:has(#url),#personal label:has(#project){grid-column:1}
+#personal label:has(#email),#personal label:has(#projecturl){grid-column:2}
+#form #apply{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 8px #fffefa,0 22px 0 12px #fffefa,0 -14px 12px 4px #fffefa}
+#editor{scroll-padding-bottom:90px}
+#form input,#form textarea{scroll-margin-bottom:78px}
+#form fieldset label{margin:4px 12px 0 0}
+#warning:empty{display:none}
+@media(max-width:590px){
+ #editor{padding:24px 20px}
+ #form{display:flex;flex-direction:column;gap:12px}
+ #form label small{font-size:12px}
+ #identity{gap:9px}
+ #identity #addPhoto{padding:4px 9px}
+ #photoTools{gap:4px;flex-direction:column}
+ #photoTools #removePhoto{min-height:24px}
+ .direct{flex-direction:column;gap:3px}
+}
+@media(max-width:710px){
+ .headline p{max-width:365px;text-wrap:balance}
+ .meta{margin-top:5px;gap:12px}
+ .meta #detail,.meta #try{font-size:12px}
+ .viewing .meta{display:none}
+ #openActions{gap:8px;flex-wrap:nowrap}
+ #openActions button{font-size:13px;white-space:nowrap;gap:4px}
+ #openActions button.primary{padding:0 14px}
+ #openActions svg{display:none}
+}
+@media(max-width:372px){
+ #openActions button{font-size:12px}
+ #openActions .primary{padding:0 8px!important}
+ #controls{padding:0 4px}
+}
+@media(orientation:landscape) and (max-height:525px){
+ header{height:50px}
+ .brand b{font-size:22px}
+ main{height:calc(100svh - 50px);min-height:268px;grid-template-rows:23% 57% 20%}
+ h1{font-size:clamp(26px,8vh,41px)}
+ h1 em{display:inline}
+ .headline{align-self:center;padding:0}
+ .headline p{font-size:12px;line-height:1.15;width:96%;max-width:unset;margin:4px auto 0}
+ #closedActions{flex-wrap:nowrap;gap:22px}
+ #closedActions .primary{margin:0;flex-basis:auto;order:0}
+ #controls{align-self:center;margin:0}
+ #controls button{font-size:13px;min-height:38px}
+ #detail{display:none}
+ .meta{display:none}
+}
 </style>
 </head>
 <body>
@@ -127,7 +205,7 @@ a{color:inherit;text-underline-offset:3px}
 </header>
 <main>
   <div class="headline"><h1>A website inside <em>a PNG.</em></h1>
-  <p id="clue">Drag the card left, or drop in a Fold PNG or Silkglass HTML file.</p></div>
+  <p id="clue">Tap the card to see two projects. Send your own as a PNG that opens in Fold.</p></div>
   <div id="stage">
    <div id="world">
     <div id="ground"></div>
@@ -146,25 +224,50 @@ a{color:inherit;text-underline-offset:3px}
    <button id="hit" aria-label="Unfold website by dragging left or clicking"></button>
   </div>
   <div id="controls">
-    <div id="closedActions"><button id="edit">Edit card <svg viewBox="0 0 20 20"><path d="m3 17 1-5 10-10 4 4-10 10zM11 5l4 4"/></svg></button>
+    <div id="closedActions"><button id="edit"><span>Make my card</span> <svg viewBox="0 0 20 20"><path d="m3 17 1-5 10-10 4 4-10 10zM11 5l4 4"/></svg></button>
     <button class="primary" id="unfold">Unfold website <svg viewBox="0 0 20 20"><path d="M2 10h16M11 3l7 7-7 7"/></svg></button>
     <button id="png">Save PNG <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
-    <div id="openActions" hidden><button class="primary" id="refold"><svg viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Fold back</button>
-    <button id="html">Save website <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
-    <div id="detail" aria-live="polite"></div>
+    <div id="openActions" hidden><button id="refold"><svg viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Fold back</button>
+    <button class="primary" id="make">Make my card</button>
+    <button id="html"><span>Save demo HTML</span> <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
+    <div class="meta"><span id="detail" aria-live="polite"></span><button id="try" type="button">Try a real PNG ↗</button></div>
   </div>
 </main>
 <div id="drop" hidden>Drop your original PNG or Silkglass HTML</div>
 <div role="alert" hidden id="message"></div>
-<dialog id="editor"><form id="form">
+<dialog id="receive" aria-labelledby="receiveTitle">
+ <button class="x" aria-label="Close">×</button>
+ <h2 id="receiveTitle">Open a Fold card.</h2>
+ <p>Save the original PNG from your message to Files or Downloads. Choose it here to open the portfolio.</p>
+ <p id="receiveError" role="alert" hidden></p>
+ <button id="choose" class="primary" autofocus>Choose the PNG</button>
+ <p class="privacy">Your file stays on this device.</p>
+ <div id="sampleHelp"><h3>Want to try it first?</h3>
+ <p id="getSample">Save the <a href="media/Book-portfolio.png" id="sampleFile" download="Book-portfolio.png">book designer’s PNG</a>. Choose it above to see two book covers and the stories behind them.</p></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle"><form id="form">
   <button type="button" class="x" aria-label="Close">×</button>
-  <h2>Make it yours.</h2>
+  <h2 id="editTitle">Make it yours.</h2>
   <p id="editinfo"></p>
-  <label>Your name<input id="name" required maxlength="80" placeholder="Your name" autocomplete="off" dir="auto"></label>
+  <div id="identity"><label>Your name<input id="name" required maxlength="80" placeholder="Your name" autocomplete="off" dir="auto"></label>
+  <div id="photoTools">
+   <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+   <button type="button" id="addPhoto"><img id="thumb" hidden alt=""><span>Add photo</span></button>
+   <button type="button" id="removePhoto" hidden>Remove</button>
+  </div></div>
+  <p role="status" id="photoInfo" hidden></p>
+  <div id="photoFields" hidden>
+   <label>Describe the photo <small>For screen readers</small><input id="alt" maxlength="250" placeholder="What’s in the picture?"></label>
+   <label class="check"><input id="usePhoto" type="checkbox" checked> Use my photo on the postcard too</label>
+  </div>
+  <label id="importedCover" hidden>Postcard artwork<select id="coverChoice"></select></label>
   <label>Introduction<textarea id="bio" rows="2" maxlength="320" placeholder="What do you do?" dir="auto"></textarea></label>
-  <label>Public website for the QR code <small>Optional</small><input id="url" maxlength="400" placeholder="yourwebsite.com" inputmode="url"></label>
-  <div id="personal"><label>Featured project <small>Optional</small><input maxlength="160" id="project" placeholder="Project name"></label>
+  <label><span id="website-label">Your website and QR link</span> <small>Optional</small><input id="url" maxlength="400" placeholder="yourwebsite.com" inputmode="url"></label>
+  <div id="personal">
+  <label>Contact email <small>Optional · visible on your site</small><input type="email" maxlength="254" id="email" placeholder="you@example.com"></label>
+  <label>Project or story <small id="titleHint">Optional</small><input maxlength="160" id="project" placeholder="Give your work a title"></label>
   <label>Project link <small>Optional</small><input id="projecturl" maxlength="400" inputmode="url" placeholder="example.org/project"></label></div>
+  <label id="storyLabel">Story <small>Optional</small><textarea id="story" rows="2" maxlength="1800" placeholder="What’s the story behind it?"></textarea></label>
   <fieldset><legend>Paper colour</legend>
    <label><input type="radio" name="ink" value="flare" checked><span>Vermilion</span></label>
    <label><input type="radio" name="ink" value="ice"><span>Glacier</span></label>
@@ -175,17 +278,22 @@ a{color:inherit;text-underline-offset:3px}
 </form></dialog>
 <dialog id="guide">
  <button class="x" aria-label="Close">×</button>
- <h2>Two ways in.</h2>
- <h3>Make a card</h3><p>Choose <b>Edit card</b> to start. For a complete portfolio, use <b>Open file</b> with an HTML export from <a href="https://parasjaveri.github.io/silkglass/" target="_blank" rel="noopener noreferrer">Silkglass ↗</a>. Processing happens here, on this device.</p>
- <h3>Send the original</h3><p>Choose <b>Save PNG</b>. Send it as a file or document. A screenshot or compressed copy can lose the portfolio. A QR code, if added, links to the public address you enter.</p>
+ <h2>How Fold works</h2>
+ <h3>Make a card</h3><p>Choose <b>Make my card</b>. Add a project photo and its story, or start with your name alone. For more projects, open a <a href="https://parasjaveri.github.io/silkglass/" target="_blank" rel="noopener noreferrer">Silkglass</a> HTML export and choose <b>Edit card</b> to pick your cover.</p>
+ <h3>Send the original</h3><p>Choose <b>Save PNG</b>. Send it as a file or document with the viewer link. Screenshots and image compression can lose the website. The QR opens your chosen address or Fold’s file opener if you leave the address blank.</p>
+ <h3>Send a website instead</h3><p>Choose <b>Download HTML</b> in the same window. Open the file in a desktop browser to read the site offline without Fold.</p>
  <h3>Open a card</h3><p>Drop the original PNG into Fold, or choose <b>Open file</b>. The picture holds the site’s text, project images, links and design settings. <b>Save website</b> gives you an editable Silkglass HTML file.</p>
  <p>Send the PNG with <a href="https://parasjaveri.github.io/silkglass/fold/" target="_blank" rel="noopener noreferrer">the Fold viewer link</a> or the <a href="https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip" download>offline kit</a>. External links need internet access.</p>
  <p>Fold 0.1 alpha · <a href="https://github.com/parasjaveri/silkglass/tree/main/fold" target="_blank" rel="noopener noreferrer">Source and examples ↗</a></p>
 </dialog>
-<dialog id="review"><button class="x" aria-label="Close">×</button><h2>Inside this PNG</h2>
+<dialog id="review" aria-labelledby="reviewTitle"><button class="x" aria-label="Close">×</button><h2 id="reviewTitle">Inside this PNG</h2>
  <p id="summary"></p><div id="list"></div>
- <p><b>Anyone with this file can recover all of it.</b> Send the original as a document. Screenshots and image compression can strip out the site.</p>
+ <p><b>Anyone with the file can see everything inside.</b> Send the PNG as a document. Screenshots and image compression can strip out the site.</p>
  <button id="save" class="primary">Download PNG</button>
+ <button id="copy" type="button">Copy message for recipient</button>
+ <textarea id="manual" readonly hidden aria-label="Message for recipient" rows="3"></textarea>
+ <div id="copied" role="status"></div>
+ <div class="direct"><button id="direct" type="button">Download HTML</button><span>Opens directly in a desktop browser.</span></div>
 </dialog>
 <noscript>To unpack a card, open Fold in a browser with JavaScript enabled.</noscript>
 <script>
@@ -366,7 +474,47 @@ a{color:inherit;text-underline-offset:3px}
     if(enc.encode(html).length>25e6)fail('Use a Silkglass site under 25 MB.');
     const site=readSite(html);
     // Keep the portable format declarative. There is no arbitrary HTML or executable payload.
-    return {version:1,site,url,ink:['flare','ice','lime'].includes(input.ink)?input.ink:'flare'};
+    const result={version:1,site,url,ink:['flare','ice','lime'].includes(input.ink)?input.ink:'flare'};
+    if(Number.isInteger(input.coverIndex)&&site.work[input.coverIndex]?.image)result.coverIndex=input.coverIndex;
+    if(input.quick===false)result.quick=false;
+    // Only a simple card can own a generated website row. Preserve imported content verbatim.
+    if(input.quick===true&&simpleShape(site,true)){
+      result.quick=true;
+      if(input.websiteRow===true&&linkedRow(site,url))result.websiteRow=true;
+    }
+    return result;
+  }
+  function simpleShape(site,modern){
+    const photo=modern&&!!site.work[0]?.image;
+    return site.layout===(photo?'gallery':'signature')&&site.motion==='plain'&&site.type==='serif'&&site.colour==='ink'&&site.glass
+      &&!site.about&&(!site.email||modern)&&!site.writing.length&&site.work.length<=2
+      &&site.work.every((r,i)=>(!r.image||(i===0&&photo))&&(!r.description||(i===0&&modern)));
+  }
+  function linkedRow(site,url){
+    const row=site.work.at(-1);
+    return !!url&&row?.title==='My website'&&row.url===url&&!row.image&&!row.description;
+  }
+  function cardFields(card){
+    const {site,url}=card;
+    if(card.quick===false||!simpleShape(site,card.quick===true))return null;
+    // The first alpha didn't mark generated links. Only recognise its exact card layout.
+    const linked=linkedRow(site,url)&&(card.quick?card.websiteRow===true:true);
+    const rows=linked?site.work.slice(0,-1):site.work;
+    if(rows.length>1)return null;
+    const project=rows[0],fields={title:project?.title||'',link:project?.url||''};
+    if(project?.image)Object.assign(fields,{image:project.image,alt:project.alt||''});
+    if(project?.description)fields.description=project.description;
+    if(site.email)fields.email=site.email;
+    return fields;
+  }
+  function makeCard({name,bio,url,ink,title,link,description,email,image,alt,showCover=true}){
+    title=String(title||'').trim();
+    url=website(url);link=website(link);
+    if(!title&&(link||image||String(description||'').trim()))fail('Add a title for that project.');
+    const work=title?[{title,url:link,description,image,alt}]:[];
+    const websiteRow=!!url&&url!==link;
+    if(websiteRow)work.push({title:'My website',url});
+    return clean({quick:true,websiteRow,coverIndex:image&&showCover?0:undefined,site:{name,bio,email,layout:image?'gallery':'signature',motion:'plain',type:'serif',work,writing:[]},url,ink});
   }
   function pack(png,model){
     const {start,payload}=inspect(png);
@@ -388,9 +536,9 @@ a{color:inherit;text-underline-offset:3px}
     return clean(obj);
   }
   function fromHTML(html,options={}){
-    return clean({...options,site:readSite(html)});
+    return clean({...options,site:readSite(html),quick:false});
   }
-  return Object.freeze({pack,unpack,fromHTML,clean});
+  return Object.freeze({pack,unpack,fromHTML,clean,makeCard,cardFields});
 });
 
 </script>
@@ -2790,11 +2938,40 @@ const FoldPrint=(()=>{
     }
     g.fillText(words,x,y,w);return size;
   }
-  function draw(canvas,{site,url,ink}){
+  const viewer='https://parasjaveri.github.io/silkglass/fold/#open';
+  function fins(g,x,y){
+    for(let i=0;i<3;i++,x+=52){
+      g.beginPath();g.moveTo(x,y+33);g.lineTo(x+46,y);g.lineTo(x+46,y+88);g.lineTo(x,y+121);g.fill();
+    }
+  }
+  function photoCard(g,photo,site,url,coverIndex){
+    // A nearly square window on the right. The unfolded site retains the entire picture.
+    const scale=max(992/photo.naturalWidth,1000/photo.naturalHeight);
+    const w=photo.naturalWidth*scale,h=photo.naturalHeight*scale;
+    g.save();g.beginPath();g.rect(608,0,992,1000);g.clip();
+    g.imageSmoothingQuality='high';g.drawImage(photo,608+(992-w)/2,(1000-h)/2,w,h);g.restore();
+    g.fillStyle='#12120f';fins(g,54,53);
+    const name=site.name.split(/\s+/),pivot=Math.max(1,Math.floor(name.length/2));
+    const lines=[name.slice(0,pivot).join(' '),name.slice(pivot).join(' ')].filter(Boolean);
+    g.font='590 108px Inter,Arial,sans-serif';g.letterSpacing='-7px';
+    const fs=min(108,108*500/max(1,...lines.map(t=>g.measureText(t).width)));
+    lines.forEach((t,i)=>label(g,t,47,337+i*fs,508,fs,590,-.065));
+    let title=Array.from(site.work[coverIndex].title);
+    if(title.length>34)title=title.slice(0,31).concat('…');
+    label(g,title.join(''),53,520,505,46,540,-.04);
+    g.fillRect(54,561,500,2);
+    drawQR(g,url||viewer,54,604,237);
+    label(g,url?'Visit my site':'Open Fold',315,713,245,38,600);
+    label(g,url?new URL(url).host:'Select this PNG',315,757,247,31,470);
+    label(g,'Open the original PNG in Fold',54,912,508,35,590);
+    label(g,'parasjaveri.github.io/silkglass/fold/',54,956,508,31,490);
+  }
+  function draw(canvas,{site,url,ink,coverIndex},photo){
     const g=canvas.getContext('2d',{willReadFrequently:true}),s=hash(site.name),colors=palettes[ink];
     const gradient=g.createLinearGradient(0,0,0,1000);
     gradient.addColorStop(0,colors[0]);gradient.addColorStop(1,colors[1]);
     g.fillStyle=gradient;g.fillRect(0,0,1600,1000);
+    if(photo){photoCard(g,photo,site,url,coverIndex);return colors[0]}
     knot(g,1600,1000,s,ink,false);
     g.fillStyle='#11110f';
     const name=Array.from(site.name);
@@ -2802,18 +2979,17 @@ const FoldPrint=(()=>{
     else{const center=name.length>>1;let split=name.slice(0,center+6).lastIndexOf(' ');if(split<center-7)split=center;
       [name.slice(0,split).join(''),name.slice(split).join('').trim()].forEach((line,i)=>label(g,line,58,99+i*85,1260,88,600,-.053))}
     // Three registration fins.
-    for(let i=0;i<3;i++){const x=1399+i*52;g.beginPath();g.moveTo(x,91);g.lineTo(x+46,58);g.lineTo(x+46,146);g.lineTo(x,179);g.fill()}
-    const has=url.length>0;
-    const w=has?1175:1440;
+    fins(g,1399,58);
+    const w=1175;
     let bio=site.bio||site.work.map(x=>x.title).slice(0,3).join('   /   ')||'Portfolio';
     bio=bio.replace(/\s+/g,' ');
     if(Array.from(bio).length>75)bio=Array.from(bio).slice(0,72).join('').replace(/\s+\S*$/,'')+'…';
     label(g,bio,61,874,w,44,550,-.042);
-    g.fillRect(64,901,has?1190:1470,2);
+    g.fillRect(64,901,1190,2);
     label(g,'Open PNG at parasjaveri.github.io/silkglass/fold/',63,954,735,31,510,-.032);
     g.textAlign='right';
-    label(g,has?new URL(url).host:'Fold  /  01',has?1253:1533,954,460,31,610,-.032);
-    g.textAlign='left';if(has)drawQR(g,url,1276,696,264);
+    label(g,url?new URL(url).host:'Open Fold →',1253,954,460,31,610,-.032);
+    g.textAlign='left';drawQR(g,url||viewer,1276,696,264);
     g.letterSpacing='0px';
     return colors[0];
   }
@@ -2900,7 +3076,7 @@ function foldPaper(rendered,change){
     const extra=innerWidth<710||innerHeight<665?74:101;
     H=Math.round((main.height-extra-15)/2)*2;
     H=Math.max(190,H);
-    cw=Math.min(innerWidth*.827,area.height*1.38,innerWidth*.49+145,800);
+    cw=Math.min(innerWidth*.827,area.height*(innerHeight<=525?1.22:1.38),innerWidth*.49+145,800);
     ch=cw*.625;
     off=main.top+5+H*.5-area.top-area.height*.5;
     world.style.width=W+'px';world.style.height=H+'px';world.style.perspective=Math.round(Math.max(W,H)*2.4)+'px';
@@ -2955,19 +3131,26 @@ function foldPaper(rendered,change){
 /*! Silkglass Fold | MIT | Copyright (c) 2026 Paras Javeri */
 const studio=(async()=>{
   const $=q=>document.querySelector(q);
-  const {createSite,website}=SilkglassSite,{pack,unpack,fromHTML,clean}=SilkglassFold;
+  const {createSite,website}=SilkglassSite,{pack,unpack,fromHTML,clean,cardFields,makeCard}=SilkglassFold;
   const sample={name:'Paras Javeri',bio:'I build open-source tools for people who make things.',work:[
     {title:'Silkglass',url:'https://parasjaveri.github.io/silkglass/',description:'Build a personal website and take it with you in a single HTML file.'},
     {title:'FlawGate',url:'https://parasjaveri.github.io/flawgate/',description:'Check the numbers in a quote and find gaps in a draft before sending it.'}
   ],writing:[],layout:'gallery',type:'serif',colour:'ember',motion:'plain',glass:false};
   let data=clean({site:sample,url:'https://parasjaveri.com/'}),siteHTML=createSite(data.site);
-  let origin='example',version=0,png,notice,loadID=0;
+  let origin='example',version=0,png,notice,loadID=0,hasOpened=false;
+  const originalClue=$('#clue').textContent;
   const surface=$('canvas'),fmt=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1000))+' KB';
+  const viewer='https://parasjaveri.github.io/silkglass/fold/#open';
   const paper=foldPaper(siteHTML,open=>{
     $('#detail').textContent=open?'Live preview · Web links open in a new tab':detail();
-    if(open)$('#refold').focus({preventScroll:true});
+    if(open){
+      hasOpened=true;
+      (origin==='example'?$('#make'):$('#refold')).focus({preventScroll:true});
+    }else if(hasOpened){
+      hasOpened=false;$('#unfold').focus({preventScroll:true});
+    }
   });
-  const detail=()=> (origin==='example'?'Example · ':'')+ (png?'PNG · '+fmt(png.length)+' · ':'')+'Works offline with Fold';
+  const detail=()=>origin==='example'?'Works offline with Fold':(png?'PNG · '+fmt(png.length)+' · ':'')+'Works offline with Fold';
   function say(msg){
     clearTimeout(notice);$('#message').hidden=false;$('#message').textContent=msg;
     notice=setTimeout(()=>$('#message').hidden=true,6800);
@@ -2980,12 +3163,21 @@ const studio=(async()=>{
   async function refresh(next,kind){
     const n=++version;
     const draft=document.createElement('canvas');draft.width=1600;draft.height=1000;
-    const color=FoldPrint.draw(draft,next),middle=FoldPrint.center(next);
+    const photo=next.coverIndex===undefined?null:await decode(next.site.work[next.coverIndex].image);
+    if(n!==version)return false;
+    const color=FoldPrint.draw(draft,next,photo),middle=FoldPrint.center(next);
     const image=await new Promise(done=>draft.toBlob(done,'image/png'));
     if(!image)throw Error('Could not create the image. Try a smaller site.');
     const result=pack(new Uint8Array(await image.arrayBuffer()),next);
     if(n!==version)return false;
     origin=kind;data=next;siteHTML=createSite(next.site);png=result;
+    const example=kind==='example';
+    $('#try').hidden=!example;
+    $('#edit span').textContent=example?'Make my card':'Edit card';
+    $('#make').hidden=!example;
+    $('#html span').textContent=example?'Save demo HTML':'Save website';
+    $('#html').classList.toggle('primary',!example);
+    $('#clue').textContent=example?originalClue:'Save the PNG and send it as a file. Open the original in Fold to get the website back.';
     surface.getContext('2d').drawImage(draft,0,0);
     document.documentElement.style.setProperty('--sheet',color);
     for(const poster of document.querySelectorAll('.poster'))poster.style.backgroundImage='url('+middle+')';
@@ -3000,22 +3192,86 @@ const studio=(async()=>{
   $('#unfold').onclick=()=>paper.go(1);
   $('#refold').onclick=()=>paper.go(0);
   $('#open').onclick=()=>$('#file').click();
+  function receive(){
+    $('#receiveError').hidden=true;
+    if(!$('#receive').open)$('#receive').showModal();
+  }
+  if(location.protocol==='file:')$('#getSample').textContent='If you have the offline kit, choose Book-portfolio.png from the same folder as Fold.html. Both book covers will open here.';
+  $('#try').onclick=receive;
+  $('#choose').onclick=()=>$('#file').click();
+  $('#receive').onclose=()=>{if(location.hash==='#open')history.replaceState(null,'',location.href.split('#')[0])};
+  addEventListener('hashchange',()=>{if(location.hash==='#open'&&!$('dialog[open]'))receive()});
   $('#explain').onclick=()=>$('#guide').showModal();
   addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!$('dialog[open]')&&paper.progress>0)paper.go(0);
   });
-  $('#edit').onclick=()=>{
-    const fresh=origin==='example',simple=origin==='personal'||fresh;
-    $('#editinfo').textContent=fresh?'Start fresh. None of the example projects will be included.':simple?'Edit the details printed on your card.':'Your existing projects, writing and contact details will remain inside the file.';
+  let photoSrc='',photoRequest=0;
+  async function decode(src){
+    const img=new Image();img.src=src;
+    try{await img.decode()}catch{throw Error('Could not read this picture. Try a JPEG, PNG or WebP.')}
+    if(!img.naturalWidth||!img.naturalHeight)throw Error('This image is empty.');
+    return img;
+  }
+  function usePhoto(src,alt='',cover=true){
+    photoSrc=src;
+    $('#photoFields').hidden=$('#removePhoto').hidden=$('#thumb').hidden=!src;
+    $('#addPhoto span').textContent=src?'Change':'Add photo';
+    $('#titleHint').textContent=src?'Required for a photo':'Optional';
+    $('#alt').value=alt;
+    $('#usePhoto').checked=cover;
+    if(src)$('#thumb').src=src;else $('#thumb').removeAttribute('src');
+    $('#photoInfo').hidden=!src;
+    $('#photoInfo').textContent=src?'Your full picture appears on the site. The cover shows a square crop.':'';
+    $('#apply').disabled=false;
+  }
+  $('#addPhoto').onclick=()=>$('#photo').click();
+  $('#removePhoto').onclick=()=>{photoRequest++;usePhoto('')};
+  $('#editor').addEventListener('close',()=>{photoRequest++});
+  $('#photo').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';if(!file)return;
+    const id=++photoRequest;
+    $('#apply').disabled=true;$('#photoInfo').hidden=false;$('#photoInfo').textContent='Preparing photo…';
+    const uri=URL.createObjectURL(file);
+    try{
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Choose a JPEG, PNG or WebP.');
+      if(file.size>20e6)throw Error('Choose a photo under 20 MB.');
+      const img=await decode(uri);
+      if(id!==photoRequest)return;
+      const c=document.createElement('canvas'),scale=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight));
+      c.width=Math.max(1,Math.round(scale*img.naturalWidth));c.height=Math.max(1,Math.round(scale*img.naturalHeight));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);
+      usePhoto(c.toDataURL('image/jpeg',.92));
+    }catch(err){if(id===photoRequest)$('#photoInfo').textContent=err.message}
+    finally{URL.revokeObjectURL(uri);if(id===photoRequest)$('#apply').disabled=false}
+  };
+  $('#make').onclick=$('#edit').onclick=()=>{
+    const fresh=origin==='example';
+    const fields=fresh?{}:origin==='file'?null:cardFields(data);
+    $('#editinfo').textContent=fresh?'Start with your name. Add a photo and title to turn a project into a postcard.':fields?'Your website appears on the page and in the QR code. Project links are separate.':'Your projects and contact details stay in the file. Edit them in Silkglass after saving the website.';
+    $('#website-label').textContent=fields?'Your website and QR link':'QR link only';
+    if(data.quick===undefined&&fields?.title==='My website'&&fields.link&&fields.link!==data.url){
+      $('#editinfo').textContent='This older card has a separate “My website” project. Check its link below. To remove it, clear both the project name and the project link.';
+    }
     $('#name').value=fresh?'':data.site.name;
     $('#bio').value=fresh?'':data.site.bio;
     $('#url').value=fresh?'':data.url;
-    $('#personal').hidden=!simple;
-    $('#project').value=fresh?'':data.site.work[0]?.title||'';
-    $('#projecturl').value=fresh?'':data.site.work[0]?.url||'';
+    $('#personal').hidden=$('#storyLabel').hidden=!fields;
+    $('#message').hidden=true;
+    $('#photoTools').hidden=!fields;
+    $('#email').value=fields?.email||'';
+    $('#story').value=fields?.description||'';
+    usePhoto(fields?.image||'',fields?.alt||'',data.coverIndex===0);
+    const select=$('#coverChoice');
+    select.replaceChildren(new Option('Chrome sculpture',''));
+    if(!fields)data.site.work.forEach((r,i)=>{if(r.image)select.add(new Option(r.title,String(i)))});
+    select.value=data.coverIndex===undefined?'':String(data.coverIndex);
+    $('#importedCover').hidden=!!fields||select.options.length===1;
+    $('#project').value=fields?.title||'';
+    $('#projecturl').value=fields?.link||'';
     $('#form').elements.ink.value=data.ink;
     $('#warning').textContent='';
-    $('#editor').showModal();$('#name').focus();
+    $('#editor').showModal();$('#editor').scrollTop=0;$('#name').focus({preventScroll:true});
   };
   $('#form').onsubmit=async e=>{
     e.preventDefault();$('#apply').disabled=true;
@@ -3023,37 +3279,52 @@ const studio=(async()=>{
       const simple=!$('#personal').hidden,name=$('#name').value.trim(),bio=$('#bio').value.trim();
       if(!name)throw Error('Enter your name.');
       const url=website($('#url').value),ink=$('#form').elements.ink.value;
-      let site={...data.site,name,bio};
-      if(simple){
-        const title=$('#project').value.trim(),link=website($('#projecturl').value);
-        if(!title&&link)throw Error('Add a title for that project.');
-        site={name,bio,layout:'signature',motion:'plain',type:'serif',work:title?[{title,url:link}]:[],writing:[]};
-        if(url&&url!==link)site.work.push({title:'My website',url});
-      }
-      await refresh(clean({site,url,ink} ),simple?'personal':'file');
+      const next=simple
+        ?makeCard({name,bio,url,ink,title:$('#project').value,link:$('#projecturl').value,
+          description:$('#story').value,email:$('#email').value,image:photoSrc,alt:$('#alt').value,showCover:$('#usePhoto').checked})
+        :clean({site:{...data.site,name,bio},url,ink,quick:false,
+          coverIndex:$('#coverChoice').value===''?undefined:Number($('#coverChoice').value)});
+      await refresh(next,simple?'personal':'file');
       $('#editor').close();
-    }catch(err){$('#warning').textContent=err instanceof TypeError?'Check the website and project addresses.':err.message||'Try a shorter address.'}
+    }catch(err){
+      $('#warning').textContent=err instanceof TypeError?'Check the website and project addresses.':err.message||'Try a shorter address.';
+      $('#warning').scrollIntoView({block:'center'});
+    }
     finally{$('#apply').disabled=false}
   };
-  $('#html').onclick=()=>save(new Blob([siteHTML],{type:'text/html;charset=utf-8'}),'index.html');
+  $('#direct').onclick=$('#html').onclick=()=>save(new Blob([siteHTML],{type:'text/html;charset=utf-8'}),'index.html');
   $('#png').disabled=true;
+  $('#copy').onclick=async()=>{
+    const note='Save the attached PNG as a file. Open '+viewer+' and tap “Choose the PNG” to see the portfolio.';
+    try{
+      await navigator.clipboard.writeText(note);
+      $('#copied').textContent='Message copied. Attach the PNG as a file.';
+    }catch{
+      const el=$('#manual');el.value=note;el.hidden=false;el.focus();el.select();
+      $('#copied').textContent='Copy the message above and attach the original PNG.';
+    }
+  };
   $('#png').onclick=()=>{
+    $('#manual').hidden=true;$('#copied').textContent='';
     const info=data.site;
-    $('#summary').textContent=info.name+' · '+fmt(png.length)+' · '+info.work.length+' projects · '+info.writing.length+' writing entries';
+    const count=info.work.length-(data.websiteRow?1:0);
+    $('#summary').textContent=[info.name,fmt(png.length),count?count+(count===1?' project':' projects'):'',info.writing.length?info.writing.length+(info.writing.length===1?' article':' articles'):''].filter(Boolean).join(' · ');
     const list=$('#list');list.replaceChildren();
     const row=t=>{const p=document.createElement('p');p.textContent=t;list.append(p)};
-    if(data.url)row('QR code → '+data.url);
+    if(data.url)row((data.websiteRow?'Website and QR code → ':'QR code → ')+data.url);
+    else row('QR code → Fold file opener');
     if(info.email)row('Email → '+info.email);
-    for(const entry of [...info.work,...info.writing])row(entry.title+(entry.image?' + image':'')+(entry.url?' → '+entry.url:''));
+    for(const entry of [...info.work.slice(0,count),...info.writing])row(entry.title+(entry.image?' + image':'')+(entry.url?' → '+entry.url:''));
     if(info.about)row('Includes your About section.');
+    $('#message').hidden=true;
     $('#review').showModal();
   };
   $('#save').onclick=()=>{
     save(new Blob([png],{type:'image/png'}),baseName()+'-fold.png');
-    $('#review').close();say('Drop the original PNG back here to open the site.');
+    $('#review').close();say('Send the PNG as a file with the Fold viewer link.');
   };
   async function open(file){
-    if(!file||$('dialog[open]'))return;
+    if(!file||$('dialog[open]:not(#receive)'))return;
     const key=++loadID;
     $('#message').hidden=true;
     try{
@@ -3063,15 +3334,22 @@ const studio=(async()=>{
       let imported;
       if(isPNG)imported=unpack(new Uint8Array(await file.arrayBuffer()));
       else{
+        if(file.type.startsWith('image/'))throw Error('This is a converted picture. Ask the sender for the original PNG as a file or the HTML website.');
         try{imported=fromHTML(await file.text())}catch{throw Error('Choose an original Fold PNG or a Silkglass HTML export.')}
       }
       if(key!==loadID)return;
       if(origin!=='example'&&origin!=='opened'&&!confirm('Replace the current card? Save a copy first if you want to keep it.'))return;
       if(await refresh(imported,isPNG?'opened':'file')){
+        if($('#receive').open)$('#receive').close();
         if(isPNG)paper.go(1);
-        else say('Site folded. Edit card to add a public QR link.');
+        else say('Site folded. Choose Edit card to change the cover or QR link.');
       }
-    }catch(err){say(err.message||'Unable to read that file. Use an original Fold PNG.')}
+    }catch(err){
+      if(key!==loadID)return;
+      const msg=err.message||'Unable to read that file. Use an original Fold PNG.';
+      if($('#receive').open){$('#receiveError').hidden=false;$('#receiveError').textContent=msg}
+      else say(msg);
+    }
   }
   $('#file').onchange=e=>{const file=e.target.files[0];e.target.value='';open(file)};
   let count=0;
@@ -3083,6 +3361,7 @@ const studio=(async()=>{
   await document.fonts.load('580 160px Inter').catch(()=>{});await document.fonts.ready;
   if(!version)await refresh(data,'example');
   document.body.dataset.ready='true';
+  if(location.hash==='#open'&&!$('dialog[open]'))receive();
   return {paper};
 })();
 

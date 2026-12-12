@@ -6,10 +6,12 @@
 <title>Fold by Silkglass</title>
 <link rel="canonical" href="https://parasjaveri.github.io/silkglass/fold/">
 <meta property="og:title" content="Fold by Silkglass · A website inside a PNG">
-<meta property="og:description" content="Drag a postcard open to explore a portfolio. Make your own and save it as a PNG.">
+<meta property="og:description" content="Put your work on a postcard. Open the original PNG in Fold to get your portfolio back, photos and all.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parasjaveri.github.io/silkglass/fold/">
-<meta property="og:image" content="https://parasjaveri.github.io/silkglass/fold/media/Fold-preview.jpg">
+<meta property="og:image" content="https://parasjaveri.github.io/silkglass/fold/media/Fold-preview.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An orange Fold postcard with a chrome sculpture and a QR code">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Fold your Silkglass site into a PNG. Drop the original image back in to unfold your portfolio, even offline.">
@@ -24,7 +26,7 @@
 </header>
 <main>
   <div class="headline"><h1>A website inside <em>a PNG.</em></h1>
-  <p id="clue">Drag the card left, or drop in a Fold PNG or Silkglass HTML file.</p></div>
+  <p id="clue">Tap the card to see two projects. Send your own as a PNG that opens in Fold.</p></div>
   <div id="stage">
    <div id="world">
     <div id="ground"></div>
@@ -43,25 +45,50 @@
    <button id="hit" aria-label="Unfold website by dragging left or clicking"></button>
   </div>
   <div id="controls">
-    <div id="closedActions"><button id="edit">Edit card <svg viewBox="0 0 20 20"><path d="m3 17 1-5 10-10 4 4-10 10zM11 5l4 4"/></svg></button>
+    <div id="closedActions"><button id="edit"><span>Make my card</span> <svg viewBox="0 0 20 20"><path d="m3 17 1-5 10-10 4 4-10 10zM11 5l4 4"/></svg></button>
     <button class="primary" id="unfold">Unfold website <svg viewBox="0 0 20 20"><path d="M2 10h16M11 3l7 7-7 7"/></svg></button>
     <button id="png">Save PNG <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
-    <div id="openActions" hidden><button class="primary" id="refold"><svg viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Fold back</button>
-    <button id="html">Save website <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
-    <div id="detail" aria-live="polite"></div>
+    <div id="openActions" hidden><button id="refold"><svg viewBox="0 0 20 20"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Fold back</button>
+    <button class="primary" id="make">Make my card</button>
+    <button id="html"><span>Save demo HTML</span> <svg viewBox="0 0 20 20"><path d="M10 2v12m-5-5 5 5 5-5M3 17h14"/></svg></button></div>
+    <div class="meta"><span id="detail" aria-live="polite"></span><button id="try" type="button">Try a real PNG ↗</button></div>
   </div>
 </main>
 <div id="drop" hidden>Drop your original PNG or Silkglass HTML</div>
 <div role="alert" hidden id="message"></div>
-<dialog id="editor"><form id="form">
+<dialog id="receive" aria-labelledby="receiveTitle">
+ <button class="x" aria-label="Close">×</button>
+ <h2 id="receiveTitle">Open a Fold card.</h2>
+ <p>Save the original PNG from your message to Files or Downloads. Choose it here to open the portfolio.</p>
+ <p id="receiveError" role="alert" hidden></p>
+ <button id="choose" class="primary" autofocus>Choose the PNG</button>
+ <p class="privacy">Your file stays on this device.</p>
+ <div id="sampleHelp"><h3>Want to try it first?</h3>
+ <p id="getSample">Save the <a href="media/Book-portfolio.png" id="sampleFile" download="Book-portfolio.png">book designer’s PNG</a>. Choose it above to see two book covers and the stories behind them.</p></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle"><form id="form">
   <button type="button" class="x" aria-label="Close">×</button>
-  <h2>Make it yours.</h2>
+  <h2 id="editTitle">Make it yours.</h2>
   <p id="editinfo"></p>
-  <label>Your name<input id="name" required maxlength="80" placeholder="Your name" autocomplete="off" dir="auto"></label>
+  <div id="identity"><label>Your name<input id="name" required maxlength="80" placeholder="Your name" autocomplete="off" dir="auto"></label>
+  <div id="photoTools">
+   <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+   <button type="button" id="addPhoto"><img id="thumb" hidden alt=""><span>Add photo</span></button>
+   <button type="button" id="removePhoto" hidden>Remove</button>
+  </div></div>
+  <p role="status" id="photoInfo" hidden></p>
+  <div id="photoFields" hidden>
+   <label>Describe the photo <small>For screen readers</small><input id="alt" maxlength="250" placeholder="What’s in the picture?"></label>
+   <label class="check"><input id="usePhoto" type="checkbox" checked> Use my photo on the postcard too</label>
+  </div>
+  <label id="importedCover" hidden>Postcard artwork<select id="coverChoice"></select></label>
   <label>Introduction<textarea id="bio" rows="2" maxlength="320" placeholder="What do you do?" dir="auto"></textarea></label>
-  <label>Public website for the QR code <small>Optional</small><input id="url" maxlength="400" placeholder="yourwebsite.com" inputmode="url"></label>
-  <div id="personal"><label>Featured project <small>Optional</small><input maxlength="160" id="project" placeholder="Project name"></label>
+  <label><span id="website-label">Your website and QR link</span> <small>Optional</small><input id="url" maxlength="400" placeholder="yourwebsite.com" inputmode="url"></label>
+  <div id="personal">
+  <label>Contact email <small>Optional · visible on your site</small><input type="email" maxlength="254" id="email" placeholder="you@example.com"></label>
+  <label>Project or story <small id="titleHint">Optional</small><input maxlength="160" id="project" placeholder="Give your work a title"></label>
   <label>Project link <small>Optional</small><input id="projecturl" maxlength="400" inputmode="url" placeholder="example.org/project"></label></div>
+  <label id="storyLabel">Story <small>Optional</small><textarea id="story" rows="2" maxlength="1800" placeholder="What’s the story behind it?"></textarea></label>
   <fieldset><legend>Paper colour</legend>
    <label><input type="radio" name="ink" value="flare" checked><span>Vermilion</span></label>
    <label><input type="radio" name="ink" value="ice"><span>Glacier</span></label>
@@ -72,17 +99,22 @@
 </form></dialog>
 <dialog id="guide">
  <button class="x" aria-label="Close">×</button>
- <h2>Two ways in.</h2>
- <h3>Make a card</h3><p>Choose <b>Edit card</b> to start. For a complete portfolio, use <b>Open file</b> with an HTML export from <a href="https://parasjaveri.github.io/silkglass/" target="_blank" rel="noopener noreferrer">Silkglass ↗</a>. Processing happens here, on this device.</p>
- <h3>Send the original</h3><p>Choose <b>Save PNG</b>. Send it as a file or document. A screenshot or compressed copy can lose the portfolio. A QR code, if added, links to the public address you enter.</p>
+ <h2>How Fold works</h2>
+ <h3>Make a card</h3><p>Choose <b>Make my card</b>. Add a project photo and its story, or start with your name alone. For more projects, open a <a href="https://parasjaveri.github.io/silkglass/" target="_blank" rel="noopener noreferrer">Silkglass</a> HTML export and choose <b>Edit card</b> to pick your cover.</p>
+ <h3>Send the original</h3><p>Choose <b>Save PNG</b>. Send it as a file or document with the viewer link. Screenshots and image compression can lose the website. The QR opens your chosen address or Fold’s file opener if you leave the address blank.</p>
+ <h3>Send a website instead</h3><p>Choose <b>Download HTML</b> in the same window. Open the file in a desktop browser to read the site offline without Fold.</p>
  <h3>Open a card</h3><p>Drop the original PNG into Fold, or choose <b>Open file</b>. The picture holds the site’s text, project images, links and design settings. <b>Save website</b> gives you an editable Silkglass HTML file.</p>
  <p>Send the PNG with <a href="https://parasjaveri.github.io/silkglass/fold/" target="_blank" rel="noopener noreferrer">the Fold viewer link</a> or the <a href="https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip" download>offline kit</a>. External links need internet access.</p>
  <p>Fold 0.1 alpha · <a href="https://github.com/parasjaveri/silkglass/tree/main/fold" target="_blank" rel="noopener noreferrer">Source and examples ↗</a></p>
 </dialog>
-<dialog id="review"><button class="x" aria-label="Close">×</button><h2>Inside this PNG</h2>
+<dialog id="review" aria-labelledby="reviewTitle"><button class="x" aria-label="Close">×</button><h2 id="reviewTitle">Inside this PNG</h2>
  <p id="summary"></p><div id="list"></div>
- <p><b>Anyone with this file can recover all of it.</b> Send the original as a document. Screenshots and image compression can strip out the site.</p>
+ <p><b>Anyone with the file can see everything inside.</b> Send the PNG as a document. Screenshots and image compression can strip out the site.</p>
  <button id="save" class="primary">Download PNG</button>
+ <button id="copy" type="button">Copy message for recipient</button>
+ <textarea id="manual" readonly hidden aria-label="Message for recipient" rows="3"></textarea>
+ <div id="copied" role="status"></div>
+ <div class="direct"><button id="direct" type="button">Download HTML</button><span>Opens directly in a desktop browser.</span></div>
 </dialog>
 <noscript>To unpack a card, open Fold in a browser with JavaScript enabled.</noscript>
 <!--scripts-->

@@ -93,11 +93,40 @@ const FoldPrint=(()=>{
     }
     g.fillText(words,x,y,w);return size;
   }
-  function draw(canvas,{site,url,ink}){
+  const viewer='https://parasjaveri.github.io/silkglass/fold/#open';
+  function fins(g,x,y){
+    for(let i=0;i<3;i++,x+=52){
+      g.beginPath();g.moveTo(x,y+33);g.lineTo(x+46,y);g.lineTo(x+46,y+88);g.lineTo(x,y+121);g.fill();
+    }
+  }
+  function photoCard(g,photo,site,url,coverIndex){
+    // A nearly square window on the right. The unfolded site retains the entire picture.
+    const scale=max(992/photo.naturalWidth,1000/photo.naturalHeight);
+    const w=photo.naturalWidth*scale,h=photo.naturalHeight*scale;
+    g.save();g.beginPath();g.rect(608,0,992,1000);g.clip();
+    g.imageSmoothingQuality='high';g.drawImage(photo,608+(992-w)/2,(1000-h)/2,w,h);g.restore();
+    g.fillStyle='#12120f';fins(g,54,53);
+    const name=site.name.split(/\s+/),pivot=Math.max(1,Math.floor(name.length/2));
+    const lines=[name.slice(0,pivot).join(' '),name.slice(pivot).join(' ')].filter(Boolean);
+    g.font='590 108px Inter,Arial,sans-serif';g.letterSpacing='-7px';
+    const fs=min(108,108*500/max(1,...lines.map(t=>g.measureText(t).width)));
+    lines.forEach((t,i)=>label(g,t,47,337+i*fs,508,fs,590,-.065));
+    let title=Array.from(site.work[coverIndex].title);
+    if(title.length>34)title=title.slice(0,31).concat('…');
+    label(g,title.join(''),53,520,505,46,540,-.04);
+    g.fillRect(54,561,500,2);
+    drawQR(g,url||viewer,54,604,237);
+    label(g,url?'Visit my site':'Open Fold',315,713,245,38,600);
+    label(g,url?new URL(url).host:'Select this PNG',315,757,247,31,470);
+    label(g,'Open the original PNG in Fold',54,912,508,35,590);
+    label(g,'parasjaveri.github.io/silkglass/fold/',54,956,508,31,490);
+  }
+  function draw(canvas,{site,url,ink,coverIndex},photo){
     const g=canvas.getContext('2d',{willReadFrequently:true}),s=hash(site.name),colors=palettes[ink];
     const gradient=g.createLinearGradient(0,0,0,1000);
     gradient.addColorStop(0,colors[0]);gradient.addColorStop(1,colors[1]);
     g.fillStyle=gradient;g.fillRect(0,0,1600,1000);
+    if(photo){photoCard(g,photo,site,url,coverIndex);return colors[0]}
     knot(g,1600,1000,s,ink,false);
     g.fillStyle='#11110f';
     const name=Array.from(site.name);
@@ -105,18 +134,17 @@ const FoldPrint=(()=>{
     else{const center=name.length>>1;let split=name.slice(0,center+6).lastIndexOf(' ');if(split<center-7)split=center;
       [name.slice(0,split).join(''),name.slice(split).join('').trim()].forEach((line,i)=>label(g,line,58,99+i*85,1260,88,600,-.053))}
     // Three registration fins.
-    for(let i=0;i<3;i++){const x=1399+i*52;g.beginPath();g.moveTo(x,91);g.lineTo(x+46,58);g.lineTo(x+46,146);g.lineTo(x,179);g.fill()}
-    const has=url.length>0;
-    const w=has?1175:1440;
+    fins(g,1399,58);
+    const w=1175;
     let bio=site.bio||site.work.map(x=>x.title).slice(0,3).join('   /   ')||'Portfolio';
     bio=bio.replace(/\s+/g,' ');
     if(Array.from(bio).length>75)bio=Array.from(bio).slice(0,72).join('').replace(/\s+\S*$/,'')+'…';
     label(g,bio,61,874,w,44,550,-.042);
-    g.fillRect(64,901,has?1190:1470,2);
+    g.fillRect(64,901,1190,2);
     label(g,'Open PNG at parasjaveri.github.io/silkglass/fold/',63,954,735,31,510,-.032);
     g.textAlign='right';
-    label(g,has?new URL(url).host:'Fold  /  01',has?1253:1533,954,460,31,610,-.032);
-    g.textAlign='left';if(has)drawQR(g,url,1276,696,264);
+    label(g,url?new URL(url).host:'Open Fold →',1253,954,460,31,610,-.032);
+    g.textAlign='left';drawQR(g,url||viewer,1276,696,264);
     g.letterSpacing='0px';
     return colors[0];
   }

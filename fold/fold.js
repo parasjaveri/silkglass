@@ -54,7 +54,47 @@
     if(enc.encode(html).length>25e6)fail('Use a Silkglass site under 25 MB.');
     const site=readSite(html);
     // Keep the portable format declarative. There is no arbitrary HTML or executable payload.
-    return {version:1,site,url,ink:['flare','ice','lime'].includes(input.ink)?input.ink:'flare'};
+    const result={version:1,site,url,ink:['flare','ice','lime'].includes(input.ink)?input.ink:'flare'};
+    if(Number.isInteger(input.coverIndex)&&site.work[input.coverIndex]?.image)result.coverIndex=input.coverIndex;
+    if(input.quick===false)result.quick=false;
+    // Only a simple card can own a generated website row. Preserve imported content verbatim.
+    if(input.quick===true&&simpleShape(site,true)){
+      result.quick=true;
+      if(input.websiteRow===true&&linkedRow(site,url))result.websiteRow=true;
+    }
+    return result;
+  }
+  function simpleShape(site,modern){
+    const photo=modern&&!!site.work[0]?.image;
+    return site.layout===(photo?'gallery':'signature')&&site.motion==='plain'&&site.type==='serif'&&site.colour==='ink'&&site.glass
+      &&!site.about&&(!site.email||modern)&&!site.writing.length&&site.work.length<=2
+      &&site.work.every((r,i)=>(!r.image||(i===0&&photo))&&(!r.description||(i===0&&modern)));
+  }
+  function linkedRow(site,url){
+    const row=site.work.at(-1);
+    return !!url&&row?.title==='My website'&&row.url===url&&!row.image&&!row.description;
+  }
+  function cardFields(card){
+    const {site,url}=card;
+    if(card.quick===false||!simpleShape(site,card.quick===true))return null;
+    // The first alpha didn't mark generated links. Only recognise its exact card layout.
+    const linked=linkedRow(site,url)&&(card.quick?card.websiteRow===true:true);
+    const rows=linked?site.work.slice(0,-1):site.work;
+    if(rows.length>1)return null;
+    const project=rows[0],fields={title:project?.title||'',link:project?.url||''};
+    if(project?.image)Object.assign(fields,{image:project.image,alt:project.alt||''});
+    if(project?.description)fields.description=project.description;
+    if(site.email)fields.email=site.email;
+    return fields;
+  }
+  function makeCard({name,bio,url,ink,title,link,description,email,image,alt,showCover=true}){
+    title=String(title||'').trim();
+    url=website(url);link=website(link);
+    if(!title&&(link||image||String(description||'').trim()))fail('Add a title for that project.');
+    const work=title?[{title,url:link,description,image,alt}]:[];
+    const websiteRow=!!url&&url!==link;
+    if(websiteRow)work.push({title:'My website',url});
+    return clean({quick:true,websiteRow,coverIndex:image&&showCover?0:undefined,site:{name,bio,email,layout:image?'gallery':'signature',motion:'plain',type:'serif',work,writing:[]},url,ink});
   }
   function pack(png,model){
     const {start,payload}=inspect(png);
@@ -76,7 +116,7 @@
     return clean(obj);
   }
   function fromHTML(html,options={}){
-    return clean({...options,site:readSite(html)});
+    return clean({...options,site:readSite(html),quick:false});
   }
-  return Object.freeze({pack,unpack,fromHTML,clean});
+  return Object.freeze({pack,unpack,fromHTML,clean,makeCard,cardFields});
 });

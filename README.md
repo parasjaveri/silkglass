@@ -6,11 +6,13 @@ Make a personal website for your work and writing. Download it as one HTML file.
 
 ## Fold · A website inside a PNG
 
-Drag the orange card left to open a working portfolio. Make your own from a Silkglass export, then share the original PNG as a file. Open it in Fold to recover the website, including its project images. A screenshot keeps only the artwork.
+Put a photo, a story and a link on a postcard. Send the original PNG as a file. Open it in Fold to get your editable website back, images included.
 
-[**Try Fold**](https://parasjaveri.github.io/silkglass/fold/) · [**Offline kit**](https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip) · [**Watch the eight-second demo**](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.mp4) · [**Developer guide**](fold/README.md)
+[**Make a card**](https://parasjaveri.github.io/silkglass/fold/) · [**Open a PNG**](https://parasjaveri.github.io/silkglass/fold/#open) · [**Offline kit**](https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip) · [**Watch the 10-second demo**](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.mp4?v=2) · [**Developer guide**](fold/README.md)
 
-[![An orange postcard unfolds into a working portfolio](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.gif)](https://parasjaveri.github.io/silkglass/fold/)
+[![A book designer saves a postcard, opens the PNG offline in Fold and recovers two book covers](https://parasjaveri.github.io/silkglass/fold/media/Fold-in-motion.gif?v=2)](https://parasjaveri.github.io/silkglass/fold/)
+
+Try it offline. Unzip the kit, open `Fold.html` and drop in `Book-portfolio.png`. Both book covers appear. Choose **Save website** for the editable HTML. A screenshot or compressed copy can lose the site.
 
 ## The Silkglass editor
 
