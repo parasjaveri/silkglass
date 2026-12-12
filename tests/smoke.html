@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silkglass browser checks</title>
+<script src="../silkglass.js"></script>
+<h1>Silkglass browser checks</h1>
+<ol></ol>
+<silk-glass x=".3" y=".4" paused palette="ink"></silk-glass>
+<silk-glass shape="none" paused></silk-glass>
+<script>
+  const [first, second] = document.querySelectorAll('silk-glass');
+  const list = document.querySelector('ol');
+  const check = (name, pass) => {
+    const item=document.createElement('li');
+    item.textContent=(pass?'PASS · ':'FAIL · ')+name;
+    list.append(item);
+    if (!pass) throw new Error(name);
+  };
+  window.addEventListener('load', () => {
+    check('Custom element registered', !!customElements.get('silk-glass'));
+    check('Pause and independent instances', first.paused && second.paused && second.shadowRoot.querySelector('button').hidden);
+    const lens=first.shadowRoot.querySelector('button');
+    const image=()=>first.shadowRoot.querySelector('button canvas').toDataURL();
+    check('Visible lens', lens.clientWidth>0);
+    const start=first.position.x;
+    lens.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));
+    check('Keyboard movement', first.position.x>start);
+    first.reset();
+    check('Reset', first.position.x===start);
+    const before=image();
+    first.setAttribute('strength','0');
+    check('Refraction changes sampled pixels',before!==image());
+    first.setAttribute('shape','pill');
+    check('Pill shape',lens.clientWidth>lens.clientHeight);
+    first.setAttribute('shape','none');
+    check('Hide lens',lens.hidden);
+    first.remove();
+    document.body.append(first);
+    first.setAttribute('shape','square');
+    check('Reconnect',!lens.hidden && first.paused);
+    document.title='PASS · Silkglass';
+  });
+</script>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noa Ellis · Portfolio template</title>
+  <meta name="description" content="A portfolio template for your work and writing. Edit the HTML and publish it anywhere.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Noa Ellis · Portfolio template">
+  <meta property="og:description" content="A portfolio template for your work and writing. Edit the HTML and publish it anywhere.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="silkglass.css">
+
+  <script defer src="silkglass.js"></script>
+  <script defer src="controls.js"></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Example content. Replace names, text, metadata and contact links before publishing. -->
+  <header class="top wrap">
+    <a class="logo" href="#top" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 54 50"><path pathLength="1" d="M3 19 C16 -9 36 47 51 15"/><path pathLength="1" d="M3 25 C16 -3 36 53 51 21"/><path pathLength="1" d="M3 31 C16 3 36 59 51 27"/><path pathLength="1" d="M3 37 C16 9 36 65 51 33"/></svg></a>
+    <nav class="links" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#writing">Writing</a><a href="#work">Work</a><a href="#about">About</a></nav>
+    <a class="source link" href="index.html" aria-label="Silkglass home">Silkglass <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <silk-glass id="hero-wave" layout="hero" palette="ink" shape="none" size="114" x=".58" y=".828" aria-hidden="true"></silk-glass>
+      <button class="lens-switch" aria-controls="hero-wave" aria-pressed="false" hidden>Glass lens</button>
+      <div class="intro wrap">
+        <h1 id="title"><span class="greeting">Hi, I’m </span>Noa <span class="signed">Ellis.<svg aria-hidden="true" viewBox="0 0 250 28" preserveAspectRatio="none"><path pathLength="1" d="M2 23C48 7 152 0 246 8C218 8 184 12 162 17"/></svg></span> </h1>
+        <p>I design reading tools and write about the small details that shape them.</p>
+        <p class="note">Currently building <a href="#work">Margin</a></p>
+        <div class="actions">
+          <a class="btn" href="#work">Explore my work <svg class="right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="link" href="#writing">Read my writing <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+      <button class="icon playback" aria-controls="hero-wave" aria-label="Pause waves" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button>
+    </section>
+    <section class="wrap section" id="writing">
+      <h2>Selected writing</h2>
+      <div class="articles">
+        <details><summary><span>12 May</span><h3>Where a reader comes back</h3></summary>
+          <p class="copy">A bookmark remembers the page. When I read on the train, I want it to remember the sentence. I tried adding a small dot in the margin next to the last line I touched. It disappears as soon as I start to scroll.</p></details>
+        <details><summary><span>24 April</span><h3>Drawing a quieter toolbar</h3></summary>
+          <p class="copy">I printed the toolbar, cut it into pieces and kept the three buttons I could remember using that morning. The others now live one click away.</p></details>
+        <details><summary><span>8 March</span><h3>The colour of paper at dusk</h3></summary>
+          <p class="copy">I took the same book to the same seat every hour for a day. By dinner, the white page had gone the colour of tea. That became the evening palette for Margin.</p></details>
+      </div>
+    </section>
+    <section class="wrap section split" id="work">
+      <h2>Selected work</h2><div><h3>Margin</h3>
+        <p class="copy">A reading app that remembers the last line you touched. Open a book on a different screen and pick up at the same sentence.</p>
+        <p class="copy"><a class="link" href="mailto:hello@example.com?subject=Margin">Ask about Margin <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      </div>
+    </section>
+    <section class="wrap section split" id="about">
+      <h2>About me</h2>
+      <div><p class="copy">I’m Noa, a designer who keeps a paper notebook beside the keyboard. Lately I’ve been sketching ways to make long reads feel shorter on small screens.</p>
+      <p class="copy"><a class="inline" href="mailto:hello@example.com">Say hello</a></p></div>
+    </section>
+  </main>
+  <footer class="wrap rail">
+    <a href="mailto:hello@example.com">hello@example.com</a>
+    <span><a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE">MIT licence</a><a href="#top" class="link">Back to top <svg class="up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></span>
+  </footer>
+</body>
+</html>
