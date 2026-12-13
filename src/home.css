@@ -34,6 +34,9 @@ header .bar{position:absolute;left:50%;transform:translateX(-50%)}
 .step button{width:48px;height:48px;font-size:23px;transition:transform .25s}
 footer .step{gap:9px}
 footer a{display:inline}
+.home .guide-link{display:inline-block;font-weight:640}
+.home .credit:before{content:'·';margin:0 12px}
+@media(max-width:540px){.home .credit{display:none}}
 footer #use{padding:12px 0}
 @media(max-width:850px){
   .home main{min-height:max(740px,100svh)}

@@ -2,7 +2,7 @@
 
 Drag the sun into night. Slide a glass highlight across your navigation. Draw a signature under your name. Each component works on its own, with no runtime dependencies.
 
-[**Try the components**](https://parasjaveri.github.io/silkglass/) · [**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**npm**](https://www.npmjs.com/package/silkglass)
+[**Try the components**](https://parasjaveri.github.io/silkglass/) · [**Guide & downloads**](https://parasjaveri.github.io/silkglass/guide.html) · [**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**npm**](https://www.npmjs.com/package/silkglass)
 
 Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. The direct install includes the CLI and all three components, with the same fixes as the live demos.
 

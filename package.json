@@ -33,6 +33,7 @@
   "sideEffects": true,
   "files": [
     "index.html",
+    "guide.html",
     "studio.html",
     "cli.cjs",
     "src/examples.js",

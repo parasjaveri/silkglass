@@ -28,6 +28,7 @@ function showcase(home){
 }
 write('eclipse.html',showcase(false));
 write('index.html',showcase(true));
+write('guide.html',read('src/guide.html').replaceAll('{{version}}',version));
 const theme={
   eclipse,
   css:read('src/site.css').replace('assets/inter.woff2','data:font/woff2;base64,'+font)+'\n'+

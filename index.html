@@ -64,6 +64,9 @@ header .bar{position:absolute;left:50%;transform:translateX(-50%)}
 .step button{width:48px;height:48px;font-size:23px;transition:transform .25s}
 footer .step{gap:9px}
 footer a{display:inline}
+.home .guide-link{display:inline-block;font-weight:640}
+.home .credit:before{content:'·';margin:0 12px}
+@media(max-width:540px){.home .credit{display:none}}
 footer #use{padding:12px 0}
 @media(max-width:850px){
   .home main{min-height:max(740px,100svh)}
@@ -141,7 +144,7 @@ footer #use{padding:12px 0}
     <noscript>Turn on JavaScript for interactive previews. <a href="studio.html">Open the site editor</a></noscript>
   </div>
 </div>
-<footer><span>Open-source UI by <a href="https://parasjaveri.com/">Paras Javeri</a></span><div class="step"><button id="prev" aria-label="Previous component">←</button><button id="next" aria-label="Next component">→</button></div></footer>
+<footer><span><a href="guide.html" class="guide-link">Guide &amp; downloads <span aria-hidden="true">↗</span></a><span class="credit">Open-source UI by <a href="https://parasjaveri.com/">Paras Javeri</a></span></span><div class="step"><button id="prev" aria-label="Previous component">←</button><button id="next" aria-label="Next component">→</button></div></footer>
 </main>
 <dialog id="custom" aria-labelledby="customName">
  <div class="panel">

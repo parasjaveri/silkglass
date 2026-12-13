@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide &amp; downloads · Silkglass</title>
+<meta name="description" content="Build a personal website, try three interactive components or send a site as a postcard. Examples, downloads and installation instructions for Silkglass.">
+<link rel="canonical" href="https://parasjaveri.github.io/silkglass/guide.html">
+<link rel="icon" href="assets/mark.svg">
+<meta property="og:image" content="https://parasjaveri.github.io/silkglass/assets/portfolio.jpg">
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#f8f6f2;--ink:#221e1b;--quiet:#625b54;--line:#221e1b26;--accent:#a43f13;--sheet:white}
+@media(prefers-color-scheme:dark){:root{--paper:#191715;--ink:#fcf5ea;--quiet:#c1b8af;--line:#fcf5ea38;--accent:#ffa776;--sheet:#262320}}
+body{background:var(--paper);color:var(--ink);margin:auto;width:min(1150px,88%);font:515 16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.028em}
+a,button{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,footer,nav,.brand,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+header,footer{justify-content:space-between;padding-block:26px}
+.brand{font-size:24px;font-weight:640;letter-spacing:-.067em;gap:7px}
+.brand svg{width:35px;fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round}
+nav a,footer a,.links a{padding-block:9px}
+section{border-block-start:1px solid var(--line);padding-block:clamp(46px,6vw,88px);display:grid;grid-template-columns:.93fr 1.07fr;gap:6%;align-items:center}
+h1,h2,p{margin:0}
+h1,h2{font-size:clamp(36px,4.5vw,60px);font-weight:565;letter-spacing:-.07em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(48px,6vw,82px)}
+p{color:var(--quiet);max-width:41ch;font-size:clamp(17px,1.46vw,21px);font-weight:445;line-height:1.5;margin:18px 0 24px;text-wrap:pretty}
+.tag{font-size:14px;letter-spacing:-.01em;color:var(--accent);font-weight:600;margin:0 0 16px}
+.pill,button{border:none;color:var(--paper);background:var(--ink);display:inline-flex;align-items:center;gap:20px;padding:14px 24px;border-radius:50px;font-weight:570}
+.pill:hover,button:hover{background:var(--accent);text-decoration:none}
+.preview{display:block;border-radius:18px;box-shadow:0 12px 42px #21140014;outline:1px solid var(--line);background:white;overflow:hidden}
+img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){img{transition:transform .55s cubic-bezier(.2,.65,.2,1)}.preview:hover img{transform:scale(1.035)}}
+.list a{display:grid;align-items:center;grid-template-columns:1fr 1.5fr auto;gap:10px;padding-block:20px;border-top:1px solid var(--line)}
+.list a:last-child{border-bottom:1px solid var(--line)}
+.list b{font-size:clamp(23px,2.2vw,33px);letter-spacing:-.06em;font-weight:560}
+.list span{color:var(--quiet);font-size:15px}
+.list a:hover{color:var(--accent);text-decoration:none}
+.terminal{border-radius:18px;border:1px solid var(--line);background:var(--sheet);padding:clamp(18px,2.4vw,34px);min-width:0}
+code{display:block;font:500 14px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;letter-spacing:0;user-select:all}
+code+code{margin-top:14px}
+button{font-size:14px;margin-top:24px;padding:11px 19px}
+button[hidden]{display:none}
+#status{display:block;font-size:14px;color:var(--quiet)}
+#status:not(:empty){margin-top:12px}
+footer{border-block-start:1px solid var(--line);font-size:14px}
+@media(max-width:820px){section{grid-template-columns:100%;gap:30px}header,nav,.links{column-gap:18px}p{max-width:52ch}h1{font-size:clamp(46px,9vw,65px)}}
+@media(max-width:560px){header{padding-block:18px}nav{width:100%;justify-content:space-between;gap:10px;font-size:14px}.links{font-size:15px;gap:5px 18px}.list span{font-size:14px}.list a{grid-template-columns:1fr 1.6fr auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
+  <nav aria-label="Guide"><a href="#components">Components</a><a href="#install">Install</a><a href="#fold">Fold</a><a href="https://github.com/parasjaveri/silkglass">GitHub ↗</a></nav>
+</header>
+<main>
+  <section>
+    <div>
+      <p class="tag">Guide &amp; downloads</p>
+      <h1>Make your site.</h1>
+      <p>Add your work and writing in the free editor. Download one HTML file, publish it anywhere, and reopen it in Silkglass when you want to make changes.</p>
+      <a class="pill" href="studio.html">Open site editor <span aria-hidden="true">→</span></a>
+    </div>
+    <div>
+      <a class="preview" href="portfolio.html"><img src="assets/portfolio.jpg" width="1440" height="900" alt="Open Noa Ellis’s example portfolio"></a>
+      <div class="links" style="margin-top:10px"><a href="portfolio.html">Portfolio ↗</a><a href="journal.html">Journal ↗</a><a href="gallery.html">Gallery ↗</a></div>
+    </div>
+  </section>
+  <section id="components">
+    <div>
+      <h2>Use one detail.</h2>
+      <p>Try a component, then choose <strong>Get the code</strong> to customise it. Copy the HTML, React or Next.js snippet, or download a working example.</p>
+    </div>
+    <div class="list">
+      <a href="index.html#eclipse"><b>Eclipse</b><span>Day and night switch</span>↗</a>
+      <a href="index.html#glide"><b>Glide</b><span>Glass navigation</span>↗</a>
+      <a href="index.html#ink"><b>Ink</b><span>Animated signature</span>↗</a>
+    </div>
+  </section>
+  <section id="install">
+    <div>
+      <p class="tag">Silkglass {{version}} · MIT</p>
+      <h2>Install with npm.</h2>
+      <p>Run both commands in your project to install this release from GitHub Pages. Open <code style="display:inline">demo/eclipse.html</code> in a browser to see the switch.</p>
+      <div class="links">
+        <a href="https://github.com/parasjaveri/silkglass#use-with-node">Node setup ↗</a>
+        <a href="https://parasjaveri.github.io/silkglass/releases/silkglass-{{version}}.tgz" download>Download .tgz ↓</a>
+        <a href="https://www.npmjs.com/package/silkglass?activeTab=versions">npm history ↗</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <code>npm install https://parasjaveri.github.io/silkglass/releases/silkglass-{{version}}.tgz</code>
+      <code>npx silkglass add eclipse --dir demo</code>
+      <button id="copy" type="button" hidden>Copy commands</button>
+      <span id="status" role="status"></span>
+    </div>
+  </section>
+  <section id="fold">
+    <div>
+      <h2>Send a postcard.</h2>
+      <p>Fold puts a website inside a PNG. Send the original file as an attachment. Your reader can drop it into Fold to open the site.</p>
+      <div class="links"><a href="fold/index.html">Make a card →</a><a href="fold/index.html#open">Open a PNG ↗</a><a href="https://parasjaveri.github.io/silkglass/fold/Silkglass-Fold.zip" download>Offline kit ↓</a></div>
+    </div>
+    <a class="preview" href="fold/index.html"><img src="fold/media/Book-portfolio.png" alt="Explore a book designer’s postcard in Fold" loading="lazy"></a>
+  </section>
+</main>
+<footer><span>Open-source UI by <a href="https://parasjaveri.com/">Paras Javeri</a></span><a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE">MIT licence ↗</a></footer>
+<script>
+const copy=document.querySelector('#copy'),statusLine=document.querySelector('#status');
+copy.hidden=false;
+copy.addEventListener('click',async()=>{
+  const lines=[...document.querySelectorAll('.terminal code')];
+  try {
+    await navigator.clipboard.writeText(lines.map(el=>el.textContent).join('\n'));
+    statusLine.textContent='Commands copied.';
+  } catch {
+    const range=document.createRange(),selection=getSelection();
+    range.setStartBefore(lines[0]);range.setEndAfter(lines[1]);
+    selection.removeAllRanges();selection.addRange(range);
+    statusLine.textContent='Commands selected. Use your device’s Copy command.';
+  }
+});
+</script>
+</body>
+</html>
