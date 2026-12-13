@@ -1,5 +1,5 @@
 FOLD BY SILKGLASS
-0.1.0-alpha.4
+0.1.0-alpha.5
 
 Extract this folder. Open Fold.html in a browser with JavaScript and click the orange card.
 

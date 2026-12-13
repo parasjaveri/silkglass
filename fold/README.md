@@ -23,8 +23,10 @@ Fold processes files on your device. The quick editor accepts JPEG, PNG and WebP
 Use Node 20+ and install the alpha in your project. The Node codec has no runtime dependencies. To try the packaged viewer offline, open its `index.html` and choose `media/Book-portfolio.png` through **Open file**.
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-fold-0.1.0-alpha.4.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-fold-0.1.0-alpha.5.tgz
 ```
+
+Alpha.5 includes the Silkglass 1.5.0 viewer and renderer. Cards preserve scroll stories and Resonance settings, including the selected shape and depth.
 
 Save a plain PNG as `cover.png` in your project and run the following in a CommonJS file.
 
