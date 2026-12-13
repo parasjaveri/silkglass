@@ -17,11 +17,15 @@ class Distribution(unittest.TestCase):
         cls.archive = d.git('archive', cls.tag, '--', '.', ':(exclude)releases')
         cls.source = d.unpack(cls.archive, 'tar')
         cls.sha = d.git('rev-parse', cls.tag + '^{commit}').decode().strip()
+        cls.fold_tag = 'fold-v' + json.loads((d.ROOT / 'fold/package.json').read_bytes())['version']
+        cls.fold_sha = d.git('rev-parse', cls.fold_tag + '^{commit}').decode().strip()
+        cls.fold_archive = d.git('archive', cls.fold_tag, '--', '.', ':(exclude)releases')
 
     def simulated(self, overrides=None, target=None):
         archive_url = d.NPM + '/-/silkglass-' + self.version + '.tgz'
         responses = {
             d.API + '/commits/' + self.tag: json.dumps({'sha': self.sha}),
+            d.API + '/commits/' + self.fold_tag: json.dumps({'sha': self.fold_sha}),
             d.API + '/releases/latest': json.dumps({'tag_name': self.tag, 'draft': False, 'prerelease': False}),
             d.NPM + '/latest': json.dumps({'name': 'silkglass', 'version': self.version, 'dist': {
                 'tarball': archive_url, 'integrity': self.integrity}}),
@@ -39,7 +43,9 @@ class Distribution(unittest.TestCase):
             return (d.ROOT / (name + 'index.html' if not name or name.endswith('/') else name)).read_bytes()
 
         def git(cmd, *args):
-            return self.archive if cmd == 'archive' else self.sha.encode()
+            if cmd == 'archive':
+                return self.fold_archive if args[0] == self.fold_sha else self.archive
+            return (self.fold_sha if self.fold_tag in args[-1] else self.sha).encode()
 
         with patch.object(d, 'git', git):
             report = d.audit(target, fetch)
@@ -55,8 +61,22 @@ class Distribution(unittest.TestCase):
 
     def test_matching_main_package(self):
         results = self.simulated()
-        for key in ('pages', 'media', 'npm', 'tag', 'release', 'zip', 'package', 'install', 'skill', 'fold'):
+        for key in d.CHANNELS:
             self.assertEqual(results[key], 'PASS', key)
+
+    def test_fold_cannot_diverge_from_stable(self):
+        self.assertEqual(self.simulated({d.API + '/commits/' + self.fold_tag: '{"sha":"wrong"}'})['alpha'],
+                         'MISMATCH')
+        original = d.unpack
+
+        def drift(raw, *args):
+            result = original(raw, *args)
+            if raw is self.fold_archive:
+                result['fold/site.js'] = b'stale'
+            return result
+
+        with patch.object(d, 'unpack', drift):
+            self.assertEqual(self.simulated()['alpha'], 'MISMATCH')
 
     def test_stale_channels_are_independent(self):
         results = self.simulated({

@@ -1,0 +1,41 @@
+name: Publish Silkglass 1.5.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-150.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.5.0
+          persist-credentials: false
+      - name: Verify signed-off build
+        run: |
+          test "$(git rev-parse HEAD)" = 4451df4e0db70b1de99b7d9e42bbf42fc71b4962
+          sha256sum -c <<'SUMS'
+          40b69d7f1fdda63e00dc31247587887a77fa90e51cbc83226bc8f90ace27894c  releases/silkglass-1.5.0.tgz
+          27bd5d27925feb3919ede26b31ece6b1c447bfa4e8dc3af3a10bcb72f9ec6a17  releases/Silkglass-1.5.0.zip
+          SUMS
+      - name: Publish existing tag and verified archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view --json tagName -q .tagName)" = v1.3.0
+          gh release create v1.5.0 --verify-tag --latest \
+            --title 'Silkglass 1.5.0 · Resonance and scroll stories' \
+            releases/Silkglass-1.5.0.zip releases/silkglass-1.5.0.tgz --notes-file - <<'NOTES'
+          [Make a website](https://parasjaveri.github.io/silkglass/) · [Play with Resonance](https://parasjaveri.github.io/silkglass/resonance.html) · [Try scroll stories](https://parasjaveri.github.io/silkglass/story.html#work)
+
+          Turn music into a moving 3D sculpture. Choose Ember, Current or Iris, drag to rotate and save a frame as a PNG. Add the scene to a website and keep the shape and depth when you reopen the exported HTML. Your local audio stays on your device.
+
+          Use scroll cards to tell a story across projects. Readers who prefer reduced motion get a static layout.
+
+          **Offline** — Download `Silkglass-1.5.0.zip`, extract it and open `index.html`.
+
+          **Developers** — Install the attached package with `npm install ./silkglass-1.5.0.tgz` from its download folder.
+          NOTES

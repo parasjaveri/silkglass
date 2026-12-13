@@ -17,6 +17,8 @@ Exit code 2 means distribution is incomplete. Check each row before publishing a
 
 ## Build and test
 
+For a Fold packaging update, bump the alpha in both package files, `fold/start.txt` and the developer install command. Rebuild the kit and run `npm pack --ignore-scripts --pack-destination ../releases` from `fold/`. Tag the commit containing both archives as `fold-v<version>` and push the tag with the branch. The audit checks both release tags. Only packaging metadata may change separately from the Silkglass runtime.
+
 Fold has its own package and build. In `fold/`, run `npm ci --ignore-scripts`, `npm run build` and `npm test`. Run the root build after changing Fold or the renderer. It synchronises the renderer, examples and embedded editor. Rebuild the downloadable ZIP with `python kit.py` after changing the viewer or example PNGs.
 
 Build the toggle from `src/eclipse.js`, `src/eclipse.css` and `src/eclipse-demo.html`. The component gallery uses the same template with `src/home.html`, `src/home.css`, `src/showcase.js`, `src/custom.*` and `src/examples.js`. Commit the generated `eclipse.js`, `eclipse.html`, `components.html`, `guide.html`, `index.html`, `studio.html` and Fold files. Run `python tests/showcase.py chromium firefox webkit` for drag, downloads and card links.

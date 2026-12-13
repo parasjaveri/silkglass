@@ -145,6 +145,8 @@ def audit(expected=None, fetch=get):
     skill = 'skills/silkglass/SKILL.md'
     fold_version = json.loads(read('fold/package.json'))['version']
     alpha = f'releases/silkglass-fold-{fold_version}.tgz'
+    fold_tag = 'fold-v' + fold_version
+    fold_source = {}
 
     def check(key, link, fn):
         try:
@@ -167,12 +169,16 @@ def audit(expected=None, fetch=get):
         require(meta['homepage'] == SITE, 'Package homepage differs')
         return f'{tag} · Fold {fold_version}'
 
+    def tagged(label):
+        ref = 'refs/tags/' + label
+        local = git('rev-parse', '--verify', ref + '^{commit}').decode().strip()
+        require(json.loads(fetch(API + '/commits/' + label))['sha'] == local, 'Public and local tag differ')
+        files = unpack(git('archive', local, '--', '.', ':(exclude)releases'), 'tar')
+        return local, files
+
     def verify_tag():
         require(re.fullmatch(r'v\d+\.\d+\.\d+', tag), 'Invalid version')
-        ref = 'refs/tags/' + tag
-        local = git('rev-parse', '--verify', ref + '^{commit}').decode().strip()
-        require(json.loads(fetch(API + '/commits/' + tag))['sha'] == local, 'Public and local tag differ')
-        files = unpack(git('archive', local, '--', '.', ':(exclude)releases'), 'tar')
+        local, files = tagged(tag)
         require(json.loads(files['package.json'])['version'] == version, 'Tagged package version differs')
         source.update(files)
         return tag + ' · ' + local[:12]
@@ -236,19 +242,38 @@ def audit(expected=None, fetch=get):
                 == unpack(read(kit), 'zip')[skill] == fetch(SITE + skill), 'Skill copies differ')
         return 'Checkout, tag, public skill, direct package and offline kit agree'
 
+    def fold_files():
+        if not fold_source:
+            require(re.fullmatch(r'fold-v\d+\.\d+\.\d+(?:-alpha\.\d+)?', fold_tag), 'Invalid Fold version')
+            _, files = tagged(fold_tag)
+            # Only packaging metadata may evolve independently from the stable runtime.
+            runtime = {k: v for k, v in source.items() if k.startswith('fold/') and k not in {
+                'fold/package.json', 'fold/package-lock.json', 'fold/start.txt', 'fold/README.md',
+                'fold/Silkglass-Fold.zip'}}
+            require(runtime and all(files.get(k) == v == read(k) for k, v in runtime.items()),
+                    f'Fold runtime differs from {tag}')
+            require(json.loads(files['fold/package.json'])['version'] == fold_version and
+                    files['fold/start.txt'].decode().splitlines()[1] == fold_version,
+                    'Fold tag, package and offline instructions disagree')
+            fold_source.update({k[5:]: v for k, v in files.items() if k.startswith('fold/')})
+        return fold_source
+
     def fold():
         live(['fold/', 'fold/index.html', 'fold/media/Book-portfolio.png', 'fold/media/Paras-Javeri.png'])
+        files = fold_files()
         names = {'Fold.html': 'index.html', 'START HERE.txt': 'start.txt',
                  'Book-portfolio.png': 'media/Book-portfolio.png', 'Paras-Javeri.png': 'media/Paras-Javeri.png'}
-        compare(unpack(download('fold/Silkglass-Fold.zip'), 'zip'),
-                {'Fold/' + a: source['fold/' + b] for a, b in names.items()})
-        return 'Public viewer, examples and all four offline files match ' + tag
+        raw = download('fold/Silkglass-Fold.zip')
+        require(raw == files['Silkglass-Fold.zip'], 'Offline kit differs from Fold tag')
+        compare(unpack(raw, 'zip'), {'Fold/' + a: files[b] for a, b in names.items()})
+        return f'Viewer and examples match {tag} · offline kit matches {fold_tag}'
 
     def developer():
-        require(('npm install ' + SITE + alpha).encode() in read('fold/README.md'), 'Fold install command differs')
-        files = verify_package(download(alpha), {k[5:]: v for k, v in source.items() if k.startswith('fold/')},
-                               'silkglass-fold', fold_version)
-        return f'{fold_version} · {len(files)} files match Fold in {tag}'
+        tagged_files = fold_files()
+        require(('npm install ' + SITE + alpha).encode() in read('fold/README.md') == tagged_files['README.md'],
+                'Fold install command differs')
+        files = verify_package(download(alpha), tagged_files, 'silkglass-fold', fold_version)
+        return f'{len(files)} files match {fold_tag} · runtime matches {tag}'
 
     def homepage():
         parser = Homepage()
