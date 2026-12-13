@@ -35,10 +35,10 @@ In the editor, open **Scroll, 3D & sound**. Choose **Resonance** to add the scul
 
 Drag the sun into night. Slide a glass highlight across your navigation. Draw a signature under your name. Each component works on its own, with no runtime dependencies.
 
-Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. The direct install includes the CLI and all three components, with the same fixes as the live demos.
+Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. Install [Silkglass from npm](https://www.npmjs.com/package/silkglass) for the CLI and all three components.
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.5.0.tgz
+npm install silkglass
 npx silkglass add eclipse --dir demo
 ```
 
@@ -106,7 +106,7 @@ I built [my homepage](https://parasjaveri.com/) around a short introduction, a f
 ## Use with Node
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.5.0.tgz
+npm install silkglass
 ```
 
 Save the following as `make.cjs` in a new folder, then run `node make.cjs`. The example refuses to overwrite an existing file.
@@ -130,13 +130,15 @@ const html = createSite({
 writeFileSync('index.html', html, { flag: 'wx' })
 ```
 
-Only `name` is required. In the 1.4 renderer, `scheme` accepts `system` (default), `light` or `dark`. Both lists accept objects with a title, optional description and optional HTTP or HTTPS link. Use `ink`, `cobalt`, `iris` or `ember` for colour, `sans` or `serif` for type, and `flow`, `still` or `plain` for motion. Set `glass: false` to use solid navigation. The generator has no runtime dependencies.
+Only `name` is required. Set `scheme` to `system` (default), `light` or `dark`. Both lists accept objects with a title, optional description and optional HTTP or HTTPS link. Use `ink`, `cobalt`, `iris` or `ember` for colour, `sans` or `serif` for type, and `flow`, `still` or `plain` for motion. Set `glass: false` to use solid navigation. The generator has no runtime dependencies.
 
 Use `layout` to choose `signature` (default), `journal` or `gallery`. A work item can include an `image` with a base64 JPEG, PNG or WebP data URL and an `alt` description. The Node generator preserves image bytes, so resize and remove private metadata before embedding. Import `readSite` from the same module to recover the settings and images from an export and pass them back to `createSite`.
 
 ## Work offline
 
-Download the [source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/heads/main.zip) and unzip it. Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html). The direct package also includes the editor at `node_modules/silkglass/studio.html`. For development, run `npm ci --ignore-scripts --prefix fold`, `npm run build`, `npm test` and `npm test --prefix fold`. The examples are generated from [example.json](example.json).
+Download and extract the [Silkglass 1.5.0 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.5.0.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
+
+For a pinned installation, download the [1.5.0 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.5.0.tgz) and run `npm install ./silkglass-1.5.0.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
 
 ## Existing components
 

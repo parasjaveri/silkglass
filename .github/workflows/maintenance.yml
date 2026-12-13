@@ -1,0 +1,39 @@
+name: Silkglass maintenance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild and check generated pages
+        run: |
+          npm ci --prefix fold --ignore-scripts --no-audit --no-fund
+          npm run build
+          git diff --exit-code --stat
+      - name: Test site and postcard exports
+        run: |
+          npm test
+          npm test --prefix fold
+      - name: Test both packages in an empty project
+        run: python scripts/package_test.py
+      - name: Exercise distribution rules against the release fixtures
+        run: python scripts/distribution_test.py

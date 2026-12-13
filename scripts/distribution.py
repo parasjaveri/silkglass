@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import tarfile
+import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -16,7 +17,7 @@ from fnmatch import fnmatchcase
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://parasjaveri.github.io/silkglass/'
@@ -49,10 +50,16 @@ def git(*args):
 
 def get(url):
     req = Request(url, headers={'User-Agent': 'Silkglass-distribution', 'Cache-Control': 'no-cache'})
-    with urlopen(req, timeout=20) as response:
-        data = response.read(LIMIT + 1)
-        require(response.status == 200 and len(data) <= LIMIT, 'Unexpected response size or status')
-        return data
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=20) as response:
+                data = response.read(LIMIT + 1)
+                require(response.status == 200 and len(data) <= LIMIT, 'Unexpected response size or status')
+                return data
+        except (URLError, TimeoutError) as exc:
+            if attempt == 2 or (isinstance(exc, HTTPError) and exc.code not in (502, 503, 504)):
+                raise
+            time.sleep(2 ** attempt)
 
 
 def verdict(rows):
@@ -105,10 +112,11 @@ def verify_package(raw, source, name, version, integrity=None):
         matches = {n for n in source if fnmatchcase(n, pattern)}
         require(matches, 'Missing source for ' + pattern)
         required.update(matches)
-    missing = required - files.keys()
-    require(not missing, 'Missing package files ' + ', '.join(sorted(missing)[:5]))
-    # npm's files patterns can also include matching basenames under src/ or fold/.
-    compare(files, {n: source[n] for n in files if n in source})
+    # This immutable release included four basename matches from npm pack.
+    # Later versions must list any nested files they intend to ship.
+    if (name, version) == ('silkglass', '1.5.0'):
+        required.update({'src/resonance.html', 'src/eclipse.js', 'fold/site.js', 'src/guide.html'})
+    compare(files, {n: source[n] for n in required})
     return files
 
 
@@ -187,7 +195,16 @@ def audit(expected=None, fetch=get):
         info = json.loads(fetch(API + '/releases/latest'))
         require(info['tag_name'] == tag and not info['draft'] and not info['prerelease'],
                 f'Latest release {info["tag_name"]} · expected {tag}')
-        return 'Latest stable release ' + tag
+        for path in (tgz, kit):
+            name = Path(path).name
+            url = f'{REPO}/releases/download/{tag}/{name}'
+            matches = [a for a in info.get('assets', []) if a['name'] == name]
+            require(len(matches) == 1 and matches[0]['browser_download_url'] == url,
+                    'Missing or incorrect release attachment ' + name)
+            raw = fetch(url)
+            require(raw == read(path) == git('show', f'refs/tags/{tag}:{path}'),
+                    'Release attachment differs from tagged download ' + name)
+        return f'{tag} · both GitHub downloads match the tagged archives'
 
     def npm():
         info = json.loads(fetch(NPM + '/latest'))
@@ -214,13 +231,16 @@ def audit(expected=None, fetch=get):
         return f'{len(paths)} public files match this checkout and {tag}'
 
     def instructions():
-        for path in ('README.md', 'guide.html', skill):
+        readme = read('README.md').decode()
+        require('npm install silkglass' in readme.splitlines() and SITE + tgz in readme
+                and SITE + kit in readme, 'Check README install and offline download links')
+        for path in ('guide.html', skill):
             text = read(path).decode()
             commands = re.findall(r'npm install (https://parasjaveri\.github\.io/silkglass/releases/[\w.-]+)', text)
             require(set(commands) == {SITE + tgz}, 'Check install command in ' + path)
         require(f'href="{SITE + tgz}" download' in read('guide.html').decode(), 'Guide download differs')
         require(fetch(SITE + 'guide.html') == read('guide.html'), 'Live guide differs')
-        return 'README, skill and public guide point to ' + version
+        return 'README includes npm and both downloads · skill and public guide point to ' + version
 
     def download(path):
         data = fetch(SITE + path)
@@ -250,7 +270,8 @@ def audit(expected=None, fetch=get):
             runtime = {k: v for k, v in source.items() if k.startswith('fold/') and k not in {
                 'fold/package.json', 'fold/package-lock.json', 'fold/start.txt', 'fold/README.md',
                 'fold/Silkglass-Fold.zip'}}
-            require(runtime and all(files.get(k) == v == read(k) for k, v in runtime.items()),
+            require(runtime and all(files.get(k) == v == read(k) for k, v in runtime.items())
+                    and not any(k.startswith('fold/') and k not in source for k in files),
                     f'Fold runtime differs from {tag}')
             require(json.loads(files['fold/package.json'])['version'] == fold_version and
                     files['fold/start.txt'].decode().splitlines()[1] == fold_version,
@@ -270,9 +291,12 @@ def audit(expected=None, fetch=get):
 
     def developer():
         tagged_files = fold_files()
-        require(('npm install ' + SITE + alpha).encode() in read('fold/README.md') == tagged_files['README.md'],
+        guide = read('fold/README.md')
+        require(('npm install ' + SITE + alpha).encode() in guide and guide == tagged_files['README.md'],
                 'Fold install command differs')
-        files = verify_package(download(alpha), tagged_files, 'silkglass-fold', fold_version)
+        raw = download(alpha)
+        require(raw == git('show', f'refs/tags/{fold_tag}:{alpha}'), 'Fold archive differs from tag')
+        files = verify_package(raw, tagged_files, 'silkglass-fold', fold_version)
         return f'{len(files)} files match {fold_tag} · runtime matches {tag}'
 
     def homepage():

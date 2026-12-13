@@ -2,6 +2,12 @@
 Thumbs.db
 node_modules/
 __pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+npm-debug.log*
+/silkglass-*.tgz
+/fold/silkglass-fold-*.tgz
 *.local
 .env*
 /dist/distribution/

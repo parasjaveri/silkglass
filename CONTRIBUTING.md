@@ -17,6 +17,22 @@ Exit code 2 means distribution is incomplete. Check each row before publishing a
 
 ## Build and test
 
+The [maintenance workflow](https://github.com/parasjaveri/silkglass/actions/workflows/maintenance.yml) runs on pull requests and pushes to main. To reproduce it on a clean checkout, fetch both the Silkglass and Fold tags and run these commands from the repository root.
+
+```sh
+npm ci --prefix fold --ignore-scripts --no-audit --no-fund
+npm run build
+git diff --exit-code --stat
+npm test
+npm test --prefix fold
+python scripts/package_test.py
+python scripts/distribution_test.py
+```
+
+The package test packs both projects into a temporary directory, installs the archives offline and runs the local CLI and a PNG round trip. The distribution tests use the tagged releases as fixtures. The separate live audit checks public downloads, including the two GitHub attachments. Run it after the registry serves the new package.
+
+Keep published archives and tags intact. For new packages, include only the intended files in the package manifest. Check the packed file list for unintended nested matches. Run `python tests/resonance.py` for scene selection, audio, scroll cards and offline exports.
+
 For a Fold packaging update, bump the alpha in both package files, `fold/start.txt` and the developer install command. Rebuild the kit and run `npm pack --ignore-scripts --pack-destination ../releases` from `fold/`. Tag the commit containing both archives as `fold-v<version>` and push the tag with the branch. The audit checks both release tags. Only packaging metadata may change separately from the Silkglass runtime.
 
 Fold has its own package and build. In `fold/`, run `npm ci --ignore-scripts`, `npm run build` and `npm test`. Run the root build after changing Fold or the renderer. It synchronises the renderer, examples and embedded editor. Rebuild the downloadable ZIP with `python kit.py` after changing the viewer or example PNGs.

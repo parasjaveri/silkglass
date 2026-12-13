@@ -3,7 +3,7 @@ import base64
 import hashlib
 import json
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 import distribution as d
 
 
@@ -20,13 +20,20 @@ class Distribution(unittest.TestCase):
         cls.fold_tag = 'fold-v' + json.loads((d.ROOT / 'fold/package.json').read_bytes())['version']
         cls.fold_sha = d.git('rev-parse', cls.fold_tag + '^{commit}').decode().strip()
         cls.fold_archive = d.git('archive', cls.fold_tag, '--', '.', ':(exclude)releases')
+        cls.attachments = {f'{d.REPO}/releases/download/{cls.tag}/{file}':
+                           (d.ROOT / 'releases' / file).read_bytes() for file in
+                           (f'silkglass-{cls.version}.tgz', f'Silkglass-{cls.version}.zip')}
 
     def simulated(self, overrides=None, target=None):
         archive_url = d.NPM + '/-/silkglass-' + self.version + '.tgz'
         responses = {
             d.API + '/commits/' + self.tag: json.dumps({'sha': self.sha}),
             d.API + '/commits/' + self.fold_tag: json.dumps({'sha': self.fold_sha}),
-            d.API + '/releases/latest': json.dumps({'tag_name': self.tag, 'draft': False, 'prerelease': False}),
+            d.API + '/releases/latest': json.dumps({
+                'tag_name': self.tag, 'draft': False, 'prerelease': False,
+                'assets': [{'name': url.split('/')[-1], 'browser_download_url': url}
+                           for url in self.attachments]}),
+            **self.attachments,
             d.NPM + '/latest': json.dumps({'name': 'silkglass', 'version': self.version, 'dist': {
                 'tarball': archive_url, 'integrity': self.integrity}}),
             archive_url: self.tgz,
@@ -43,6 +50,8 @@ class Distribution(unittest.TestCase):
             return (d.ROOT / (name + 'index.html' if not name or name.endswith('/') else name)).read_bytes()
 
         def git(cmd, *args):
+            if cmd == 'show':
+                return (d.ROOT / args[0].split(':', 1)[1]).read_bytes()
             if cmd == 'archive':
                 return self.fold_archive if args[0] == self.fold_sha else self.archive
             return (self.fold_sha if self.fold_tag in args[-1] else self.sha).encode()
@@ -63,6 +72,37 @@ class Distribution(unittest.TestCase):
         results = self.simulated()
         for key in d.CHANNELS:
             self.assertEqual(results[key], 'PASS', key)
+
+    def test_github_release_requires_both_matching_downloads(self):
+        for url in self.attachments:
+            self.assertEqual(self.simulated({url: b'stale'})['release'], 'MISMATCH')
+        metadata = dict(tag_name=self.tag, draft=False, prerelease=False, assets=[])
+        self.assertEqual(self.simulated({d.API + '/releases/latest': json.dumps(metadata)})['release'],
+                         'MISMATCH')
+
+    def test_undeclared_file_is_rejected_even_when_it_matches_source(self):
+        files = d.unpack(self.tgz, 'tar', 'package/')
+        files['CONTRIBUTING.md'] = self.source['CONTRIBUTING.md']
+        with patch.object(d, 'unpack', return_value=files), self.assertRaises(d.Mismatch):
+            d.verify_package(self.tgz, self.source, 'silkglass', self.version)
+
+    def test_transient_fetch_retries_are_bounded(self):
+        def error(code):
+            return d.HTTPError(d.SITE, code, 'test', {}, None)
+
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.read.return_value = b'OK'
+        with patch.object(d.time, 'sleep'), patch.object(d, 'urlopen') as request:
+            request.side_effect = [error(503), response]
+            self.assertEqual(d.get(d.SITE), b'OK')
+            for code, count in [(404, 1), (503, 3)]:
+                request.reset_mock()
+                request.side_effect = error(code)
+                with self.assertRaises(d.HTTPError):
+                    d.get(d.SITE)
+                self.assertEqual(request.call_count, count)
 
     def test_fold_cannot_diverge_from_stable(self):
         self.assertEqual(self.simulated({d.API + '/commits/' + self.fold_tag: '{"sha":"wrong"}'})['alpha'],
