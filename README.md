@@ -6,11 +6,19 @@ Make a personal website in your browser. Type your name to replace Noa Ellis in 
 
 [![Noa Ellis’s finished homepage with a signature underline and an animated silk background](https://parasjaveri.github.io/silkglass/assets/portfolio.jpg)](https://parasjaveri.github.io/silkglass/)
 
+## [Make a photo story](https://parasjaveri.github.io/silkglass/stories/)
+
+Choose **Add 3 photos** or drop three JPEG, PNG or WebP files into the window. Write a title and a caption, then choose **Done**. Select a thumbnail to edit another frame. Use **Preview** to read the story or **Download** to keep a single editable HTML file. The alpine sample uses AI-generated images.
+
+**Share** shows exactly what goes into the link. **Upload & create link** sends an encrypted copy to Silkglass. Images may be compressed. Anyone with the complete link, including the part after the #, can view and save a copy for seven days. To stop new visits sooner, choose **My links** in the same browser and delete the link. Keep the original download. Clearing browser data removes the deletion control and links cannot recall copies already saved.
+
+Hosting is optional and available on the official site. The initial limit is 30 new links per day across the service, with a 1.8 MB limit on each encrypted copy. Offline files remain usable without hosting. [See the example](https://parasjaveri.github.io/silkglass/stories/#preview) or [read about hosting](https://github.com/parasjaveri/silkglass/tree/main/sharing).
+
 ## Make a site
 
 1. Enter your name to replace the example. Choose **Signature** for a personal introduction, **Journal** to put writing first or **Gallery** for a grid of projects.
 2. Add work, writing or a contact address. Move entries up and down to choose what visitors see first. Use **Undo** after removing an entry or image.
-3. Check the phone preview. Choose **Download HTML** to review the file size, public links and any missing image descriptions. Open the downloaded file in a browser and test each link yourself.
+3. Check the phone preview. Choose **Share or download** to review links, file size and missing image descriptions. Choose **Share by link** for a temporary hosted copy, or **Download index.html** to keep your own. Manage shared websites under **My links** in Stories.
 4. Keep the file for future edits. To make it public, upload just the exported `index.html` to a static host. The **How to publish** guide covers [Netlify Drop](https://docs.netlify.com/deploy/create-deploys/) and [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
 
 The font, styles, optional animation and licence notices travel inside the file. Navigation and text work without JavaScript. External links still need the internet. The translucent navigation uses CSS backdrop blur where supported. Motion can be paused, honours reduced motion and stops offscreen.
@@ -136,9 +144,9 @@ Use `layout` to choose `signature` (default), `journal` or `gallery`. A work ite
 
 ## Work offline
 
-Download and extract the [Silkglass 1.5.0 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.5.0.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
+Download and extract the [Silkglass 1.6.0 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.6.0.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
 
-For a pinned installation, download the [1.5.0 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.5.0.tgz) and run `npm install ./silkglass-1.5.0.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
+For a pinned installation, download the [1.6.0 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.6.0.tgz) and run `npm install ./silkglass-1.6.0.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
 
 ## Existing components
 

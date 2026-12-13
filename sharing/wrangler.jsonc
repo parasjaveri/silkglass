@@ -1,0 +1,10 @@
+{
+  "name":"silkglass-stories",
+  "main":"worker.mjs",
+  "compatibility_date":"2026-10-01",
+  "workers_dev":true,
+  "preview_urls":false,
+  "d1_databases":[{"binding":"DB","database_name":"silkglass-stories","database_id":"d6b09a06-1b22-4869-a508-bb9d8379f4c4"}],
+  "triggers":{"crons":["17 * * * *"]},
+  "ratelimits":[{"name":"CREATE_LIMIT","namespace_id":"16051","simple":{"limit":3,"period":60}}]
+}

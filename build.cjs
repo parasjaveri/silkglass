@@ -29,6 +29,17 @@ function showcase(home){
 write('eclipse.html',showcase(false));
 write('components.html',showcase(true));
 write('guide.html',read('src/guide.html').replaceAll('{{version}}',version));
+// Local file origins cannot draw sibling JPGs onto an exportable canvas.
+// Load this fallback only when saving the sample from an offline kit.
+write('stories/samples.js','window.storySamples='+JSON.stringify(Object.fromEntries(
+  ['0.jpg','1.jpg','2.jpg'].map(name=>[name,'data:image/jpeg;base64,'+
+    fs.readFileSync(join(__dirname,'stories',name)).toString('base64')])
+))+';');
+write('stories/index.html',read('stories/template.html')
+  .replace('/*styles*/',()=>read('src/site.css').split('\n')[0].replace('assets/inter.woff2','data:font/woff2;base64,'+font)+'\n'+read('stories/styles.css'))
+  .replace('/*qr*/',()=>read('fold/node_modules/qrcode-generator/dist/qrcode.js'))
+  .replace('/*app*/',()=>read('stories/app.js'))
+  .replace('</body>',()=>'<!--\n'+[read('LICENSE'),read('fold/QR-LICENSE.txt'),read('assets/OFL.txt')].join('\n')+'\n-->\n</body>'));
 const theme={
   eclipse,
   scene:read('src/resonance.html'),

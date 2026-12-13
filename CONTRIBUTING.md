@@ -17,6 +17,8 @@ Exit code 2 means distribution is incomplete. Check each row before publishing a
 
 ## Build and test
 
+Edit the photo story in `stories/template.html`, `stories/app.js` and `stories/styles.css`. The root build generates the standalone editor and offline sample fallback. Use `python tests/stories.py chromium firefox webkit` for the local test with simulated hosting. The `service` and `live` flags create real hosted samples and revoke them. Only use those flags for an authorised deployment with the public sample images.
+
 The [maintenance workflow](https://github.com/parasjaveri/silkglass/actions/workflows/maintenance.yml) runs on pull requests and pushes to main. To reproduce it on a clean checkout, fetch both the Silkglass and Fold tags and run these commands from the repository root.
 
 ```sh

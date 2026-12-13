@@ -453,6 +453,25 @@
     review.showModal();
   };
   find('#dismiss').onclick=()=>review.close();
+  const shareDialog=find('#site-links'),send=find('#send-site');
+  send.hidden=location.origin!=='https://parasjaveri.github.io';
+  if(send.hidden){find('#download').firstChild.textContent='Download';find('#download span').textContent='HTML'}
+  send.onclick=()=>{
+    const frame=document.createElement('iframe');
+    frame.allow='clipboard-write; web-share';
+    frame.title='Share website';
+    frame.src='stories/index.html#site';
+    shareDialog.append(frame);review.close();shareDialog.showModal();
+  };
+  find('#return').onclick=()=>shareDialog.close();
+  shareDialog.onclose=()=>shareDialog.querySelector('iframe')?.remove();
+  addEventListener('message',e=>{
+    if(e.origin!==location.origin || e.source!==shareDialog.querySelector('iframe')?.contentWindow)return;
+    if(e.data?.type==='close-share')shareDialog.close();
+    if(e.data?.type==='ready-share')e.source.postMessage({
+      type:'share-site',site:window.SilkglassSite.readSite(exportText)
+    },location.origin);
+  });
   find('#confirm').onclick=()=>{
     const link=document.createElement('a');
     const url=URL.createObjectURL(new Blob([exportText],{type:'text/html;charset=utf-8'}));

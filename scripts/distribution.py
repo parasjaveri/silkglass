@@ -26,6 +26,7 @@ REPO = 'https://github.com/parasjaveri/silkglass'
 API = 'https://api.github.com/repos/parasjaveri/silkglass'
 NPM = 'https://registry.npmjs.org/silkglass'
 CHANNELS = {
+    'stories': 'Photo stories and sharing service',
     'target': 'Release target', 'tag': 'GitHub tag', 'release': 'GitHub latest release',
     'npm': 'npm latest and archive', 'pages': 'Editor and examples', 'media': 'Website assets',
     'install': 'Install instructions', 'package': 'Direct installation package',
@@ -305,6 +306,13 @@ def audit(expected=None, fetch=get):
         require(parser.links, 'Missing direct link to Silkglass')
         return 'Links to the Silkglass editor'
 
+    def stories():
+        live(['stories/', 'stories/index.html', 'stories/samples.js',
+              'stories/0.jpg', 'stories/1.jpg', 'stories/2.jpg'])
+        require(fetch('https://silkglass-stories.parasjaveri.workers.dev/health') == b'Stories v1',
+                'Unexpected sharing service response')
+        return 'Editor, offline samples and photos match the tag · service reachable'
+
     check('target', REPO + '/blob/main/package.json', target)
     check('tag', REPO + '/tree/' + tag, verify_tag)
     check('release', REPO + '/releases/latest', latest)
@@ -319,6 +327,7 @@ def audit(expected=None, fetch=get):
     check('fold', SITE + 'fold/', fold)
     check('alpha', SITE + alpha, developer)
     check('personal', PERSONAL, homepage)
+    check('stories', SITE + 'stories/', stories)
     return dict(version=version, expected=expected, revision=revision, status=verdict(rows),
                 checked=datetime.now(timezone.utc).isoformat(timespec='seconds'), channels=rows)
 

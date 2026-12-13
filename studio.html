@@ -123,6 +123,7 @@ iframe{display:block;border:none;width:100%;height:100%}
 .draft #clear{color:var(--muted)}
 .draft [hidden],[hidden]{display:none!important}
 .lead{margin-bottom:8px}
+.lead a{color:var(--ink);font-weight:575;text-underline-offset:3px}
 .layouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 24px;min-width:0}
 .layouts legend{padding-bottom:8px}
 .layouts label{position:relative;cursor:pointer;min-width:0}
@@ -159,6 +160,12 @@ dialog p{color:#55585e;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
 #review-links b{font-weight:560}
 #confirm{width:100%;min-height:48px;background:#141518;color:white;justify-content:center;border-radius:40px;margin:20px 0 14px}
 #confirm+p{font-size:13px}
+#send-site{width:100%;min-height:48px;margin-top:20px;justify-content:center;border:1px solid var(--line);border-radius:32px}
+#send-site:not([hidden])+#confirm{margin-top:8px}
+#site-links{padding:0;width:100vw;height:100dvh;border-radius:0;max-height:none;max-width:none;background:#101516;color:white}
+#return{height:54px;padding:0 5vw}
+#site-links iframe{height:calc(100% - 54px)}
+@media(min-width:801px) and (max-width:1200px){.bar #download span{display:none}}
 @media(max-width:800px){.preview-info{padding-inline:10px}.hint{text-align:left;padding-inline:0}.lead{margin-bottom:6px}.draft{margin-bottom:14px}}
 @media(max-width:380px){.layouts label span{font-size:12px}.draft{gap:8px;font-size:12px}}
 #mobile-card{display:none}
@@ -252,13 +259,13 @@ html:has(#card-studio[open]){overflow:hidden}
   <button type="button" id="studio-theme" hidden></button>
   <button class="try-fold" id="fold-site" type="submit" form="editor"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M0 8 11 1v23L0 31zm12.6 0 11-7v23l-11 7zm12.6 0 11-7v23l-10.8 7z"/></svg>Fold<span> into a card</span></button>
   <button id="switch">Preview</button>
-  <button id="download" form="editor" type="submit">Download <span>HTML</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+  <button id="download" form="editor" type="submit">Share<span> or download</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
 </header>
 <main>
   <aside id="start">
     <div class="welcome">
       <h1>Make your site.</h1>
-      <p class="lead">Start with your name. Add your work and download your site as one HTML file.</p>
+      <p class="lead">Start with your name or <a href="stories/index.html">make a photo story ↗</a> with three photos.</p>
     </div>
     <div class="draft"><span id="local-state">Edits stay in this tab</span><button id="reopen" type="button">Open file</button><button id="clear" type="button" hidden>Reset</button></div>
     <input type="file" id="saved" accept=".html,.htm,.png,text/html,image/png" hidden>
@@ -332,9 +339,11 @@ html:has(#card-studio[open]){overflow:hidden}
   <h2 id="review-title">Check your site</h2>
   <p id="review-summary"></p>
   <div id="review-links"></div>
+  <button id="send-site" type="button" hidden>Share by link ↗</button>
   <button id="confirm" type="button">Download index.html</button>
   <p>Downloading saves a copy on your device. You decide if and where to publish it.</p>
 </dialog>
+<dialog id="site-links" aria-label="Share website"><button type="button" id="return">← Back to editor</button></dialog>
 <dialog id="card-studio" aria-label="Fold your website">
   <div class="return"><button id="back" type="button">← Back to editor</button><span id="fold-state" aria-live="polite">Preparing your card…</span></div>
 </dialog>
@@ -1264,6 +1273,25 @@ const example={"name":"Noa Ellis","bio":"I design tools for readers and write ab
     review.showModal();
   };
   find('#dismiss').onclick=()=>review.close();
+  const shareDialog=find('#site-links'),send=find('#send-site');
+  send.hidden=location.origin!=='https://parasjaveri.github.io';
+  if(send.hidden){find('#download').firstChild.textContent='Download';find('#download span').textContent='HTML'}
+  send.onclick=()=>{
+    const frame=document.createElement('iframe');
+    frame.allow='clipboard-write; web-share';
+    frame.title='Share website';
+    frame.src='stories/index.html#site';
+    shareDialog.append(frame);review.close();shareDialog.showModal();
+  };
+  find('#return').onclick=()=>shareDialog.close();
+  shareDialog.onclose=()=>shareDialog.querySelector('iframe')?.remove();
+  addEventListener('message',e=>{
+    if(e.origin!==location.origin || e.source!==shareDialog.querySelector('iframe')?.contentWindow)return;
+    if(e.data?.type==='close-share')shareDialog.close();
+    if(e.data?.type==='ready-share')e.source.postMessage({
+      type:'share-site',site:window.SilkglassSite.readSite(exportText)
+    },location.origin);
+  });
   find('#confirm').onclick=()=>{
     const link=document.createElement('a');
     const url=URL.createObjectURL(new Blob([exportText],{type:'text/html;charset=utf-8'}));

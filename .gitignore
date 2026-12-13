@@ -10,4 +10,5 @@ npm-debug.log*
 /fold/silkglass-fold-*.tgz
 *.local
 .env*
+.wrangler/
 /dist/distribution/

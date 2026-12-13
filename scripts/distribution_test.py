@@ -38,6 +38,7 @@ class Distribution(unittest.TestCase):
                 'tarball': archive_url, 'integrity': self.integrity}}),
             archive_url: self.tgz,
             d.PERSONAL: f'<a href="{d.SITE}">Silkglass</a>'.encode(),
+            'https://silkglass-stories.parasjaveri.workers.dev/health': b'Stories v1',
             **(overrides or {}),
         }
 
@@ -72,6 +73,10 @@ class Distribution(unittest.TestCase):
         results = self.simulated()
         for key in d.CHANNELS:
             self.assertEqual(results[key], 'PASS', key)
+
+    def test_stale_stories_cannot_pass(self):
+        results = self.simulated({d.SITE + 'stories/': b'old'})
+        self.assertEqual(results['stories'], 'MISMATCH')
 
     def test_github_release_requires_both_matching_downloads(self):
         for url in self.attachments:

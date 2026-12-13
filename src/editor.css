@@ -98,6 +98,7 @@ iframe{display:block;border:none;width:100%;height:100%}
 .draft #clear{color:var(--muted)}
 .draft [hidden],[hidden]{display:none!important}
 .lead{margin-bottom:8px}
+.lead a{color:var(--ink);font-weight:575;text-underline-offset:3px}
 .layouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 24px;min-width:0}
 .layouts legend{padding-bottom:8px}
 .layouts label{position:relative;cursor:pointer;min-width:0}
@@ -134,6 +135,12 @@ dialog p{color:#55585e;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
 #review-links b{font-weight:560}
 #confirm{width:100%;min-height:48px;background:#141518;color:white;justify-content:center;border-radius:40px;margin:20px 0 14px}
 #confirm+p{font-size:13px}
+#send-site{width:100%;min-height:48px;margin-top:20px;justify-content:center;border:1px solid var(--line);border-radius:32px}
+#send-site:not([hidden])+#confirm{margin-top:8px}
+#site-links{padding:0;width:100vw;height:100dvh;border-radius:0;max-height:none;max-width:none;background:#101516;color:white}
+#return{height:54px;padding:0 5vw}
+#site-links iframe{height:calc(100% - 54px)}
+@media(min-width:801px) and (max-width:1200px){.bar #download span{display:none}}
 @media(max-width:800px){.preview-info{padding-inline:10px}.hint{text-align:left;padding-inline:0}.lead{margin-bottom:6px}.draft{margin-bottom:14px}}
 @media(max-width:380px){.layouts label span{font-size:12px}.draft{gap:8px;font-size:12px}}
 #mobile-card{display:none}

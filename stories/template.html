@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101516">
+<title>Stories · Silkglass</title>
+<meta name="description" content="Turn three photos into a scrollable story. Share a seven-day link or keep an editable HTML file.">
+<meta property="og:title" content="A photo story on Silkglass">
+<meta property="og:image" content="https://parasjaveri.github.io/silkglass/stories/0.jpg">
+<meta property="og:description" content="Open the story and scroll through three frames.">
+<meta name="twitter:card" content="summary_large_image">
+<style>/*styles*/</style>
+</head>
+<body class="loading">
+<div id="loading" role="status">Opening story…</div>
+<header>
+  <a id="brand" href="../index.html" aria-label="Silkglass home"><svg viewBox="0 0 54 50" aria-hidden="true"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass <small>Stories</small></a>
+  <nav aria-label="Story tools">
+    <button id="manage" hidden>My links</button>
+    <button id="open">Open</button>
+    <button id="preview">Preview</button>
+    <button id="save" title="Save an editable HTML file">Download</button>
+    <button id="share" class="solid">Share ↗</button>
+  </nav>
+  <button id="exit" class="solid">Edit story</button>
+</header>
+<main aria-label="Photo story"></main>
+<div id="strip" aria-label="Story frames"></div>
+<div id="create">
+  <button id="choose" class="solid">＋ &nbsp;Add 3 photos</button>
+  <button id="edit">Edit text</button>
+</div>
+<div id="steps">
+  <span id="counter"></span>
+  <button id="prev" aria-label="Previous photo">↑</button>
+  <button id="next" aria-label="Next photo">↓</button>
+</div>
+<div id="drop">Drop three photos here</div>
+<div id="notice" role="status"></div>
+<input hidden id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp">
+<input hidden id="project" type="file" accept=".html,text/html">
+<dialog id="details">
+ <form method="dialog">
+  <button class="close" aria-label="Close" value="cancel">×</button>
+  <h2>Edit frame</h2>
+  <label>Story title<input id="title" maxlength="65" placeholder="My story"></label>
+  <label>Frame title<input id="heading" maxlength="48"></label>
+  <label>Caption<textarea rows="3" maxlength="180" id="caption"></textarea></label>
+  <label>Image description<input id="alt" maxlength="180" placeholder="For screen readers"></label>
+  <label class="check"><input type="checkbox" id="contain"> Show the whole photo</label>
+  <div class="row"><button type="button" id="earlier">← Earlier</button><button type="button" id="later">Later →</button>
+   <button type="button" id="replace">Replace photo</button></div>
+  <button class="solid wide" value="done">Done</button>
+ </form>
+</dialog>
+<dialog id="sharing">
+ <button class="close" aria-label="Close">×</button>
+ <h2>Share your story</h2>
+ <div id="consent">
+  <div id="review"></div>
+  <p id="summary"></p>
+  <p>Upload an encrypted copy of these three photos, titles, captions and image descriptions for seven days. Photos may be compressed. Anyone with the full link can open and save a copy.</p>
+  <p>Use My links in this browser to remove it early. Clearing browser data loses that control. Copies people saved stay with them.</p>
+  <button id="publish" class="solid wide">Upload & create link</button>
+  <button class="wide" id="offline">Download HTML instead</button>
+ </div>
+ <div id="complete" hidden>
+  <div id="qr" aria-label="Scan to open story"></div>
+  <p id="expiry"></p>
+  <input readonly aria-label="Story link" id="address">
+  <button class="solid wide" id="copy">Copy link</button>
+  <div class="row"><a id="visit" target="_blank" rel="noopener noreferrer">Open as reader ↗</a><button id="send">Send…</button></div>
+ </div>
+ <p id="feedback" role="status"></p>
+</dialog>
+<dialog id="links"><button class="close" aria-label="Close">×</button><h2>My links</h2>
+ <p>Links created in this browser. Deleting a link stops new visits. Saved copies still work.</p><div id="entries"></div></dialog>
+<script id="payload" type="application/json">null</script>
+<script>/*qr*/</script>
+<script>/*app*/</script>
+</body>
+</html>

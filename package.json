@@ -1,7 +1,7 @@
 {
   "name": "silkglass",
-  "version": "1.5.0",
-  "description": "Make an editable, single-file website with scroll-driven project cards, an optional 3D sound sculpture, three layouts and Fold postcards.",
+  "version": "1.6.0",
+  "description": "Turn three photos into a scrollable story or create an editable website. Save one HTML file, share a seven-day link or build a Fold postcard.",
   "author": {
     "name": "Paras Javeri",
     "url": "https://parasjaveri.com/"
@@ -36,6 +36,15 @@
     "components.html",
     "resonance.html",
     "story.html",
+    "stories/index.html",
+    "stories/samples.js",
+    "stories/0.jpg",
+    "stories/1.jpg",
+    "stories/2.jpg",
+    "src/resonance.html",
+    "src/eclipse.js",
+    "fold/site.js",
+    "src/guide.html",
     "guide.html",
     "studio.html",
     "cli.cjs",
