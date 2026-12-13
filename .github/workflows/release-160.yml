@@ -16,10 +16,10 @@ jobs:
           persist-credentials: false
       - name: Verify release files
         run: |
-          test "$(git rev-parse HEAD)" = 5355652bb6dcc71b6b815453575c7941d01a3d65
+          test "$(git rev-parse HEAD)" = a625aa1e9934565afcdabd7cf5fb6b911ac32f6b
           sha256sum -c <<'SUMS'
-          13594406907a7d92072fd8658436ea25ca3706c37d0b2fd8c8d3570c35622829  releases/silkglass-1.6.0.tgz
-          bb6bb7758256f63ad26ec3c42d482071d16020448bafa13bf73076732ee81082  releases/Silkglass-1.6.0.zip
+          5b5f31b950fe55122f7fe3e1d1998bcc216ae61732fa7f9d897daddb0f27f4eb  releases/silkglass-1.6.0.tgz
+          729819612da1b98626ba9fb92e751c951f5b482b30612b50e3ff955bc5947aa8  releases/Silkglass-1.6.0.zip
           SUMS
       - name: Attach downloads to release
         env:
