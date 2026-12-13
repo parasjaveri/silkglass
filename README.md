@@ -58,7 +58,11 @@ Open `demo/eclipse.html`. Keep the script and its MIT notice when you move it in
 | [Glide](https://parasjaveri.github.io/silkglass/components.html#glide) | `glide` | Match the sample anchors to section IDs. For separate routes, remove `trackHash` and mark the active link with `aria-current="page"`. |
 | [Ink](https://parasjaveri.github.io/silkglass/components.html#ink) | `ink` | Wrap short text in an inline block. Use `--ink-color` for the stroke and `replay()` to draw it again. |
 
-All three support reduced motion. Call `destroy()` on unmount. The [optional coding-agent skill](skills/silkglass/SKILL.md) covers integration in existing apps. Copy its `silkglass` folder into your project's `.agents/skills/` to use `$silkglass` in Codex.
+All three support reduced motion. Call `destroy()` on unmount.
+
+## Codex skill
+
+Copy the entire [skills/silkglass](skills/silkglass/) folder into your project's `.agents/skills/` directory. Type `$silkglass` in Codex to build a website, create a photo story or add a component to an existing app. The skill includes the Silkglass icon and version.
 
 ## Eclipse
 
@@ -144,9 +148,9 @@ Use `layout` to choose `signature` (default), `journal` or `gallery`. A work ite
 
 ## Work offline
 
-Download and extract the [Silkglass 1.6.0 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.6.0.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
+Download and extract the [Silkglass 1.6.1 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.6.1.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
 
-For a pinned installation, download the [1.6.0 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.6.0.tgz) and run `npm install ./silkglass-1.6.0.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
+For a pinned installation, download the [1.6.1 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.6.1.tgz) and run `npm install ./silkglass-1.6.1.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
 
 ## Existing components
 

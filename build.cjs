@@ -5,6 +5,13 @@ const read=name=>fs.readFileSync(join(__dirname,name),'utf8').trim();
 const write=(name,body)=>fs.writeFileSync(join(__dirname,name),body.trimEnd()+'\n');
 const font=fs.readFileSync(join(__dirname,'assets/inter.woff2')).toString('base64');
 const version=JSON.parse(read('package.json')).version;
+const skill='skills/silkglass/';
+write(skill+'agents/openai.yaml',read(skill+'agents/openai.yaml').replaceAll('\r\n','\n')
+  .replace(/^  display_name: .*$/m,'  display_name: "Silkglass v'+version+'"'));
+write(skill+'SKILL.md',read(skill+'SKILL.md')
+  .replace(/releases\/silkglass-[\d.]+\.tgz/g,'releases/silkglass-'+version+'.tgz'));
+fs.mkdirSync(join(__dirname,skill,'assets'),{recursive:true});
+fs.copyFileSync(join(__dirname,'assets/mark.svg'),join(__dirname,skill,'assets/mark.svg'));
 const eclipse=read('src/eclipse.js').replace('/*eclipse-styles*/',()=>JSON.stringify(read('src/eclipse.css')));
 write('eclipse.js',eclipse);
 function showcase(home){
@@ -76,6 +83,7 @@ for(const path of ['assets/theme.js','site.js','gallery.html','portfolio.html','
 }
 require('./fold/build.cjs');
 const editor=read('src/editor.html')
+  .replace('{{version}}',version)
   .replace('<script>/* template */',()=>'<script>'+eclipse+'</script>\n<script>/* template */')
   .replace('/* studio */',()=>theme.css.split('\n')[0]+'\n'+read('src/editor.css'))
   .replace('/* template */',()=>read('assets/theme.js'))

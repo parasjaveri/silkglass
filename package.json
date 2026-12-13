@@ -1,6 +1,6 @@
 {
   "name": "silkglass",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Turn three photos into a scrollable story or create an editable website. Save one HTML file, share a seven-day link or build a Fold postcard.",
   "author": {
     "name": "Paras Javeri",
@@ -52,6 +52,8 @@
     "glide.js",
     "ink.js",
     "skills/silkglass/SKILL.md",
+    "skills/silkglass/agents/openai.yaml",
+    "skills/silkglass/assets/mark.svg",
     "fold/index.html",
     "fold/media/Book-portfolio.png",
     "eclipse.js",

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Silkglass v1.6.1"
+  short_description: "Build websites and photo stories."
+  icon_small: "./assets/mark.svg"
+  icon_large: "./assets/mark.svg"

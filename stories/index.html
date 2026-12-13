@@ -2505,6 +2505,7 @@ const origin='https://parasjaveri.github.io';
 const home=origin+'/silkglass/stories/';
 const service='https://silkglass-stories.parasjaveri.workers.dev/v1';
 const base='silkglass-stories-1';
+const draftKey=['#preview','#edit-example'].includes(location.hash)?base+'-example':base;
 const sample={title:'A day in the Alps',frames:[
   ['First light','We reached the lake before the first boat left.','A lone boat below snowy peaks in the morning light.'],
   ['Into the pines','By noon, we had lost the path twice.','A forest path overlooking the water.'],
@@ -2534,7 +2535,7 @@ function parse(data){
 }
 function remember(){
   if(shared)return;
-  try{sessionStorage.setItem(base,JSON.stringify(data))}
+  try{sessionStorage.setItem(draftKey,JSON.stringify(data))}
   catch{say('Draft storage is full. Download a copy before closing.')}
 }
 function fit(){
@@ -2617,10 +2618,14 @@ function mode(read){
   draw();
 }
 $('preview').onclick=()=>{index=0;mode(true)};
-$('exit').onclick=()=>mode(false);
+function editStory(){
+  if(location.hash==='#preview')history.replaceState(null,'','#edit-example');
+  mode(false);
+}
+$('exit').onclick=editStory;
 addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||!frames.length)return;
-  if(e.key==='Escape'&&!shared&&!site)mode(false);
+  if(e.key==='Escape'&&!shared&&!site)editStory();
   if(['ArrowDown','ArrowRight','ArrowLeft','ArrowUp'].includes(e.key)){
     e.preventDefault();jump(index+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1));
   }
@@ -2917,9 +2922,9 @@ async function start(){
       if(data.site)return await showSite(data.site);
     }
     else if(saved)data=parse(JSON.parse($('payload').textContent));
-    else {
+    else if(location.hash!=='#preview'){
       try{
-        const draft=JSON.parse(sessionStorage.getItem(base));
+        const draft=JSON.parse(sessionStorage.getItem(draftKey));
         if(draft?.frames?.length===3)data=draft;
       }catch{}
     }

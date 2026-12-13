@@ -78,6 +78,11 @@ class Distribution(unittest.TestCase):
         results = self.simulated({d.SITE + 'stories/': b'old'})
         self.assertEqual(results['stories'], 'MISMATCH')
 
+    def test_stale_skill_metadata_cannot_pass(self):
+        for path in ('agents/openai.yaml', 'assets/mark.svg'):
+            results = self.simulated({d.SITE + 'skills/silkglass/' + path: b'old'})
+            self.assertEqual(results['skill'], 'MISMATCH')
+
     def test_github_release_requires_both_matching_downloads(self):
         for url in self.attachments:
             self.assertEqual(self.simulated({url: b'stale'})['release'], 'MISMATCH')

@@ -259,9 +259,16 @@ def audit(expected=None, fetch=get):
         return f'{count} files match the package plus opening instructions'
 
     def skills():
-        require(source[skill] == read(skill) == unpack(read(tgz), 'tar', 'package/')[skill]
-                == unpack(read(kit), 'zip')[skill] == fetch(SITE + skill), 'Skill copies differ')
-        return 'Checkout, tag, public skill, direct package and offline kit agree'
+        package = unpack(read(tgz), 'tar', 'package/')
+        offline_files = unpack(read(kit), 'zip')
+        ui = 'skills/silkglass/agents/openai.yaml'
+        icon = 'skills/silkglass/assets/mark.svg'
+        for path in (skill, ui, icon):
+            require(source.get(path) == read(path) == package.get(path)
+                    == offline_files.get(path) == fetch(SITE + path), 'Skill copies differ at ' + path)
+        require(f'  display_name: "Silkglass {tag}"' in read(ui).decode().splitlines(),
+                'Codex skill version differs')
+        return f'Codex skill {tag}, description and icon agree across all copies'
 
     def fold_files():
         if not fold_source:

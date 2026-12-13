@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Silkglass · Make a personal website</title>
+<title>Silkglass v{{version}} · Editor</title>
 <meta name="description" content="Make a personal website for your work and writing. Edit it in your browser and download one HTML file. Free and open source.">
 <meta property="og:title" content="Silkglass · Make a personal website">
 <meta property="og:description" content="Put your work and writing on one page. Download the whole site as one HTML file.">
@@ -29,6 +29,7 @@ addEventListener('hashchange',openComponent);
   <a class="logo" aria-label="Silkglass home" href="index.html"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
   <nav aria-label="Silkglass">
     <a aria-current="page" href="#start">Site editor</a>
+    <a href="stories/index.html">Stories</a>
     <a href="resonance.html">Resonance</a>
     <a href="components.html">Components</a>
     <a href="guide.html">Guide</a>
@@ -43,7 +44,10 @@ addEventListener('hashchange',openComponent);
   <aside id="start">
     <div class="welcome">
       <h1>Make your site.</h1>
-      <p class="lead">Start with your name or <a href="stories/index.html">make a photo story ↗</a> with three photos.</p>
+      <a class="story-sample" href="stories/index.html#preview" target="_blank" rel="noopener">
+        <img src="stories/0.jpg" alt="">
+        <span>First light<small>View photo story ↗</small></span>
+      </a>
     </div>
     <div class="draft"><span id="local-state">Edits stay in this tab</span><button id="reopen" type="button">Open file</button><button id="clear" type="button" hidden>Reset</button></div>
     <input type="file" id="saved" accept=".html,.htm,.png,text/html,image/png" hidden>
