@@ -11,11 +11,17 @@
     find('#size').textContent=size(bytes(createSite(visibleModel(read()))));
   }});
   let cardOptions={};
-  for(let j=-24;j<=24;j++){
-    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
-    line.setAttribute('d','M-10 '+(53+j*1.1)+' C84 '+(100-j)+' 91 '+(73+j*.9)+' 181 80 S305 '+(100+j*.8)+' 360 '+(41-j));
-    find('#mobile-card svg').append(line);
+  // Scale the actual site to fit the compact preview. A tap opens the same
+  // frame at phone width with working links and the visitor's theme switch.
+  const mobile=matchMedia('(max-width:800px)');
+  const frame=find('.frame');
+  function fitPreview(){
+    const compact=mobile.matches&&!body.classList.contains('mobile-preview');
+    preview.inert=compact;
+    if(compact)frame.style.setProperty('--scale',frame.clientWidth/1120);
   }
+  new ResizeObserver(fitPreview).observe(frame);
+  fitPreview();
   const status=find('[role=status]'),review=find('#review');
   const sampleArt=new Map();
   // Two original example book covers. Only the demonstration uses them.
@@ -58,7 +64,7 @@
     sampleArt.set(index,image);
     return image;
   }
-  const storageKey='silkglass-draft-1:'+location.pathname.replace(/studio\.html$/,'');
+  const storageKey='silkglass-draft-1:'+location.pathname.replace(/(?:studio|index)\.html$/,'');
   const legacyKey=storageKey+'index.html';
   const val=el=>el.value.trim();
   const bytes=s=>new Blob([s]).size;
@@ -274,11 +280,8 @@
     find('.hint').textContent=sample?'Type your name to replace the example.':'Your site fits in one HTML file.';
     const doc=createSite(model);
     find('#size').textContent=size(bytes(doc));
-    find('#mini').textContent=model.name;
-    find('#mobile-card').dataset.layout=model.layout;
-    find('#mobile-card').dataset.tone=model.colour;
-    find('#mobile-card').classList.toggle('serif',model.type==='serif');
-    find('#mobile-card').classList.toggle('no-art',model.motion==='plain');
+    find('.example-link').href=model.layout==='signature'?'portfolio.html':model.layout+'.html';
+    find('.example-link').hidden=!sample;
     const jump=['work','writing','about'].includes(section)?section:'top';
     const bridge='function go(id,behavior){const el=document.getElementById(id);if(el)scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-92),behavior})}document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash){e.preventDefault();go(a.hash.slice(1),"auto")}if(e.target.closest("#motion"))parent.postMessage({paused:document.querySelector("#motion").getAttribute("aria-pressed")==="true"},"*")});go("'+jump+'","instant");'+(paused?'document.getElementById("motion")?.click();':'');
     preview.srcdoc=doc.replace('</head>','<style>*{animation:none!important}</style></head>')
@@ -311,6 +314,7 @@
     body.classList.toggle('mobile-preview',on);
     find('#switch').textContent=on?'Edit site':'Preview';
     find('aside').inert=on;
+    fitPreview();
     if(on)render();
   };
   find('#switch').onclick=()=>switchView(!body.classList.contains('mobile-preview'));
@@ -322,7 +326,7 @@
     find('header').inert=on;
   };
   find('#expand').onclick=()=>zoom(!body.classList.contains('large'));
-  matchMedia('(max-width:800px)').addEventListener('change',()=>{
+  mobile.addEventListener('change',()=>{
     zoom(false);switchView(false);
   });
   document.addEventListener('keydown',e=>{

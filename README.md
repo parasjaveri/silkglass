@@ -1,13 +1,32 @@
 # Silkglass
 
-Drag the sun into night. Slide a glass highlight across your navigation. Draw a signature under your name. Each component works on its own, with no runtime dependencies.
+Make a personal website in your browser. Type your name to replace Noa Ellis in the live preview. Add your work, choose a layout and download one HTML file. Open it in Silkglass to edit it again.
 
-[**Try the components**](https://parasjaveri.github.io/silkglass/) · [**Guide & downloads**](https://parasjaveri.github.io/silkglass/guide.html) · [**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**npm**](https://www.npmjs.com/package/silkglass)
+[**Make your site**](https://parasjaveri.github.io/silkglass/) · [**See a finished site**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Components**](https://parasjaveri.github.io/silkglass/components.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**Guide & downloads**](https://parasjaveri.github.io/silkglass/guide.html)
+
+[![Noa Ellis’s finished homepage with a signature underline and an animated silk background](https://parasjaveri.github.io/silkglass/assets/portfolio.jpg)](https://parasjaveri.github.io/silkglass/)
+
+## Make a site
+
+1. Enter your name to replace the example. Choose **Signature** for a personal introduction, **Journal** to put writing first or **Gallery** for a grid of projects.
+2. Add work, writing or a contact address. Move entries up and down to choose what visitors see first. Use **Undo** after removing an entry or image.
+3. Check the phone preview. Choose **Download HTML** to review the file size, public links and any missing image descriptions. Open the downloaded file in a browser and test each link yourself.
+4. Keep the file for future edits. To make it public, upload just the exported `index.html` to a static host. The **How to publish** guide covers [Netlify Drop](https://docs.netlify.com/deploy/create-deploys/) and [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+The font, styles, optional animation and licence notices travel inside the file. Navigation and text work without JavaScript. External links still need the internet. The translucent navigation uses CSS backdrop blur where supported. Motion can be paused, honours reduced motion and stops offscreen.
+
+When browser storage is available, the editor saves your draft in the current tab so you can refresh. Large drafts can exceed the space available. Watch the save status and download before closing. **Open file** restores the settings and images from an exported Silkglass site, including sites made with 1.2. Manual HTML changes are outside the saved settings. Include only content you want to make public.
+
+The editor accepts JPEG, PNG and WebP project images up to 25 MB each. It makes a JPEG copy on your device, up to 1,920 pixels on the long edge, with a white background for transparency. Keep your originals. The editor supports finished files up to 25 MB and 500 entries in total.
+
+## Components
+
+Drag the sun into night. Slide a glass highlight across your navigation. Draw a signature under your name. Each component works on its own, with no runtime dependencies.
 
 Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. The direct install includes the CLI and all three components, with the same fixes as the live demos.
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.1.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.2.tgz
 npx silkglass add eclipse --dir demo
 ```
 
@@ -15,9 +34,9 @@ Open `demo/eclipse.html`. Keep the script and its MIT notice when you move it in
 
 | Component | Install name | What to connect |
 | --- | --- | --- |
-| [Eclipse](https://parasjaveri.github.io/silkglass/#eclipse) | `eclipse` | Set your theme colours using `[data-scheme="dark"]`. |
-| [Glide](https://parasjaveri.github.io/silkglass/#glide) | `glide` | Match the sample anchors to section IDs. For separate routes, remove `trackHash` and mark the active link with `aria-current="page"`. |
-| [Ink](https://parasjaveri.github.io/silkglass/#ink) | `ink` | Wrap short text in an inline block. Use `--ink-color` for the stroke and `replay()` to draw it again. |
+| [Eclipse](https://parasjaveri.github.io/silkglass/components.html#eclipse) | `eclipse` | Set your theme colours using `[data-scheme="dark"]`. |
+| [Glide](https://parasjaveri.github.io/silkglass/components.html#glide) | `glide` | Match the sample anchors to section IDs. For separate routes, remove `trackHash` and mark the active link with `aria-current="page"`. |
+| [Ink](https://parasjaveri.github.io/silkglass/components.html#ink) | `ink` | Wrap short text in an inline block. Use `--ink-color` for the stroke and `replay()` to draw it again. |
 
 All three support reduced motion. Call `destroy()` on unmount. The [optional coding-agent skill](skills/silkglass/SKILL.md) covers integration in existing apps. Copy its `silkglass` folder into your project's `.agents/skills/` to use `$silkglass` in Codex.
 
@@ -72,23 +91,10 @@ Try it offline. Unzip the kit, open `Fold.html` and drop in `Book-portfolio.png`
 
 I built [my homepage](https://parasjaveri.com/) around a short introduction, a few links and plenty of space for the words. Silkglass gives you that starting point without my personal content. Your page can include work, writing, an introduction and a contact address. Leave out anything you don’t need.
 
-## Make a site
-
-1. Choose **Signature** for a personal introduction, **Journal** to put writing first or **Gallery** for a grid of projects. Enter your name to replace the example.
-2. Add work, writing or a contact address. Move entries up and down to choose what visitors see first. Use **Undo** after removing an entry or image.
-3. Check the phone preview. Choose **Download HTML** to review the file size, public links and any missing image descriptions. Open the downloaded file in a browser and test each link yourself.
-4. Keep the file for future edits. To make it public, upload just the exported `index.html` to a static host. The **How to publish** guide covers [Netlify Drop](https://docs.netlify.com/deploy/create-deploys/) and [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
-
-The font, styles, optional animation and licence notices travel inside the file. Navigation and text work without JavaScript. External links still need the internet. The translucent navigation uses CSS backdrop blur where supported. Motion can be paused, honours reduced motion and stops offscreen.
-
-When browser storage is available, the editor saves your draft in the current tab so you can refresh. Large drafts can exceed the space available. Watch the save status and download before closing. **Open file** restores the settings and images from an exported Silkglass site, including sites made with 1.2. Manual HTML changes are outside the saved settings. Include only content you want to make public.
-
-The editor accepts JPEG, PNG and WebP project images up to 25 MB each. It makes a JPEG copy on your device, up to 1,920 pixels on the long edge, with a white background for transparency. Keep your originals. The editor supports finished files up to 25 MB and 500 entries in total.
-
 ## Use with Node
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.1.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.2.tgz
 ```
 
 Save the following as `make.cjs` in a new folder, then run `node make.cjs`. The example refuses to overwrite an existing file.
@@ -118,7 +124,7 @@ Use `layout` to choose `signature` (default), `journal` or `gallery`. A work ite
 
 ## Work offline
 
-Download the [source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/heads/main.zip) and unzip it. Open `index.html` to try the components or `studio.html` for the editor. Choose **Open file** and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html). The npm package also includes the editor at `node_modules/silkglass/studio.html`. For development, run `npm ci --ignore-scripts --prefix fold`, `npm run build`, `npm test` and `npm test --prefix fold`. The examples are generated from [example.json](example.json).
+Download the [source ZIP](https://github.com/parasjaveri/silkglass/archive/refs/heads/main.zip) and unzip it. Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html). The direct package also includes the editor at `node_modules/silkglass/studio.html`. For development, run `npm ci --ignore-scripts --prefix fold`, `npm run build`, `npm test` and `npm test --prefix fold`. The examples are generated from [example.json](example.json).
 
 ## Existing components
 

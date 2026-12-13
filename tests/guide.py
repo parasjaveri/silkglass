@@ -16,7 +16,7 @@ with sync_playwright() as pw:
                                     reduced_motion='reduce', offline=not live)
             page.set_default_timeout(12000)
             page.on('pageerror', lambda exc: errors.append(str(exc)[:140]))
-            page.goto(base + 'index.html', timeout=40000)
+            page.goto(base + 'components.html', timeout=40000)
             guide = page.locator('.guide-link')
             expect(guide).to_be_visible()
             rect = guide.bounding_box()
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
             expect(page.locator('#status')).to_contain_text('Commands selected')
             assert page.evaluate('getSelection().toString()').split() == page.evaluate('window.testCopy').split()
             target = {1440: 'eclipse', 320: 'ink', 390: 'glide'}[width]
-            page.locator('a[href="index.html#'+target+'"]').click()
+            page.locator('a[href="components.html#'+target+'"]').click()
             expect(page.locator('header nav [aria-current=page]')).to_have_text(target.capitalize())
             page.close()
         assert not errors, errors

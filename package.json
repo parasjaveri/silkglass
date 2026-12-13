@@ -1,7 +1,7 @@
 {
   "name": "silkglass",
-  "version": "1.4.1",
-  "description": "Interactive web components for HTML, React and Next.js. Try the Eclipse theme switch, Glide navigation, Ink signatures and an offline portfolio editor.",
+  "version": "1.4.2",
+  "description": "Make a personal website in your browser and download one editable HTML file. Includes three layouts, Fold postcards and components for HTML, React and Next.js.",
   "author": {
     "name": "Paras Javeri",
     "url": "https://parasjaveri.com/"
@@ -33,6 +33,7 @@
   "sideEffects": true,
   "files": [
     "index.html",
+    "components.html",
     "guide.html",
     "studio.html",
     "cli.cjs",

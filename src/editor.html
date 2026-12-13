@@ -12,13 +12,26 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Personal website with typography, work, writing and a soft animated background">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://parasjaveri.github.io/silkglass/studio.html">
+<link rel="canonical" href="https://parasjaveri.github.io/silkglass/">
+<script>
+// Existing links to the component demos still open the requested component.
+function openComponent(){
+  if(['#eclipse','#glide','#ink'].includes(location.hash))location.replace('components.html'+location.hash);
+}
+openComponent();
+addEventListener('hashchange',openComponent);
+</script>
 <link rel="icon" href="assets/mark.svg">
 <style>/* studio */</style>
 </head>
 <body>
 <header class="bar">
-  <a class="logo" aria-label="Silkglass components" href="index.html"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
+  <a class="logo" aria-label="Silkglass home" href="index.html"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
+  <nav aria-label="Silkglass">
+    <a aria-current="page" href="#start">Site editor</a>
+    <a href="components.html">Components</a>
+    <a href="guide.html">Guide</a>
+  </nav>
   <a class="repo" href="https://github.com/parasjaveri/silkglass" target="_blank" rel="noopener">GitHub ↗</a>
   <button type="button" id="studio-theme" hidden></button>
   <button class="try-fold" id="fold-site" type="submit" form="editor"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M0 8 11 1v23L0 31zm12.6 0 11-7v23l-11 7zm12.6 0 11-7v23l-10.8 7z"/></svg>Fold<span> into a card</span></button>
@@ -27,19 +40,20 @@
 </header>
 <main>
   <aside id="start">
-    <h1>Make your homepage.</h1>
-    <p class="lead">Add your work and writing. Save a website or fold it into a postcard.</p>
+    <div class="welcome">
+      <h1>Make your site.</h1>
+      <p class="lead">Start with your name. Add your work and download your site as one HTML file.</p>
+    </div>
     <div class="draft"><span id="local-state">Edits stay in this tab</span><button id="reopen" type="button">Open file</button><button id="clear" type="button" hidden>Reset</button></div>
-    <button id="mobile-card" type="button" aria-label="Preview your website"><svg viewBox="0 0 350 100" preserveAspectRatio="none" aria-hidden="true"></svg><span id="mini"></span><small>Preview ↗</small></button>
     <input type="file" id="saved" accept=".html,.htm,.png,text/html,image/png" hidden>
     <noscript><p>The editor needs JavaScript. <a href="portfolio.html">View the finished example</a> or download it to edit the HTML directly.</p></noscript>
     <form id="editor" autocomplete="off">
+      <label>Your name<input required name="name" maxlength="80" placeholder="Noa Ellis" dir="auto" autocomplete="off"></label>
       <fieldset class="layouts"><legend>Layout</legend>
         <label><input type="radio" name="layout" value="signature" checked><span><svg viewBox="0 0 100 48" aria-hidden="true"><path d="M41 6h18M37 29h26M46 35h8"/><path stroke-width="5" d="M24 20h52"/><path stroke-width="1" d="M1 29Q26 54 54 42T99 32 M1 33Q26 51 54 44T99 27"/></svg>Signature</span></label>
         <label><input type="radio" name="layout" value="journal"><span><svg viewBox="0 0 100 48" aria-hidden="true"><path d="M10 17h52M10 27h80M10 37h80M10 43h63"/><path stroke-width="5" d="M10 9h34"/></svg>Journal</span></label>
         <label><input type="radio" name="layout" value="gallery"><span><svg viewBox="0 0 100 48" aria-hidden="true"><path stroke-width="5" d="M9 8h33"/><path d="M64 9h26M9 44h19M52 44h19"/><path fill="currentColor" stroke="none" d="M9 16h39v23H9zM52 16h39v23H52z"/></svg>Gallery</span></label>
       </fieldset>
-      <label>Your name<input required name="name" maxlength="80" placeholder="Noa Ellis" dir="auto" autocomplete="off"></label>
       <label>What do you do?<textarea name="bio" rows="3" maxlength="320" placeholder="I design tools for readers and write about the small details that shape them."></textarea></label>
       <label>Contact email <span>Optional</span><input name="email" type="email" maxlength="160" placeholder="hello@example.com"></label>
       <details id="work"><summary>Work</summary><div class="items"></div><button type="button" class="add">+ Add project</button></details>
@@ -80,8 +94,8 @@
       <button id="phone" aria-label="Phone preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button></div>
       <button id="expand">Full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V4h6m12 6V4h-6M3 14v6h6m12-6v6h-6"/></svg></button>
     </div>
-    <div class="frame"><iframe title="Personal website" sandbox="allow-scripts" src="about:blank"></iframe></div>
-    <div class="preview-info"><p class="hint">Start typing to replace the example.</p><a class="eclipse-demo" href="eclipse.html" target="_blank" rel="noopener">Eclipse demo ↗</a><span id="size"></span></div>
+    <div class="frame"><iframe title="Personal website" sandbox="allow-scripts" src="about:blank"></iframe><button id="mobile-card" type="button" aria-label="Open full website preview"></button></div>
+    <div class="preview-info"><p class="hint">Type your name to replace the example.</p><a class="example-link" href="portfolio.html" target="_blank" rel="noopener">View example ↗</a><span id="size"></span></div>
   </section>
 </main>
 <p role="status" aria-live="polite"></p>

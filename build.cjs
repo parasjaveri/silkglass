@@ -17,7 +17,7 @@ function showcase(home){
     .replace(/<!--content-->[\s\S]*?<!--end-content-->/,()=>read('src/home.html'))
     .replace('Eclipse · Silkglass','Silkglass · Interactive web components')
     .replace(/<meta name="description"[^>]*>/,'<meta name="description" content="Drag a solar eclipse, try magnetic navigation, or draw a signature. Customise open-source components and copy them into HTML, React or Next.js.">');
-  const url='https://parasjaveri.github.io/silkglass/'+(home?'':'eclipse.html');
+  const url='https://parasjaveri.github.io/silkglass/'+(home?'components.html':'eclipse.html');
   return page.replace('/*font*/',()=>read('src/site.css').split('\n')[0].replace('assets/inter.woff2','data:font/woff2;base64,'+font))
     .replace('<style>',()=>'<link rel="canonical" href="'+url+'">\n<meta property="og:image" content="https://parasjaveri.github.io/silkglass/assets/eclipse.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<style>')
     .replace('</style>',()=>read('src/home.css')+'\n'+read('src/custom.css')+'\n</style>')
@@ -27,7 +27,7 @@ function showcase(home){
     .replace(/<\/body>\s*<\/html>$/,()=>'<!--\n'+read('assets/OFL.txt')+'\n-->\n</body>\n</html>');
 }
 write('eclipse.html',showcase(false));
-write('index.html',showcase(true));
+write('components.html',showcase(true));
 write('guide.html',read('src/guide.html').replaceAll('{{version}}',version));
 const theme={
   eclipse,
@@ -61,4 +61,6 @@ const editor=read('src/editor.html')
   .replace('/* fold-codec */',()=>read('fold/fold.js'))
   .replace('/* fold-studio */',()=>JSON.stringify(read('fold/index.html').replace('<body>','<body class="embedded">').replace(' autofocus>','>')).replace(/</g,'\\u003c'))
   .replace('/* studio actions */',()=>read('src/editor.js'));
+// Keep the original studio URL usable offline, with the same editor and draft.
 write('studio.html',editor);
+write('index.html',editor);

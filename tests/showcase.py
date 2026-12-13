@@ -15,7 +15,7 @@ def run(pw,engine,out):
   return p
  def address(path):
   return 'https://parasjaveri.github.io/silkglass/'+path if live else (base/path).as_uri()
- p=visit(address('index.html'))
+ p=visit(address('components.html'))
  s=p.locator('#eclipse')
  expect(s).to_be_visible()
  def pull(direction):
