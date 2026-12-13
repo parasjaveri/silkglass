@@ -4,6 +4,7 @@ const {join}=require('node:path');
 const read=name=>fs.readFileSync(join(__dirname,name),'utf8').trim();
 const write=(name,body)=>fs.writeFileSync(join(__dirname,name),body.trimEnd()+'\n');
 const font=fs.readFileSync(join(__dirname,'assets/inter.woff2')).toString('base64');
+const version=JSON.parse(read('package.json')).version;
 const eclipse=read('src/eclipse.js').replace('/*eclipse-styles*/',()=>JSON.stringify(read('src/eclipse.css')));
 write('eclipse.js',eclipse);
 function showcase(home){
@@ -22,7 +23,7 @@ function showcase(home){
     .replace('</style>',()=>read('src/home.css')+'\n'+read('src/custom.css')+'\n</style>')
     .replace('<!--custom-->',()=>read('src/custom.html'))
     .replace('<!--sources-->',()=>sources+'\n<script type="text/plain" id="license">'+read('LICENSE')+'</script>\n<script>'+read('src/examples.js')+'</script>')
-    .replace('/*showcase*/',()=>read('src/showcase.js'))
+    .replace('/*showcase*/',()=>read('src/showcase.js').replace('/*version*/',()=>JSON.stringify(version)))
     .replace(/<\/body>\s*<\/html>$/,()=>'<!--\n'+read('assets/OFL.txt')+'\n-->\n</body>\n</html>');
 }
 write('eclipse.html',showcase(false));

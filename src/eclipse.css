@@ -17,6 +17,7 @@
 .sg-eclipse:hover .sg-lens{filter:brightness(1.06)}
 .sg-eclipse{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
 .sg-eclipse[data-dragging]{cursor:grabbing}
+.sg-eclipse[hidden]{display:none}
 .sg-eclipse .sg-lens::after,.sg-eclipse .sg-lens::before,.sg-eclipse::before{opacity:var(--sg-glass,1)}
 .sg-eclipse .sg-lens{background-color:rgb(255 245 230 / calc((1 - var(--sg-glass,1)) * .9))}
 .sg-eclipse[aria-checked=true] .sg-lens{background-color:rgb(32 29 28 / calc(1 - var(--sg-glass,1)))}

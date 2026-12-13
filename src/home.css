@@ -7,7 +7,7 @@ header .links{gap:clamp(16px,2vw,38px)}
 header .links svg{display:block;width:23px}
 .bar,.step button{border-radius:999px;background:#fff2;box-shadow:inset 0 0 0 1px #ffffff95,0 1px 3px #37201320;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .bar{padding:5px;--glide-fill:linear-gradient(170deg,#fffc,#fff6)}
-header .bar{position:absolute!important;left:50%;transform:translateX(-50%)}
+header .bar{position:absolute;left:50%;transform:translateX(-50%)}
 .bar :is(a,button){text-decoration:none;padding:10px 24px;line-height:1.4}
 [data-night] .bar,[data-night] .step button{background:#1d191780;--glide-fill:linear-gradient(150deg,#ffffff40,#fff1);box-shadow:inset 0 0 0 1px #fff4}
 .exhibit{display:grid;grid-template-columns:43% 57%;width:86%;max-width:1720px;align-items:center;margin:130px auto}

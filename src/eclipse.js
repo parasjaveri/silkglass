@@ -51,6 +51,10 @@
     g.restore();
   }
   function mount(el,{dark=false,width,duration=1180,glass=1,onChange=()=>{},onFrame=()=>{}}={}){
+    const originalNodes=[...el.childNodes];
+    const hadClass=el.classList.contains('sg-eclipse');
+    const attrs=['type','role','aria-label','aria-checked','title','hidden','data-dragging'].map(k=>[k,el.getAttribute(k)]);
+    const styles=['--sg-w','--sg-glass','--night'].map(k=>[k,el.style.getPropertyValue(k),el.style.getPropertyPriority(k)]);
     if(!document.getElementById('sg-eclipse-style')){
       const sheet=document.createElement('style');sheet.id='sg-eclipse-style';sheet.textContent=style;document.head.append(sheet);
     }
@@ -74,6 +78,8 @@
       paint(g,k);onFrame(k);
     }
     function set(value,animate=true){
+      if(events.signal.aborted)return;
+      if(drag?.active){swallow=true;drag=null;el.removeAttribute('data-dragging')}
       dark=!!value;
       cancelAnimationFrame(frame);
       el.setAttribute('aria-checked',String(dark));el.title=dark?'Switch to light mode':'Switch to dark mode';
@@ -130,9 +136,14 @@
     });
     set(dark,false);el.hidden=false;
     function destroy(){
-      cancelAnimationFrame(frame);events.abort();el.removeAttribute('data-dragging');
-      el.replaceChildren();el.hidden=true;el.classList.remove('sg-eclipse');
-      for(const name of ['--sg-w','--sg-glass','--night'])el.style.removeProperty(name);
+      if(events.signal.aborted)return;
+      cancelAnimationFrame(frame);events.abort();
+      if(drag&&el.hasPointerCapture(drag.id))el.releasePointerCapture(drag.id);
+      el.replaceChildren(...originalNodes);el.classList.toggle('sg-eclipse',hadClass);
+      for(const [name,value] of attrs){
+        if(value===null)el.removeAttribute(name);else el.setAttribute(name,value);
+      }
+      for(const [name,value,priority] of styles)el.style.setProperty(name,value,priority);
     }
     return {set,destroy,get dark(){return dark}};
   }

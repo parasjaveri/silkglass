@@ -117,8 +117,9 @@
   }
   function fromHTML(html,options={}){
     const saved=html.match(/<meta name="silkglass-card" content="([^"]+)">/);
-    const {url,ink,coverIndex}=saved?JSON.parse(decodeURIComponent(saved[1])):{};
-    return clean({url,ink,coverIndex,...options,site:readSite(html),quick:false});
+    const {url,ink,coverIndex,quick,websiteRow}=saved?JSON.parse(decodeURIComponent(saved[1])):{};
+    // Older HTML has no provenance for a "My website" row. Never infer ownership.
+    return clean({url,ink,coverIndex,quick:quick===true,websiteRow:websiteRow===true,...options,site:readSite(html)});
   }
   const linkPrefix='https://parasjaveri.github.io/silkglass/fold/#card=';
   const maxToken=2000-linkPrefix.length;

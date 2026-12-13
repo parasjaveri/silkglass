@@ -20,10 +20,10 @@ Fold processes files on your device. The quick editor accepts JPEG, PNG and WebP
 
 ## Developer API
 
-Use Node 20+ and install the alpha in your project. The Node codec has no runtime dependencies.
+Use Node 20+ and install the alpha in your project. The Node codec has no runtime dependencies. To try the packaged viewer offline, open its `index.html` and choose `media/Book-portfolio.png` through **Open file**.
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-fold-0.1.0-alpha.3.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-fold-0.1.0-alpha.4.tgz
 ```
 
 Save a plain PNG as `cover.png` in your project and run the following in a CommonJS file.
@@ -46,9 +46,9 @@ Use `npm ci --ignore-scripts`, `npm run build` and `npm test` in the source fold
 
 ## Format
 
-The 0.1.0-alpha.3 source uses the Silkglass 1.4 renderer. Older PNGs reopen with the current renderer, so their HTML can differ. The optional site setting `scheme` selects light or dark mode. Older readers may ignore it. Optional `quick` and `websiteRow` flags distinguish projects from generated website links. Optional `coverIndex` selects an existing project image for the browser postcard. The first alpha lacked these fields. Check older files for duplicate links before sending. Complex portfolios keep their project data and remain editable through the Silkglass editor.
+Fold uses the bundled Silkglass renderer. Older PNGs reopen with the current renderer, so their HTML can differ. Optional settings preserve the theme, cover photo and the distinction between a project and a generated website link. Check older cards for duplicate links before sending. Complex portfolios remain editable in the Silkglass editor.
 
-Animated HTML keeps the original site markup and a `silkglass-card` meta tag with the QR address, paper colour and cover index. Its temporary cover uses the same two hinges as Fold. Direct links to sections and browsers without JavaScript skip the cover. Some mail apps block HTML attachments, so check the file on the receiving device.
+Animated HTML keeps the site markup, QR address, paper colour and cover index. Starting in alpha.4, animated cards made in the standalone Fold editor also remember which project and website fields you entered. Reopen them with **Open file → Edit card**. Use the [site editor](https://parasjaveri.github.io/silkglass/studio.html) for older animated cards and imported portfolios. Direct links to sections and browsers without JavaScript skip the cover. Some mail apps block HTML attachments, so check the file on the receiving device.
 
 One standard PNG iTXt chunk immediately precedes IEND. Keyword `Silkglass Fold`, no compression, empty language and translated keyword, UTF-8 JSON with fields `version`, `url`, `ink` and `site`. The reader checks chunk boundaries, CRCs and version. A CRC detects accidental damage, not authorship. Only the recognised fields, text, HTTP(S) addresses and embedded JPEG, PNG or WebP pictures are used to regenerate the page with the bundled renderer. Extra HTML edits are not stored. This is not an arbitrary webpage archive. Preserve the original HTML when archiving.
 

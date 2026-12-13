@@ -27,8 +27,14 @@
   function website(value) {
     const raw = text(value);
     if (!raw) return '';
-    const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(raw) ? raw : 'https://' + raw);
-    if (!['http:','https:'].includes(url.protocol) || !url.hostname || url.username || url.password)
+    const hostWithPort=/^(?:localhost|[^\s/:?#]+\.[^\s/:?#]+):\d+(?:[/?#]|$)/i.test(raw);
+    const hasScheme=!hostWithPort&&/^[a-z][a-z\d+.-]*:/i.test(raw);
+    const address=hasScheme?raw:'https://'+raw;
+    // Some browsers accept whitespace in hostnames and turn it into an unusable %20.
+    const authority=address.replace(/^https?:\/\//i,'').split(/[/?#]/,1)[0];
+    if(!authority||/\s|%20/i.test(authority))throw new Error('Check the website address.');
+    const url = new URL(address);
+    if (!['http:','https:'].includes(url.protocol) || !url.hostname || /%20/i.test(url.hostname) || url.username || url.password)
       throw new Error('Use a public website address.');
     return url.href;
   }

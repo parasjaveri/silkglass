@@ -5,7 +5,6 @@
   const form=find('form'), inputs=form.elements, preview=find('iframe');
   const body=document.body, sections=['work','writing'];
   const fields=['name','bio','email','about','motion','type','colour','layout','scheme'];
-  if(location.protocol==='file:')find('.eclipse-demo').href='https://parasjaveri.github.io/silkglass/eclipse.html';
   const appearance=SilkglassEclipse.page(find('#studio-theme'),{mode:'system',onChange(mode){
     inputs.scheme.value=mode;changed=true;save();
     preview.contentWindow.postMessage({type:'silkglass-preview',mode},'*');
@@ -60,12 +59,7 @@
     return image;
   }
   const storageKey='silkglass-draft-1:'+location.pathname.replace(/studio\.html$/,'');
-  try{
-    const old=storageKey+'index.html';
-    if(!sessionStorage.getItem(storageKey)&&sessionStorage.getItem(old)){
-      sessionStorage.setItem(storageKey,sessionStorage.getItem(old));sessionStorage.removeItem(old);
-    }
-  }catch{}
+  const legacyKey=storageKey+'index.html';
   const val=el=>el.value.trim();
   const bytes=s=>new Blob([s]).size;
   const size=n=>n<1000000?Math.ceil(n/1000)+' KB':(n/1000000).toFixed(1)+' MB';
@@ -223,11 +217,15 @@
     find('#clear').hidden=false;
     const label=find('#local-state');
     try{
-      sessionStorage.setItem(storageKey,JSON.stringify({data:draft(),edited,card:options()}));
+      const json=JSON.stringify({data:draft(),edited,card:options()});
+      // Replace an old draft in place. Copying it first can double the storage needed.
+      const key=sessionStorage.getItem(storageKey)===null&&sessionStorage.getItem(legacyKey)!==null?legacyKey:storageKey;
+      sessionStorage.setItem(key,json);
+      if(key===storageKey)sessionStorage.removeItem(legacyKey);
       label.textContent='Draft saved in this tab';
     }catch{
-      try{sessionStorage.removeItem(storageKey)}catch{}
-      label.textContent='Draft not saved. Download before leaving.';
+      // A failed write is atomic. Keep the last good draft for recovery.
+      label.textContent='Latest edits not saved. Download before leaving.';
     }
   }
   function commit(section){
@@ -317,7 +315,6 @@
   };
   find('#switch').onclick=()=>switchView(!body.classList.contains('mobile-preview'));
   find('#mobile-card').onclick=()=>switchView(true);
-  matchMedia('(max-width:800px)').addEventListener('change',()=>switchView(false));
   const zoom=on=>{
     body.classList.toggle('large',on);
     find('#expand').firstChild.textContent=on?'Exit full screen ':'Full screen ';
@@ -325,6 +322,9 @@
     find('header').inert=on;
   };
   find('#expand').onclick=()=>zoom(!body.classList.contains('large'));
+  matchMedia('(max-width:800px)').addEventListener('change',()=>{
+    zoom(false);switchView(false);
+  });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){
       if(body.classList.contains('large'))zoom(false);
@@ -437,7 +437,7 @@
   find('#clear').onclick=()=>{
     if(!confirm('Clear the draft in this tab? Downloaded files will stay on your device.'))return;
     clearTimeout(timer);clearTimeout(saveTimer);
-    try{sessionStorage.removeItem(storageKey)}catch{}
+    try{sessionStorage.removeItem(storageKey);sessionStorage.removeItem(legacyKey)}catch{}
     changed=edited=paused=false;
     form.reset();populate({...example,name:'',email:'',bio:'',work:[],writing:[],about:'',layout:'signature'});
     find('#clear').hidden=true;
@@ -458,7 +458,7 @@
     }catch{tell('Choose a Silkglass HTML file up to 25 MB or an original Fold PNG up to 32 MB. Your draft is unchanged.')}
   };
   try{
-    const restored=JSON.parse(sessionStorage.getItem(storageKey));
+    const restored=JSON.parse(sessionStorage.getItem(storageKey)??sessionStorage.getItem(legacyKey));
     if(restored?.data){
       populate(restored.data,restored.card);
       edited=restored.edited;changed=true;

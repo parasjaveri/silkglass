@@ -20,7 +20,7 @@
 </head>
 <body>
 <script>if(location.hash.startsWith('#card'))document.body.classList.add('recipient')</script>
-<div id="sharedError" hidden><p role="alert"></p><a href="index.html">Open Fold</a></div>
+<div id="sharedError" hidden><p role="alert"></p><a href="#open">Open Fold</a></div>
 <header>
   <div class="brand"><svg viewBox="0 0 36 32" width="32" aria-hidden="true"><path d="M0 8 11 1v23L0 31zm12.6 0 11-7v23l-11 7zm12.6 0L36 1v23l-10.8 7z"/></svg><b>Fold</b><span>by Silkglass</span></div>
   <div class="menu"><button id="fold-theme" hidden></button><button id="explain">How it works</button><button id="open">Open file <svg viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></button></div>

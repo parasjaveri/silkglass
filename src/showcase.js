@@ -1,4 +1,5 @@
 const $=selector=>document.querySelector(selector);
+const release=/*version*/;
 const home=document.body.classList.contains('home');
 const parts=['eclipse','glide','ink'];
 const names=['Eclipse','Glide','Ink'];
@@ -78,22 +79,25 @@ function code(){
   }else{
     const install=document.createElement('button');
     install.type='button';install.textContent='Copy install command';
-    const command='npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.0.tgz';
+    const command='npm install https://parasjaveri.github.io/silkglass/releases/silkglass-'+release+'.tgz';
     install.onclick=async()=>{
       try{await navigator.clipboard.writeText(command);$('#copyStatus').textContent='Install command copied.'}
       catch{
-        const field=document.createElement('textarea');field.readOnly=true;field.value=command;
+        const field=setup.querySelector('textarea')||document.createElement('textarea');field.readOnly=true;field.value=command;
         field.setAttribute('aria-label','Install command');setup.append(field);field.focus();field.select();
       }
     };
-    setup.replaceChildren(install,' for Silkglass 1.4.0 from GitHub Pages. Run it, then save the component as a .jsx file.');
+    setup.replaceChildren(install,' for Silkglass '+release+' from GitHub Pages. Run it, then save the component as a .jsx file.');
   }
   if(!selected)setup.append(' Style your page with data-scheme.');
+  if(selected===1)setup.append(' Match the three links to the section IDs on your page.');
 }
-function update(){
+function update(keepSelection=false){
   const options=settings(),mode=options.mode;
   for(const [id,unit] of [['duration',' ms'],['width',' px'],['glass','%']])$('output[for='+id+']').value=$('#'+id).value+unit;
-  const dark=mode==='system'?matchMedia('(prefers-color-scheme:dark)').matches:mode==='dark';
+  const dark=keepSelection&&!selected&&preview?preview.dark:
+    mode==='system'?matchMedia('(prefers-color-scheme:dark)').matches:mode==='dark';
+  const active=keepSelection?[...surface.querySelectorAll('button')].findIndex(b=>b.hasAttribute('aria-current')):-1;
   preview?.destroy();surface.replaceChildren();surface.classList.remove('moon');
   if(!selected){
     const button=document.createElement('button');surface.append(button);
@@ -101,6 +105,7 @@ function update(){
   }else if(selected===1){
     const bar=document.createElement('div');bar.className='bar';
     bar.innerHTML='<button aria-current="true">Work</button><button>Writing</button><button>About</button>';
+    if(active>0){bar.firstElementChild.removeAttribute('aria-current');bar.children[active].setAttribute('aria-current','true')}
     surface.append(bar);preview=glide(bar,options);
   }else{
     const em=document.createElement('em');em.textContent='Silkglass';surface.append(em);
@@ -118,7 +123,7 @@ $('#use').onclick=()=>{
 $('#close').onclick=()=>dialog.close();
 dialog.onclose=()=>{preview?.destroy();preview=null;surface.replaceChildren()};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-$('#settings').oninput=()=>{durations[selected]=+$('#duration').value;update()};
+$('#settings').oninput=e=>{durations[selected]=+$('#duration').value;update(e.target.id!=='mode')};
 for(const button of document.querySelectorAll('#targets button'))button.onclick=()=>{
   $('#targets [aria-pressed=true]').setAttribute('aria-pressed','false');
   button.setAttribute('aria-pressed','true');target=button.textContent;code();

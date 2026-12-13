@@ -1,5 +1,5 @@
 FOLD BY SILKGLASS
-0.1.0-alpha.3
+0.1.0-alpha.4
 
 Extract this folder. Open Fold.html in a browser with JavaScript and click the orange card.
 
@@ -19,7 +19,7 @@ Online viewer
 https://parasjaveri.github.io/silkglass/fold/#open
 
 Silkglass editor
-https://parasjaveri.github.io/silkglass/
+https://parasjaveri.github.io/silkglass/studio.html
 
 Source and developer guide
 https://github.com/parasjaveri/silkglass/tree/main/fold

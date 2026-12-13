@@ -14,6 +14,12 @@ const read = html => JSON.parse(decodeURIComponent(html.match(/<meta name="silkg
 assert.equal(createSite(read(page)),page);
 assert.throws(()=>createSite({}));
 assert.equal(website('example.org/hello'),'https://example.org/hello');
+assert.equal(website('example.org:8443/hello'),'https://example.org:8443/hello');
+assert.equal(website('localhost:3000'),'https://localhost:3000/');
+assert.throws(()=>website('example.org:70000'));
+assert.throws(()=>website('https://bad link'));
+assert.throws(()=>website('example.org%20more'));
+assert.equal(website('example.org/my project'),'https://example.org/my%20project');
 assert.equal(website(''),'');
 assert.throws(()=>website('file:///tmp/letter'));
 const me=createSite({name:'A & B',bio:'Words <pictures>',motion:'plain',work:[{title:'Test',url:'example.org'}]});

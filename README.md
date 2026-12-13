@@ -4,10 +4,10 @@ Drag the sun into night. Slide a glass highlight across your navigation. Draw a 
 
 [**Try the components**](https://parasjaveri.github.io/silkglass/) · [**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**npm**](https://www.npmjs.com/package/silkglass)
 
-Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. For the CLI and all three components, install the exact 1.4.0 build from GitHub Pages. Older npm versions lack these components.
+Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. The direct install includes the CLI and all three components, with the same fixes as the live demos.
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.0.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.1.tgz
 npx silkglass add eclipse --dir demo
 ```
 
@@ -16,7 +16,7 @@ Open `demo/eclipse.html`. Keep the script and its MIT notice when you move it in
 | Component | Install name | What to connect |
 | --- | --- | --- |
 | [Eclipse](https://parasjaveri.github.io/silkglass/#eclipse) | `eclipse` | Set your theme colours using `[data-scheme="dark"]`. |
-| [Glide](https://parasjaveri.github.io/silkglass/#glide) | `glide` | Replace the sample links with real routes. Mark the active link with `aria-current="page"`. |
+| [Glide](https://parasjaveri.github.io/silkglass/#glide) | `glide` | Match the sample anchors to section IDs. For separate routes, remove `trackHash` and mark the active link with `aria-current="page"`. |
 | [Ink](https://parasjaveri.github.io/silkglass/#ink) | `ink` | Wrap short text in an inline block. Use `--ink-color` for the stroke and `replay()` to draw it again. |
 
 All three support reduced motion. Call `destroy()` on unmount. The [optional coding-agent skill](skills/silkglass/SKILL.md) covers integration in existing apps. Copy its `silkglass` folder into your project's `.agents/skills/` to use `$silkglass` in Codex.
@@ -88,7 +88,7 @@ The editor accepts JPEG, PNG and WebP project images up to 25 MB each. It makes 
 ## Use with Node
 
 ```sh
-npm install silkglass
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.1.tgz
 ```
 
 Save the following as `make.cjs` in a new folder, then run `node make.cjs`. The example refuses to overwrite an existing file.

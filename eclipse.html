@@ -37,7 +37,7 @@ header .links{gap:clamp(16px,2vw,38px)}
 header .links svg{display:block;width:23px}
 .bar,.step button{border-radius:999px;background:#fff2;box-shadow:inset 0 0 0 1px #ffffff95,0 1px 3px #37201320;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .bar{padding:5px;--glide-fill:linear-gradient(170deg,#fffc,#fff6)}
-header .bar{position:absolute!important;left:50%;transform:translateX(-50%)}
+header .bar{position:absolute;left:50%;transform:translateX(-50%)}
 .bar :is(a,button){text-decoration:none;padding:10px 24px;line-height:1.4}
 [data-night] .bar,[data-night] .step button{background:#1d191780;--glide-fill:linear-gradient(150deg,#ffffff40,#fff1);box-shadow:inset 0 0 0 1px #fff4}
 .exhibit{display:grid;grid-template-columns:43% 57%;width:86%;max-width:1720px;align-items:center;margin:130px auto}
@@ -150,7 +150,7 @@ footer #use{padding:12px 0}
 <script id="source-eclipse">/*! Silkglass Eclipse · MIT · Copyright (c) 2026 Paras Javeri */
 (function(root){
   'use strict';
-  const style="/* One glass surface, scaled by the width of its button. */\n.sg-eclipse{--sg-w:108px;position:relative;isolation:isolate;display:inline-block;flex:none;vertical-align:middle;box-sizing:border-box;appearance:none;margin:0;border:0;padding:0;width:var(--sg-w);height:calc(var(--sg-w)*.43);border-radius:100vmax;cursor:pointer;color:#241c16;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent;box-shadow:0 .085em .24em #1c100d1f,inset .02em .045em .1em #fff,inset -.04em -.06em .09em #fff9,inset .025em .05em .15em #35281e47;backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);-webkit-backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);font-size:calc(var(--sg-w)*.075);line-height:1;transition:background-color .65s,box-shadow .66s,color .55s}\n.sg-eclipse:focus-visible{outline:3px solid #5086ff;outline-offset:5px}\n.sg-eclipse::before,.sg-eclipse .sg-lens::before{z-index:1;content:\"\";position:absolute;inset:0;padding:max(1px,.045em);border-radius:inherit;background:linear-gradient(147deg,#fffc 4%,white 14%,#57463f5e 32%,#fff8 48%,#24191355 63%,white 81%,#efdbc582);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}\n.sg-eclipse .sg-lens{position:absolute;z-index:2;top:5%;left:3.3%;width:47%;height:90%;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(ellipse at 55% 80%,#fff2e182,transparent 70%),linear-gradient(153deg,#fff8,#b3a69c3a 27%,#96897f47 47%,#fff8 82%,#44383142);box-shadow:.23em .29em .49em -.115em #190d064d,.04em .05em .09em #33211359,inset .04em .09em .13em #fff,inset .09em .14em .19em #3f291e70,inset -.07em -.09em .135em #fff9ed,inset -.105em -.135em .28em #41200d61;transform:translateX(0);overflow:hidden;pointer-events:none}\n.sg-eclipse .sg-lens::before{z-index:1;background:linear-gradient(145deg,#fff 7%,#ffffffe6 15%,#56463730 41%,#ede7dc24 65%,white 85%,#ffdabf)}\n.sg-eclipse::after{position:absolute;inset:0;border-radius:inherit;content:\"\";background:linear-gradient(150deg,#f9e5ca25,#08070960 54%,#bb9b8230),radial-gradient(ellipse at 10% 100%,#b8a28e70,#171516ac 53%,#39363638);opacity:var(--night,0);pointer-events:none;z-index:-1}\n.sg-eclipse .sg-lens::after{content:\"\";position:absolute;inset:-10% -29%;background:linear-gradient(151deg,#fff9 4%,transparent 35% 58%,#fff9ea29 59%,#fff7e24d 69%,#fff4 71%,transparent 86%);transform:translateX(var(--glint,0%))}\n.sg-eclipse .sg-symbol{position:absolute;z-index:1;width:10.2%;height:auto;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;top:50%;transform:translate(-50%,-50%);opacity:.78;pointer-events:none}\n.sg-eclipse .sg-day{left:26.8%}.sg-eclipse .sg-night{left:73.2%}\n.sg-eclipse .sg-lens canvas{position:absolute;inset:0;margin:auto;z-index:2;width:67%;height:auto;aspect-ratio:1;max-width:none;pointer-events:none}\n.sg-eclipse[aria-checked=true]{color:#fffbf3;box-shadow:0 .08em .45em #0602027d,inset .02em .045em .13em #fff5,inset -.03em -.05em .125em #fff5,inset .025em .05em .15em #000b}\n.sg-eclipse[aria-checked=true] .sg-lens{background:radial-gradient(ellipse at 56% 80%,#ffecd122,transparent 74%),linear-gradient(158deg,#f3e4d461,#3e3a393e 25%,#0807095e 47%,#211d1a55 80%,#facfa844);box-shadow:.14em .2em .44em -.08em #0009,.03em .05em .11em #0008,inset .045em .09em .123em #fff9,inset .11em .16em .16em #110d0b99,inset -.06em -.07em .145em #fff5e3d1,inset -.11em -.15em .27em #5540326b}\n.sg-eclipse[aria-checked=true] .sg-lens{transform:translateX(98.72%)}\n.sg-eclipse .sg-sky{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(154deg,#ffffff4f,#b2a29235 49%,#fff9ee72),radial-gradient(ellipse at 65% 100%,#fff8e8,#c9c2bd80 65%,#ede7e080);opacity:calc(1 - var(--night,0))}\n.sg-eclipse[aria-checked=true] .sg-night,.sg-eclipse[aria-checked=false] .sg-day{opacity:0}\n.sg-eclipse:hover .sg-lens{filter:brightness(1.06)}\n.sg-eclipse{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}\n.sg-eclipse[data-dragging]{cursor:grabbing}\n.sg-eclipse .sg-lens::after,.sg-eclipse .sg-lens::before,.sg-eclipse::before{opacity:var(--sg-glass,1)}\n.sg-eclipse .sg-lens{background-color:rgb(255 245 230 / calc((1 - var(--sg-glass,1)) * .9))}\n.sg-eclipse[aria-checked=true] .sg-lens{background-color:rgb(32 29 28 / calc(1 - var(--sg-glass,1)))}\n@media(prefers-reduced-motion:reduce){.sg-eclipse{transition:none}}\n@media(forced-colors:active){.sg-eclipse,.sg-eclipse .sg-lens{outline:1px solid ButtonText}.sg-eclipse .sg-symbol{opacity:1!important}.sg-eclipse canvas{display:none}}";
+  const style="/* One glass surface, scaled by the width of its button. */\n.sg-eclipse{--sg-w:108px;position:relative;isolation:isolate;display:inline-block;flex:none;vertical-align:middle;box-sizing:border-box;appearance:none;margin:0;border:0;padding:0;width:var(--sg-w);height:calc(var(--sg-w)*.43);border-radius:100vmax;cursor:pointer;color:#241c16;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:transparent;box-shadow:0 .085em .24em #1c100d1f,inset .02em .045em .1em #fff,inset -.04em -.06em .09em #fff9,inset .025em .05em .15em #35281e47;backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);-webkit-backdrop-filter:blur(calc(var(--sg-w)*.046)) saturate(.83);font-size:calc(var(--sg-w)*.075);line-height:1;transition:background-color .65s,box-shadow .66s,color .55s}\n.sg-eclipse:focus-visible{outline:3px solid #5086ff;outline-offset:5px}\n.sg-eclipse::before,.sg-eclipse .sg-lens::before{z-index:1;content:\"\";position:absolute;inset:0;padding:max(1px,.045em);border-radius:inherit;background:linear-gradient(147deg,#fffc 4%,white 14%,#57463f5e 32%,#fff8 48%,#24191355 63%,white 81%,#efdbc582);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}\n.sg-eclipse .sg-lens{position:absolute;z-index:2;top:5%;left:3.3%;width:47%;height:90%;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(ellipse at 55% 80%,#fff2e182,transparent 70%),linear-gradient(153deg,#fff8,#b3a69c3a 27%,#96897f47 47%,#fff8 82%,#44383142);box-shadow:.23em .29em .49em -.115em #190d064d,.04em .05em .09em #33211359,inset .04em .09em .13em #fff,inset .09em .14em .19em #3f291e70,inset -.07em -.09em .135em #fff9ed,inset -.105em -.135em .28em #41200d61;transform:translateX(0);overflow:hidden;pointer-events:none}\n.sg-eclipse .sg-lens::before{z-index:1;background:linear-gradient(145deg,#fff 7%,#ffffffe6 15%,#56463730 41%,#ede7dc24 65%,white 85%,#ffdabf)}\n.sg-eclipse::after{position:absolute;inset:0;border-radius:inherit;content:\"\";background:linear-gradient(150deg,#f9e5ca25,#08070960 54%,#bb9b8230),radial-gradient(ellipse at 10% 100%,#b8a28e70,#171516ac 53%,#39363638);opacity:var(--night,0);pointer-events:none;z-index:-1}\n.sg-eclipse .sg-lens::after{content:\"\";position:absolute;inset:-10% -29%;background:linear-gradient(151deg,#fff9 4%,transparent 35% 58%,#fff9ea29 59%,#fff7e24d 69%,#fff4 71%,transparent 86%);transform:translateX(var(--glint,0%))}\n.sg-eclipse .sg-symbol{position:absolute;z-index:1;width:10.2%;height:auto;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;top:50%;transform:translate(-50%,-50%);opacity:.78;pointer-events:none}\n.sg-eclipse .sg-day{left:26.8%}.sg-eclipse .sg-night{left:73.2%}\n.sg-eclipse .sg-lens canvas{position:absolute;inset:0;margin:auto;z-index:2;width:67%;height:auto;aspect-ratio:1;max-width:none;pointer-events:none}\n.sg-eclipse[aria-checked=true]{color:#fffbf3;box-shadow:0 .08em .45em #0602027d,inset .02em .045em .13em #fff5,inset -.03em -.05em .125em #fff5,inset .025em .05em .15em #000b}\n.sg-eclipse[aria-checked=true] .sg-lens{background:radial-gradient(ellipse at 56% 80%,#ffecd122,transparent 74%),linear-gradient(158deg,#f3e4d461,#3e3a393e 25%,#0807095e 47%,#211d1a55 80%,#facfa844);box-shadow:.14em .2em .44em -.08em #0009,.03em .05em .11em #0008,inset .045em .09em .123em #fff9,inset .11em .16em .16em #110d0b99,inset -.06em -.07em .145em #fff5e3d1,inset -.11em -.15em .27em #5540326b}\n.sg-eclipse[aria-checked=true] .sg-lens{transform:translateX(98.72%)}\n.sg-eclipse .sg-sky{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(154deg,#ffffff4f,#b2a29235 49%,#fff9ee72),radial-gradient(ellipse at 65% 100%,#fff8e8,#c9c2bd80 65%,#ede7e080);opacity:calc(1 - var(--night,0))}\n.sg-eclipse[aria-checked=true] .sg-night,.sg-eclipse[aria-checked=false] .sg-day{opacity:0}\n.sg-eclipse:hover .sg-lens{filter:brightness(1.06)}\n.sg-eclipse{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}\n.sg-eclipse[data-dragging]{cursor:grabbing}\n.sg-eclipse[hidden]{display:none}\n.sg-eclipse .sg-lens::after,.sg-eclipse .sg-lens::before,.sg-eclipse::before{opacity:var(--sg-glass,1)}\n.sg-eclipse .sg-lens{background-color:rgb(255 245 230 / calc((1 - var(--sg-glass,1)) * .9))}\n.sg-eclipse[aria-checked=true] .sg-lens{background-color:rgb(32 29 28 / calc(1 - var(--sg-glass,1)))}\n@media(prefers-reduced-motion:reduce){.sg-eclipse{transition:none}}\n@media(forced-colors:active){.sg-eclipse,.sg-eclipse .sg-lens{outline:1px solid ButtonText}.sg-eclipse .sg-symbol{opacity:1!important}.sg-eclipse canvas{display:none}}";
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>(x=clamp(x),x*x*(3-2*x));
   // Draw the eclipse at a fixed resolution. Only the moving glyph is rasterized.
@@ -200,6 +200,10 @@ footer #use{padding:12px 0}
     g.restore();
   }
   function mount(el,{dark=false,width,duration=1180,glass=1,onChange=()=>{},onFrame=()=>{}}={}){
+    const originalNodes=[...el.childNodes];
+    const hadClass=el.classList.contains('sg-eclipse');
+    const attrs=['type','role','aria-label','aria-checked','title','hidden','data-dragging'].map(k=>[k,el.getAttribute(k)]);
+    const styles=['--sg-w','--sg-glass','--night'].map(k=>[k,el.style.getPropertyValue(k),el.style.getPropertyPriority(k)]);
     if(!document.getElementById('sg-eclipse-style')){
       const sheet=document.createElement('style');sheet.id='sg-eclipse-style';sheet.textContent=style;document.head.append(sheet);
     }
@@ -223,6 +227,8 @@ footer #use{padding:12px 0}
       paint(g,k);onFrame(k);
     }
     function set(value,animate=true){
+      if(events.signal.aborted)return;
+      if(drag?.active){swallow=true;drag=null;el.removeAttribute('data-dragging')}
       dark=!!value;
       cancelAnimationFrame(frame);
       el.setAttribute('aria-checked',String(dark));el.title=dark?'Switch to light mode':'Switch to dark mode';
@@ -279,9 +285,14 @@ footer #use{padding:12px 0}
     });
     set(dark,false);el.hidden=false;
     function destroy(){
-      cancelAnimationFrame(frame);events.abort();el.removeAttribute('data-dragging');
-      el.replaceChildren();el.hidden=true;el.classList.remove('sg-eclipse');
-      for(const name of ['--sg-w','--sg-glass','--night'])el.style.removeProperty(name);
+      if(events.signal.aborted)return;
+      cancelAnimationFrame(frame);events.abort();
+      if(drag&&el.hasPointerCapture(drag.id))el.releasePointerCapture(drag.id);
+      el.replaceChildren(...originalNodes);el.classList.toggle('sg-eclipse',hadClass);
+      for(const [name,value] of attrs){
+        if(value===null)el.removeAttribute(name);else el.setAttribute(name,value);
+      }
+      for(const [name,value,priority] of styles)el.style.setProperty(name,value,priority);
     }
     return {set,destroy,get dark(){return dark}};
   }
@@ -337,7 +348,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const html=target==='HTML';
     const attr=html?'id="sg-'+id+'"':'ref={ref}';
     const editor=html?'document.getElementById("sg-'+id+'")':'ref.current';
-    const settingsText=JSON.stringify(settings,null,2);
+    const settingsText=JSON.stringify(id==='glide'?{...settings,trackHash:true}:settings,null,2);
     const call='window.Silkglass'+name+(id==='eclipse'?'.page(':'.mount(')+editor+', '+settingsText+')';
     let css,markup;
     if(id==='eclipse'){
@@ -345,7 +356,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       markup='<button '+attr+' type="button" hidden></button>';
     }else if(id==='glide'){
       css='.sg-bar { display: inline-flex; padding: 5px; border-radius: 50px; background: #dedad6; --glide-fill: white }\n.sg-bar a { padding: 12px 20px; color: #211e1a; font: 500 16px system-ui; text-decoration: none }';
-      markup='<nav '+attr+' '+(html?'class':'className')+'="sg-bar">\n  <a href="/" aria-current="page">Work</a>\n  <a href="/writing">Writing</a>\n  <a href="/about">About</a>\n</nav>';
+      markup='<nav '+attr+' '+(html?'class':'className')+'="sg-bar">\n  <a href="#work" aria-current="location">Work</a>\n  <a href="#writing">Writing</a>\n  <a href="#about">About</a>\n</nav>';
     }else{
       css='.sg-signature { display: inline-block; font: italic 64px Georgia, serif; letter-spacing: -.07em; --ink-color: #f36623 }';
       markup='<em '+attr+' '+(html?'class':'className')+'="sg-signature">Silkglass</em>';
@@ -417,6 +428,7 @@ function renderCloth(){clearTimeout(resize);resize=setTimeout(silk,120)}
 window.addEventListener('resize',renderCloth);
 silk();
 const $=selector=>document.querySelector(selector);
+const release="1.4.1";
 const home=document.body.classList.contains('home');
 const parts=['eclipse','glide','ink'];
 const names=['Eclipse','Glide','Ink'];
@@ -496,22 +508,25 @@ function code(){
   }else{
     const install=document.createElement('button');
     install.type='button';install.textContent='Copy install command';
-    const command='npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.0.tgz';
+    const command='npm install https://parasjaveri.github.io/silkglass/releases/silkglass-'+release+'.tgz';
     install.onclick=async()=>{
       try{await navigator.clipboard.writeText(command);$('#copyStatus').textContent='Install command copied.'}
       catch{
-        const field=document.createElement('textarea');field.readOnly=true;field.value=command;
+        const field=setup.querySelector('textarea')||document.createElement('textarea');field.readOnly=true;field.value=command;
         field.setAttribute('aria-label','Install command');setup.append(field);field.focus();field.select();
       }
     };
-    setup.replaceChildren(install,' for Silkglass 1.4.0 from GitHub Pages. Run it, then save the component as a .jsx file.');
+    setup.replaceChildren(install,' for Silkglass '+release+' from GitHub Pages. Run it, then save the component as a .jsx file.');
   }
   if(!selected)setup.append(' Style your page with data-scheme.');
+  if(selected===1)setup.append(' Match the three links to the section IDs on your page.');
 }
-function update(){
+function update(keepSelection=false){
   const options=settings(),mode=options.mode;
   for(const [id,unit] of [['duration',' ms'],['width',' px'],['glass','%']])$('output[for='+id+']').value=$('#'+id).value+unit;
-  const dark=mode==='system'?matchMedia('(prefers-color-scheme:dark)').matches:mode==='dark';
+  const dark=keepSelection&&!selected&&preview?preview.dark:
+    mode==='system'?matchMedia('(prefers-color-scheme:dark)').matches:mode==='dark';
+  const active=keepSelection?[...surface.querySelectorAll('button')].findIndex(b=>b.hasAttribute('aria-current')):-1;
   preview?.destroy();surface.replaceChildren();surface.classList.remove('moon');
   if(!selected){
     const button=document.createElement('button');surface.append(button);
@@ -519,6 +534,7 @@ function update(){
   }else if(selected===1){
     const bar=document.createElement('div');bar.className='bar';
     bar.innerHTML='<button aria-current="true">Work</button><button>Writing</button><button>About</button>';
+    if(active>0){bar.firstElementChild.removeAttribute('aria-current');bar.children[active].setAttribute('aria-current','true')}
     surface.append(bar);preview=glide(bar,options);
   }else{
     const em=document.createElement('em');em.textContent='Silkglass';surface.append(em);
@@ -536,7 +552,7 @@ $('#use').onclick=()=>{
 $('#close').onclick=()=>dialog.close();
 dialog.onclose=()=>{preview?.destroy();preview=null;surface.replaceChildren()};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-$('#settings').oninput=()=>{durations[selected]=+$('#duration').value;update()};
+$('#settings').oninput=e=>{durations[selected]=+$('#duration').value;update(e.target.id!=='mode')};
 for(const button of document.querySelectorAll('#targets button'))button.onclick=()=>{
   $('#targets [aria-pressed=true]').setAttribute('aria-pressed','false');
   button.setAttribute('aria-pressed','true');target=button.textContent;code();

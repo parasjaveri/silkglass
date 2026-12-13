@@ -1,6 +1,6 @@
 {
   "name": "silkglass",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Interactive web components for HTML, React and Next.js. Try the Eclipse theme switch, Glide navigation, Ink signatures and an offline portfolio editor.",
   "author": {
     "name": "Paras Javeri",
@@ -40,6 +40,7 @@
     "ink.js",
     "skills/silkglass/SKILL.md",
     "fold/index.html",
+    "fold/media/Book-portfolio.png",
     "eclipse.js",
     "eclipse.html",
     "example.json",

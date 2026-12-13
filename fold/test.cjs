@@ -61,6 +61,11 @@ for(const scheme of ['light','dark']){
  assert.equal(reopened.url,'https://example.org/');
 }
 console.log('Day and night modes, animated HTML cover and QR restoration PASS');
+const metadata=encodeURIComponent(JSON.stringify({url:showcase.url,ink:showcase.ink,coverIndex:0,quick:true,websiteRow:true}));
+const htmlCard=fold.fromHTML(createSite(showcase.site).replace('</head>','<meta name="silkglass-card" content="'+metadata+'"></head>'));
+assert.deepEqual(fold.cardFields(htmlCard),fields);
+assert.deepEqual(htmlCard,showcase);
+assert.equal(fold.fromHTML(createSite(complex.site).replace('</head>','<meta name="silkglass-card" content="'+metadata+'"></head>')).quick,undefined);
 {
   const check=require('node:assert/strict');
   const {makeCard,cardLink,readLink}=require('./fold.js');

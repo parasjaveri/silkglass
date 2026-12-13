@@ -51,8 +51,8 @@ function animatedCard(html,card,front,middle){
       button.focus({preventScroll:true});
     }).catch(finish);
   }
-  const {ink,url,coverIndex}=card;
-  const metadata=encodeURIComponent(JSON.stringify({ink,url,coverIndex}));
+  const {ink,url,coverIndex,quick,websiteRow}=card;
+  const metadata=encodeURIComponent(JSON.stringify({ink,url,coverIndex,quick,websiteRow}));
   const body='<script type="text/plain" id="sg-art">'+front+'|'+middle+'<\/script>\n<script>('+play.toString()+')();<\/script>\n';
   return html.replace('</head>',()=>'<meta name="silkglass-card" content="'+metadata+'">\n</head>')
     .replace('</body>',()=>body+'</body>');
