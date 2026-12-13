@@ -29,6 +29,7 @@ addEventListener('hashchange',openComponent);
   <a class="logo" aria-label="Silkglass home" href="index.html"><svg width="39" height="40" aria-hidden="true" viewBox="0 0 54 50"><path d="M3 19C16 -9 36 47 51 15M3 25C16 -3 36 53 51 21M3 31C16 3 36 59 51 27M3 37C16 9 36 65 51 33"/></svg>Silkglass</a>
   <nav aria-label="Silkglass">
     <a aria-current="page" href="#start">Site editor</a>
+    <a href="resonance.html">Resonance</a>
     <a href="components.html">Components</a>
     <a href="guide.html">Guide</a>
   </nav>
@@ -54,6 +55,18 @@ addEventListener('hashchange',openComponent);
         <label><input type="radio" name="layout" value="journal"><span><svg viewBox="0 0 100 48" aria-hidden="true"><path d="M10 17h52M10 27h80M10 37h80M10 43h63"/><path stroke-width="5" d="M10 9h34"/></svg>Journal</span></label>
         <label><input type="radio" name="layout" value="gallery"><span><svg viewBox="0 0 100 48" aria-hidden="true"><path stroke-width="5" d="M9 8h33"/><path d="M64 9h26M9 44h19M52 44h19"/><path fill="currentColor" stroke="none" d="M9 16h39v23H9zM52 16h39v23H52z"/></svg>Gallery</span></label>
       </fieldset>
+      <details id="scene">
+        <summary>Scroll, 3D &amp; sound</summary>
+        <label>Project display<select name="story"><option value="">Follow layout</option><option value="cards">Scroll through cards</option></select></label>
+        <p class="story-note" hidden>Add a project under Work to see your cards.</p>
+        <p class="scene-note">Add a sculpture below your introduction. Scroll to reshape it or play the built-in score. Your visitors can open their own audio locally.</p>
+        <label>Interactive scene<select name="scene"><option value="">None</option><option value="resonance">Resonance</option></select></label>
+        <div id="scene-settings" hidden>
+          <label>Opening shape<select name="sceneShape"><option>Ember</option><option>Current</option><option>Iris</option></select></label>
+          <label>Depth <output id="depth-value">62%</output><input type="range" min="0" max="100" name="sceneDepth" value="62"></label>
+          <button class="scene-preview" type="button">Preview sculpture ↗</button>
+        </div>
+      </details>
       <label>What do you do?<textarea name="bio" rows="3" maxlength="320" placeholder="I design tools for readers and write about the small details that shape them."></textarea></label>
       <label>Contact email <span>Optional</span><input name="email" type="email" maxlength="160" placeholder="hello@example.com"></label>
       <details id="work"><summary>Work</summary><div class="items"></div><button type="button" class="add">+ Add project</button></details>
@@ -94,7 +107,7 @@ addEventListener('hashchange',openComponent);
       <button id="phone" aria-label="Phone preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button></div>
       <button id="expand">Full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V4h6m12 6V4h-6M3 14v6h6m12-6v6h-6"/></svg></button>
     </div>
-    <div class="frame"><iframe title="Personal website" sandbox="allow-scripts" src="about:blank"></iframe><button id="mobile-card" type="button" aria-label="Open full website preview"></button></div>
+    <div class="frame"><iframe title="Personal website" sandbox="allow-scripts allow-downloads" src="about:blank"></iframe><button id="mobile-card" type="button" aria-label="Open full website preview"></button></div>
     <div class="preview-info"><p class="hint">Type your name to replace the example.</p><a class="example-link" href="portfolio.html" target="_blank" rel="noopener">View example ↗</a><span id="size"></span></div>
   </section>
 </main>

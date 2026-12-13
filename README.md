@@ -19,6 +19,18 @@ When browser storage is available, the editor saves your draft in the current ta
 
 The editor accepts JPEG, PNG and WebP project images up to 25 MB each. It makes a JPEG copy on your device, up to 1,920 pixels on the long edge, with a white background for transparency. Keep your originals. The editor supports finished files up to 25 MB and 500 entries in total.
 
+## Scroll, 3D & sound
+
+[**Play Resonance**](https://parasjaveri.github.io/silkglass/resonance.html) · [**Try scroll cards**](https://parasjaveri.github.io/silkglass/story.html#work)
+
+[![Violet strands of light twisting into Iris in Resonance](https://parasjaveri.github.io/silkglass/assets/resonance.jpg)](https://parasjaveri.github.io/silkglass/resonance.html)
+
+Choose a shape, set **Depth**, then select **Add to my site**. The editor remembers that opening view when you download and reopen your HTML.
+
+Scroll through three luminous forms. Ember folds a ribbon of fire, Current sends a blue wave across the screen and Iris winds violet strands into a spiral. Drag to rotate, move Depth to change the folds or expand the artwork. Play the built-in score or choose a local audio file. Freeze a moment and save a 2400 × 1800 PNG.
+
+In the editor, open **Scroll, 3D & sound**. Choose **Resonance** to add the sculpture below your introduction. Choose **Scroll through cards** to give each project its own panel. Both settings travel with your HTML file. Your audio stays on your device and is never embedded. Visitors can play the original score or open their own file in a browser with Web Audio. Reduced motion keeps manual controls available.
+
 ## Components
 
 Drag the sun into night. Slide a glass highlight across your navigation. Draw a signature under your name. Each component works on its own, with no runtime dependencies.
@@ -26,7 +38,7 @@ Drag the sun into night. Slide a glass highlight across your navigation. Draw a 
 Choose **Get the code** to adjust the preview and copy HTML, React or Next.js code. **Download example** gives you a complete HTML file you can open offline. The direct install includes the CLI and all three components, with the same fixes as the live demos.
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.2.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.5.0.tgz
 npx silkglass add eclipse --dir demo
 ```
 
@@ -94,7 +106,7 @@ I built [my homepage](https://parasjaveri.com/) around a short introduction, a f
 ## Use with Node
 
 ```sh
-npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.4.2.tgz
+npm install https://parasjaveri.github.io/silkglass/releases/silkglass-1.5.0.tgz
 ```
 
 Save the following as `make.cjs` in a new folder, then run `node make.cjs`. The example refuses to overwrite an existing file.

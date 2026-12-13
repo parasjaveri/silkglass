@@ -3,6 +3,20 @@ const fs = require('node:fs');
 const {createSite,readSite,website} = require('../site.js');
 const sample=require('../example.json');
 const page=createSite(sample);
+assert.ok(!page.includes('id="resonance"'));
+for (const layout of ['signature','gallery','journal']) {
+  const html=createSite({...sample,layout,story:'cards',scene:'resonance'});
+  const model=readSite(html);
+  assert.equal(model.scene,'resonance');
+  assert.equal(model.story,'cards');
+  assert.equal(createSite(model),html);
+  assert.ok(html.includes('class="section story" id="work"'));
+  assert.ok(html.indexOf('class="hero"')<html.indexOf('id="resonance"'));
+  assert.ok(!html.includes('src="https:'));
+  const card=require('../fold/fold.js').fromHTML(html);
+  assert.equal(card.site.scene,'resonance');
+  assert.equal(card.site.story,'cards');
+}
 for(const [name,layout] of [['gallery','gallery'],['journal','journal'],['portfolio','signature']]){
   const example=fs.readFileSync(require.resolve('../'+name+'.html'),'utf8').trim();
   const data=readSite(example);

@@ -4,7 +4,7 @@
   const find=q=>document.querySelector(q);
   const form=find('form'), inputs=form.elements, preview=find('iframe');
   const body=document.body, sections=['work','writing'];
-  const fields=['name','bio','email','about','motion','type','colour','layout','scheme'];
+  const fields=['name','bio','email','about','motion','type','colour','layout','scheme','scene','story'];
   const appearance=SilkglassEclipse.page(find('#studio-theme'),{mode:'system',onChange(mode){
     inputs.scheme.value=mode;changed=true;save();
     preview.contentWindow.postMessage({type:'silkglass-preview',mode},'*');
@@ -188,6 +188,8 @@
   // Only validated, visible content is ever passed to the export.
   function draft(){
     const data=Object.fromEntries(fields.map(k=>[k,inputs[k].value]));
+    data.sceneShape=inputs.sceneShape.value;
+    data.sceneDepth=inputs.sceneDepth.valueAsNumber;
     data.glass=inputs.glass.value!=='solid';
     for(const key of sections){
       data[key]=Array.from(find('#'+key+' .items').children,row=>{
@@ -246,6 +248,8 @@
   }
   function populate(data,card={}){
     for(const key of fields)inputs[key].value=data[key]||'';
+    inputs.sceneShape.value=data.sceneShape||'Ember';
+    inputs.sceneDepth.value=data.sceneDepth??62;
     inputs.scheme.value=data.scheme||'system';
     appearance.set(inputs.scheme.value,false);
     inputs.glass.value=data.glass?'glass':'solid';
@@ -261,8 +265,9 @@
     status.replaceChildren();
   }
   function exampleSite(data){
-    const model={...example,colour:data.colour,motion:data.motion,type:data.type,glass:data.glass,layout:data.layout,scheme:data.scheme};
-    if(data.layout==='gallery'){
+    const model={...example,colour:data.colour,motion:data.motion,type:data.type,glass:data.glass,layout:data.layout,scheme:data.scheme,scene:data.scene,story:data.story};
+    model.sceneShape=data.sceneShape;model.sceneDepth=data.sceneDepth;
+    if(data.layout==='gallery'||data.story==='cards'){
       model.work=example.work.map((r,i)=>({...r,image:bookCover(i),alt:i?'Orange field guide with contour lines':'Ivory reading journal with a blue geometric fan'}));
     }
     return model;
@@ -281,15 +286,30 @@
     const doc=createSite(model);
     find('#size').textContent=size(bytes(doc));
     find('.example-link').href=model.layout==='signature'?'portfolio.html':model.layout+'.html';
-    find('.example-link').hidden=!sample;
-    const jump=['work','writing','about'].includes(section)?section:'top';
-    const bridge='function go(id,behavior){const el=document.getElementById(id);if(el)scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-92),behavior})}document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash){e.preventDefault();go(a.hash.slice(1),"auto")}if(e.target.closest("#motion"))parent.postMessage({paused:document.querySelector("#motion").getAttribute("aria-pressed")==="true"},"*")});go("'+jump+'","instant");'+(paused?'document.getElementById("motion")?.click();':'');
+    if(model.story==='cards')find('.example-link').href='story.html#work';
+    find('.example-link').hidden=!sample||!!model.scene;
+    find('.story-note').hidden=!model.story||!!model.work.length;
+    find('#scene-settings').hidden=!model.scene;
+    find('#depth-value').textContent=data.sceneDepth+'%';
+    const jump=section==='scene'&&model.scene?'resonance':['work','writing','about'].includes(section)?section:'top';
+    const bridge='function go(id,behavior){const el=document.getElementById(id);if(el)scrollTo({top:Math.max(0,scrollY+el.getBoundingClientRect().top-(id==="resonance"?0:92)),behavior})}document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hash){e.preventDefault();go(a.hash.slice(1),"auto")}if(e.target.closest("#motion"))parent.postMessage({paused:document.querySelector("#motion").getAttribute("aria-pressed")==="true"},"*")});go("'+jump+'","instant");'+(paused?'document.getElementById("motion")?.click();':'');
     preview.srcdoc=doc.replace('</head>','<style>*{animation:none!important}</style></head>')
       .replace(/href="(?:mailto:|https?:)[^"]*"/g,'aria-disabled="true" title="Links work in the downloaded site"')
       .replace('</body>','<script>'+bridge+'<\/script></body>');
   }
   window.addEventListener('message',e=>{
     if(e.source!==preview.contentWindow)return;
+    if(e.data?.type==='silkglass-resonance'&&inputs.scene.value==='resonance'){
+      const {key,value}=e.data;
+      if(key==='shape'&&['Ember','Current','Iris'].includes(value))inputs.sceneShape.value=value;
+      else if(key==='depth'&&Number.isInteger(value)&&value>=0&&value<=100){
+        inputs.sceneDepth.value=value;
+        find('#depth-value').textContent=value+'%';
+      }else return;
+      changed=true;
+      clearTimeout(saveTimer);
+      saveTimer=setTimeout(save,120);
+    }
     if(typeof e.data?.paused==='boolean')paused=e.data.paused;
     if(e.data?.type==='silkglass-appearance'&&['dark','light'].includes(e.data.mode)){
       inputs.scheme.value=e.data.mode;
@@ -301,12 +321,18 @@
     if(e.target.type==='file')return;
     e.target.setCustomValidity('');
     const section=e.target.closest('details')?.id;
-    const isStyle=section==='design'||e.target.name==='layout';
+    const isStyle=section==='design'||section==='scene'||e.target.name==='layout';
     if(e.target.name==='scheme')appearance.set(inputs.scheme.value);
     if(!isStyle)edited=true;
     changed=true;clearTimeout(timer);clearTimeout(saveTimer);
     saveTimer=setTimeout(save,120);
-    timer=setTimeout(()=>render(section),isStyle?0:160);
+    const destination=e.target.name==='story'?'work':section;
+    if(e.target===inputs.sceneDepth){
+      find('#depth-value').textContent=inputs.sceneDepth.value+'%';
+      timer=setTimeout(()=>render(mobile.matches?'':'scene'),165);
+      return;
+    }
+    timer=setTimeout(()=>render(section==='scene'&&mobile.matches?'':destination),isStyle?0:160);
   });
   window.addEventListener('pagehide',()=>{if(changed)save()});
   document.addEventListener('visibilitychange',()=>{if(changed&&document.hidden)save()});
@@ -319,6 +345,10 @@
   };
   find('#switch').onclick=()=>switchView(!body.classList.contains('mobile-preview'));
   find('#mobile-card').onclick=()=>switchView(true);
+  find('.scene-preview').onclick=()=>{
+    if(mobile.matches)switchView(true);
+    render('scene');
+  };
   const zoom=on=>{
     body.classList.toggle('large',on);
     find('#expand').firstChild.textContent=on?'Exit full screen ':'Full screen ';
@@ -470,5 +500,17 @@
       find('#local-state').textContent='Draft restored in this tab';
     }
   }catch{find('#local-state').textContent='Download before leaving.'}
-  render();
+  const sceneLink=location.hash.match(/^#resonance(?:\/(Ember|Current|Iris)\/(100|\d{1,2}))?$/);
+  if(sceneLink){
+    try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+    find('#scene').open=true;
+    inputs.scene.value='resonance';
+    if(sceneLink[1]){
+      inputs.sceneShape.value=sceneLink[1];
+      inputs.sceneDepth.value=sceneLink[2];
+    }
+    commit('design');
+    if(mobile.matches)switchView(true);
+    render('scene');
+  }else render();
 })();

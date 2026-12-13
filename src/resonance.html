@@ -1,0 +1,21 @@
+<section id="resonance" aria-label="Resonance, an interactive sound sculpture">
+  <div class="instrument">
+    <canvas tabindex="0" aria-label="Drag or use the arrow keys to turn the ribbons. Scroll to change shape."></canvas>
+    <div class="inscription"><span>Resonance</span><small>Drag to rotate · Scroll to reshape</small></div>
+    <button class="expand" type="button" aria-label="Expand artwork" aria-pressed="false" title="Expand artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    <div class="deck">
+      <div class="forms" role="group" aria-label="Shape">
+        <button type="button" aria-pressed="true">Ember</button><button type="button" aria-pressed="false">Current</button><button type="button" aria-pressed="false">Iris</button>
+      </div>
+      <label class="depth">Depth <input type="range" min="0" max="100" value="62" aria-label="Depth"><output>62%</output></label>
+      <div class="transport">
+        <button class="listen" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg><span>Play sound</span></button>
+        <label class="recording">Open audio<input type="file" accept="audio/*" aria-label="Open local audio"></label>
+        <button type="button" class="freeze" aria-pressed="false">Freeze</button>
+        <button type="button" class="still" title="Save artwork as PNG">Save PNG</button>
+      </div>
+    </div>
+    <div class="now"><span role="status">Original score · Audio stays on your device</span><button class="reset" hidden type="button">Use score</button></div>
+    <div class="travel" aria-hidden="true"></div>
+  </div>
+</section>

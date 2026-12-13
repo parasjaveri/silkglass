@@ -66,7 +66,7 @@
   }
   function simpleShape(site,modern){
     const photo=modern&&!!site.work[0]?.image;
-    return site.layout===(photo?'gallery':'signature')&&site.motion==='plain'&&site.type==='serif'&&site.colour==='ink'&&site.glass
+    return !site.scene&&!site.story&&site.layout===(photo?'gallery':'signature')&&site.motion==='plain'&&site.type==='serif'&&site.colour==='ink'&&site.glass
       &&!site.about&&(!site.email||modern)&&!site.writing.length&&site.work.length<=2
       &&site.work.every((r,i)=>(!r.image||(i===0&&photo))&&(!r.description||(i===0&&modern)));
   }

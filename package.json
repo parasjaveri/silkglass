@@ -1,7 +1,7 @@
 {
   "name": "silkglass",
-  "version": "1.4.2",
-  "description": "Make a personal website in your browser and download one editable HTML file. Includes three layouts, Fold postcards and components for HTML, React and Next.js.",
+  "version": "1.5.0",
+  "description": "Make an editable, single-file website with scroll-driven project cards, an optional 3D sound sculpture, three layouts and Fold postcards.",
   "author": {
     "name": "Paras Javeri",
     "url": "https://parasjaveri.com/"
@@ -34,6 +34,8 @@
   "files": [
     "index.html",
     "components.html",
+    "resonance.html",
+    "story.html",
     "guide.html",
     "studio.html",
     "cli.cjs",
@@ -59,6 +61,7 @@
     "assets/OFL.txt",
     "assets/portfolio.jpg",
     "assets/preview.jpg",
+    "assets/resonance.jpg",
     "player.js",
     "player.html",
     "assets/after-rain.mp3"

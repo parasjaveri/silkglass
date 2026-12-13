@@ -57,6 +57,14 @@
     const layout=['journal','gallery'].includes(data.layout)?data.layout:'signature';
     const sections = [];
     const settings = {name,bio:text(data.bio),about:text(data.about),email};
+    const scene=data.scene==='resonance';
+    if(scene){
+      settings.scene='resonance';
+      settings.sceneShape=['Ember','Current','Iris'].includes(data.sceneShape)?data.sceneShape:'Ember';
+      settings.sceneDepth=Number.isInteger(data.sceneDepth)?Math.min(100,Math.max(0,data.sceneDepth)):62;
+    }
+    const story=data.story==='cards';
+    if(story)settings.story='cards';
     for (const [key,label] of [['work','Work'],['writing','Writing']]) {
       settings[key]=[];
       const rows = (data[key] || []).filter(row=>text(row.title)).map((row,index)=>{
@@ -82,8 +90,8 @@
     if (about) sections.push({key:'about',label:'About',heading:'About me',body:'<p class="about">'+about+'</p>'});
     const links = sections.map(s=>href('#'+s.key,s.label));
     const contact = mail ? href(mail,'Get in touch '+arrow,'outward') : '';
-    const first = sections[0];
-    const actions = first ? href('#'+first.key,({work:'See my work',writing:'Read my writing',about:'About me'})[first.key]+arrow,'primary') : '';
+    const first = sections[0] || (scene ? {key:'resonance'} : null);
+    const actions = first ? href('#'+first.key,({work:'See my work',writing:'Read my writing',about:'About me',resonance:'Explore in 3D'})[first.key]+arrow,'primary') : '';
     const style = (data.type==='serif'?'book ':'')+(data.glass===false?'solid':'glass')+' '+layout+(!first?' brief':'');
     const desc = intro || about || escape(name);
     Object.assign(settings,{colour:palette,motion,glass:data.glass!==false,type:data.type==='serif'?'serif':'sans',layout});
@@ -100,7 +108,7 @@
       '<meta property="og:type" content="website">','<meta name="theme-color" content="'+(scheme==='dark'?'#111114':'#ffffff')+'">',
       '<meta name="silkglass" content="'+encodeURIComponent(JSON.stringify(settings))+'">',
       '<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111"/><text text-anchor="middle" x="32" y="42" font-size="29" font-family="Arial,sans-serif" fill="white">'+escape(initials)+'</text></svg>')+'">',
-      '<style>'+theme.css+'</style>','</head>',
+      '<style>'+theme.css+(scene?'\n'+theme.sceneCss:'')+(story?'\n'+theme.storyCss:'')+'</style>','</head>',
       '<body class="'+style+'" data-tone="'+palette+'" data-motion="'+motion+'">',
       first?'<a href="#main" class="skip">Skip to content</a>':'',
       first?'<header><nav aria-label="Main"><a class="monogram" href="#top" aria-label="Back to top">'+escape(initials)+'</a>'+links.join(' ')+(mail ? href(mail,'Email '+arrow,'outward') : '')+'</nav></header>':'',
@@ -109,10 +117,13 @@
       intro ? '<p dir="auto">'+intro+'</p>' : '',
       (actions || contact) && (layout==='signature'||!first) ? '<div class="actions">'+actions+contact+'</div>' : '',
       '</div>'+pause+'</section>',
-      ...sections.map(s=>'<section class="section" id="'+s.key+'"><h2>'+s.heading+'</h2>'+s.body+'</section>'),
+      ...(scene?[theme.scene.replace('id="resonance"','id="resonance" data-shape="'+settings.sceneShape+'" data-depth="'+settings.sceneDepth+'"')]:[]),
+      ...sections.map(s=>'<section class="section'+(story&&s.key==='work'?' story':'')+'" id="'+s.key+'"><h2>'+s.heading+'</h2>'+s.body+'</section>'),
       '</main>',first?'<footer>'+(mail?href(mail,escape(email)):escape(name))+' '+href('#top','Back to top '+arrow,'up')+'</footer>':'',
       '<script>'+theme.eclipse+'\nSilkglassEclipse.page(document.getElementById("appearance"),{mode:document.documentElement.dataset.scheme,key:window===window.top?"silkglass-view:"+location.pathname:""});<\/script>',
       motion==='plain' ? '' : '<script>'+theme.motion+'<\/script>',
+      ...(scene?['<script>'+theme.sceneScript+'<\/script>']:[]),
+      ...(story&&settings.work.length?['<script>'+theme.storyScript+'<\/script>']:[]),
       '<!--\n'+theme.licences+'\n-->','</body>','</html>',''
     ].join('\n');
   }

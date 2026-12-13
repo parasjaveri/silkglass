@@ -1,0 +1,64 @@
+#resonance{--accent-light:#ff8c48;position:relative;height:300svh;background:#09090e;color:#fffaf6;font:510 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.025em;isolation:isolate;scroll-margin:0;overflow-wrap:normal}
+#resonance *{box-sizing:border-box}
+#resonance .instrument{position:sticky;top:0;width:100%;height:100svh;min-height:355px;overflow:hidden}
+#resonance canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:pan-y pinch-zoom}
+#resonance canvas:active{cursor:grabbing}
+#resonance button,#resonance .recording{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;letter-spacing:inherit;font:inherit;color:inherit;white-space:nowrap;background:transparent;padding:0;cursor:pointer;position:relative}
+#resonance [hidden]{display:none}
+#resonance :focus-visible,#resonance .recording:focus-within{outline:2px solid var(--accent-light);outline-offset:3px}
+#resonance canvas:focus-visible{outline-offset:-4px}
+#resonance .inscription,#resonance .now{position:absolute;display:flex;align-items:center}
+#resonance .inscription{left:4%;top:4%;align-items:start;flex-direction:column;pointer-events:none}
+#resonance .inscription span{font-size:clamp(26px,3vw,50px);font-weight:540;letter-spacing:-.065em;line-height:1.1}
+#resonance .inscription small{font-size:13px;color:#c0bbc5;margin-top:7px;font-weight:440}
+#resonance .expand{width:44px;height:44px;position:absolute;top:4%;right:4%;border-radius:50%;border:1px solid #ffffff38;background:#17171cad}
+#resonance .expand svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none}
+#resonance .deck{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,34px);position:absolute;left:50%;bottom:6.4%;transform:translateX(-50%);color:#dddde6;font-size:14px;letter-spacing:-.018em}
+#resonance :is(.forms,.transport,.depth){display:flex;align-items:center;gap:1px}
+#resonance :is(.forms,.transport){border-radius:60px;background:#1a191dc9;border:1px solid #ffffff29;box-shadow:inset 0 1px 0 #ffffff0d,0 8px 26px #0002;backdrop-filter:blur(20px);padding:5px}
+#resonance .forms button,#resonance .transport :is(button,label){height:40px;padding:0 15px;border-radius:50px}
+#resonance .forms [aria-pressed=true]{background:#ffffff14;color:var(--accent-light);box-shadow:inset 0 0 0 1px #ffffff16}
+#resonance button:hover,#resonance .recording:hover{color:var(--accent-light)}
+#resonance .transport .listen{background:#fffaf5;color:#141315}
+#resonance .transport .listen:hover{background:var(--accent-light)}
+#resonance .freeze[aria-pressed=true]{color:var(--accent-light)}
+#resonance .listen svg{display:block;width:14px;height:14px;fill:currentColor;stroke:none}
+#resonance .recording{overflow:hidden}
+#resonance .recording input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#resonance .depth{gap:10px;font-size:13px}
+#resonance .depth input{width:clamp(80px,9vw,170px);height:34px;cursor:pointer;margin:0;accent-color:var(--accent-light)}
+#resonance output{font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+#resonance .now{bottom:2%;left:50%;transform:translateX(-50%);gap:9px;width:max-content;max-width:94%;font-size:12px;letter-spacing:-.01em;color:#aaa7b2;font-weight:440}
+#resonance .now span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#resonance .reset{text-decoration:underline;text-underline-offset:3px}
+#resonance .travel{position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--accent-light);transform:scaleX(var(--progress,0));transform-origin:left}
+body:has(#resonance.is-active) header{visibility:hidden}
+#resonance.immersive .instrument{position:fixed;inset:0;z-index:12;height:100dvh}
+#resonance.immersive :is(.inscription,.deck,.travel,.now){display:none}
+#resonance.immersive .expand{top:18px}
+html:has(#resonance.immersive){overflow:hidden}
+body:has(#resonance.immersive) nav{visibility:hidden}
+@media(max-width:990px){
+ #resonance .deck{width:100%;flex-wrap:wrap;gap:7px 20px;font-size:13px}
+ #resonance .transport{margin:0 max(0px,calc((100% - 460px)/2))}
+ #resonance .forms button,#resonance .transport :is(button,label){height:34px;padding:0 11px}
+}
+@media(max-width:540px){
+ #resonance .deck{flex-direction:column;gap:6px;bottom:5.5%}
+ #resonance .depth input{width:40vw}
+ #resonance .inscription small{font-size:12px}
+ #resonance .now{font-size:11px;bottom:1.6%}
+ #resonance .transport :is(button,label){padding-inline:clamp(6px,2.5vw,12px);font-size:clamp(11px,3.2vw,13px)}
+ #resonance .forms button{padding:0 17px}
+ #resonance .transport{margin:0}
+}
+@media(max-height:540px){
+ #resonance .deck{gap:3px 10px;bottom:5.4%;font-size:12px}
+ #resonance .forms button,#resonance .transport :is(button,label){height:28px;padding:0 8px}
+ #resonance .now{display:none}
+ #resonance .inscription span{font-size:22px}
+ #resonance .inscription small{display:none}
+}
+@media(max-width:335px){#resonance .transport :is(button,label){padding-inline:5px;font-size:11px}#resonance .listen svg{width:11px}}
+@media(prefers-reduced-motion:reduce){#resonance{height:auto}#resonance .travel,#resonance .freeze{display:none}}
+@media print{#resonance{display:none}}
