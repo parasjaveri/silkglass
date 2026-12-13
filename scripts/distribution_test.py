@@ -1,0 +1,92 @@
+"""Exercise the public audit with synthetic channel responses and the local release."""
+import base64
+import hashlib
+import json
+import unittest
+from unittest.mock import patch
+import distribution as d
+
+
+class Distribution(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.version = json.loads((d.ROOT / 'package.json').read_bytes())['version']
+        cls.tag = 'v' + cls.version
+        cls.tgz = (d.ROOT / f'releases/silkglass-{cls.version}.tgz').read_bytes()
+        cls.integrity = 'sha512-' + base64.b64encode(hashlib.sha512(cls.tgz).digest()).decode()
+        cls.archive = d.git('archive', cls.tag, '--', '.', ':(exclude)releases')
+        cls.source = d.unpack(cls.archive, 'tar')
+        cls.sha = d.git('rev-parse', cls.tag + '^{commit}').decode().strip()
+
+    def simulated(self, overrides=None, target=None):
+        archive_url = d.NPM + '/-/silkglass-' + self.version + '.tgz'
+        responses = {
+            d.API + '/commits/' + self.tag: json.dumps({'sha': self.sha}),
+            d.API + '/releases/latest': json.dumps({'tag_name': self.tag, 'draft': False, 'prerelease': False}),
+            d.NPM + '/latest': json.dumps({'name': 'silkglass', 'version': self.version, 'dist': {
+                'tarball': archive_url, 'integrity': self.integrity}}),
+            archive_url: self.tgz,
+            d.PERSONAL: f'<a href="{d.SITE}">Silkglass</a>'.encode(),
+            **(overrides or {}),
+        }
+
+        def fetch(url):
+            if url in responses:
+                return responses[url]
+            if not url.startswith(d.SITE):
+                raise AssertionError(url)
+            name = url[len(d.SITE):]
+            return (d.ROOT / (name + 'index.html' if not name or name.endswith('/') else name)).read_bytes()
+
+        def git(cmd, *args):
+            return self.archive if cmd == 'archive' else self.sha.encode()
+
+        with patch.object(d, 'git', git):
+            report = d.audit(target, fetch)
+        return {r['id']: r['status'] for r in report['channels']}
+
+    def test_every_channel_required_once(self):
+        rows = [dict(id=k, status='PASS') for k in d.CHANNELS]
+        self.assertEqual(d.verdict(rows), 'COMPLETE')
+        for incomplete in [[], rows[:-1], rows + rows[:1], rows[:-1] + rows[:1]]:
+            self.assertEqual(d.verdict(incomplete), 'INCOMPLETE')
+        for state in ['UNKNOWN', 'MISMATCH', 'MISSING', 'PENDING']:
+            self.assertEqual(d.verdict(rows[:-1] + [dict(rows[-1], status=state)]), 'INCOMPLETE')
+
+    def test_matching_main_package(self):
+        results = self.simulated()
+        for key in ('pages', 'media', 'npm', 'tag', 'release', 'zip', 'package', 'install', 'skill', 'fold'):
+            self.assertEqual(results[key], 'PASS', key)
+
+    def test_stale_channels_are_independent(self):
+        results = self.simulated({
+            d.API + '/releases/latest': '{"tag_name":"v0.0.1"}',
+            d.NPM + '/latest': '{"name":"silkglass","version":"0.0.1"}',
+            d.SITE + 'studio.html': b'old',
+            d.PERSONAL: f'<script>const a = \'<a href="{d.SITE}">\';</script>'.encode(),
+            d.SITE + f'releases/Silkglass-{self.version}.zip': b'incomplete',
+        }, 'v0.0.1')
+        for key in ('release', 'npm', 'pages', 'personal', 'target', 'zip'):
+            self.assertEqual(results[key], 'MISMATCH', key)
+        self.assertEqual(results['package'], 'PASS')
+
+    def test_tag_failure_cannot_pass_empty_media(self):
+        results = self.simulated({d.API + '/commits/' + self.tag: '{"sha":"wrong"}'})
+        self.assertEqual(results['tag'], 'MISMATCH')
+        self.assertEqual(results['media'], 'UNKNOWN')
+
+    def test_corrupt_integrity_and_stale_contents(self):
+        with self.assertRaises(d.Mismatch):
+            d.verify_package(self.tgz, self.source, 'silkglass', self.version, 'sha512-wrong')
+        with self.assertRaises(d.Mismatch):
+            d.verify_package(self.tgz, dict(self.source, **{'site.js': b'changed'}), 'silkglass', self.version)
+
+    def test_offline_bundle_cannot_drop_an_entry(self):
+        package = d.unpack(self.tgz, 'tar', 'package/')
+        package['new.js'] = b'new'
+        with self.assertRaises(d.Mismatch):
+            d.verify_offline((d.ROOT / f'releases/Silkglass-{self.version}.zip').read_bytes(), package)
+
+
+if __name__ == '__main__':
+    unittest.main()

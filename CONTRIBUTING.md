@@ -1,5 +1,22 @@
 # Contributing
 
+## Check distribution
+
+Use [Silkglass distribution audit](https://github.com/parasjaveri/silkglass/actions/workflows/distribution.yml) to check the current stable version on demand. The workflow also runs when a stable GitHub release is published. Pushing a tag alone does not create a GitHub release or trigger that event. For a Pages-only deployment, run the audit after Pages has finished deploying.
+
+From a clean checkout with the stable tag available, run these commands with Git and Python 3.10 or newer. The first runs offline. The second reads public endpoints without signing in.
+
+```sh
+python scripts/distribution_test.py
+python scripts/distribution.py
+```
+
+Open `dist/distribution/distribution.html` or download the **silkglass-distribution** artifact from Actions. Markdown and JSON are included. Use `--expected v1.5.0` to require a particular target, replacing the tag with the release under review. The check always evaluates the current package against its tag. It does not check out older releases.
+
+Exit code 2 means distribution is incomplete. Check each row before publishing a correction. A Git tag, the GitHub latest release, npm latest and the direct install are independent. The Fold developer package is compared with the viewer and renderer in the Silkglass tag, even when the separately versioned alpha is older. The audit never uploads a package, changes a tag or installs code from an archive.
+
+## Build and test
+
 Fold has its own package and build. In `fold/`, run `npm ci --ignore-scripts`, `npm run build` and `npm test`. Run the root build after changing Fold or the renderer. It synchronises the renderer, examples and embedded editor. Rebuild the downloadable ZIP with `python kit.py` after changing the viewer or example PNGs.
 
 Build the toggle from `src/eclipse.js`, `src/eclipse.css` and `src/eclipse-demo.html`. The component gallery uses the same template with `src/home.html`, `src/home.css`, `src/showcase.js`, `src/custom.*` and `src/examples.js`. Commit the generated `eclipse.js`, `eclipse.html`, `components.html`, `guide.html`, `index.html`, `studio.html` and Fold files. Run `python tests/showcase.py chromium firefox webkit` for drag, downloads and card links.

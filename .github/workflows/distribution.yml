@@ -1,0 +1,43 @@
+name: Silkglass distribution audit
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable tag to verify (blank uses the main package version)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check audit rules offline
+        run: python scripts/distribution_test.py
+      - name: Verify public distribution
+        if: ${{ !cancelled() }}
+        env:
+          EXPECTED: ${{ github.event.release.tag_name || inputs.tag }}
+        run: python scripts/distribution.py --expected "$EXPECTED"
+      - name: Keep reports even if distribution is incomplete
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: silkglass-distribution
+          path: dist/distribution/
+          if-no-files-found: warn
