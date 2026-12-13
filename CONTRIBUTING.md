@@ -2,7 +2,7 @@
 
 ## Check distribution
 
-Use [Silkglass distribution audit](https://github.com/parasjaveri/silkglass/actions/workflows/distribution.yml) to check the current stable version on demand. The workflow also runs when a stable GitHub release is published. Pushing a tag alone does not create a GitHub release or trigger that event. For a Pages-only deployment, run the audit after Pages has finished deploying.
+Use [Silkglass distribution audit](https://github.com/parasjaveri/silkglass/actions/workflows/distribution.yml) to check the current stable version on demand. It also runs on stable GitHub releases and changes to the audit itself on main. Pushing a tag alone does not create a GitHub release or trigger that event. For a Pages-only deployment, run the audit after Pages has finished deploying.
 
 From a clean checkout with the stable tag available, run these commands with Git and Python 3.10 or newer. The first runs offline. The second reads public endpoints without signing in.
 
