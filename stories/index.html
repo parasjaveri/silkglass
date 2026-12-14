@@ -134,7 +134,13 @@ dialog a{text-decoration:underline;text-underline-offset:3px}
  .reading article{bottom:72px}
  #create{height:44px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#agreement label{display:flex;align-items:flex-start;gap:10px;line-height:1.45;margin:14px 0 5px;cursor:pointer}
+#accept-terms{flex:none;width:20px;height:20px;accent-color:#006157;margin:1px 0}
+#agreement a:focus-visible,#accept-terms:focus-visible{outline-color:#006157}
+#report-link{position:fixed;z-index:4;right:14px;top:max(12px,env(safe-area-inset-top));color:white;background:#101617d9;border-radius:20px;padding:10px 13px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.hosted-site #report-link{top:0;right:6px;background:#0f1314;padding:8px 10px}</style>
 </head>
 <body class="loading">
 <div id="loading" role="status">Opening story…</div>
@@ -186,7 +192,10 @@ dialog a{text-decoration:underline;text-underline-offset:3px}
   <p id="summary"></p>
   <p>Upload an encrypted copy of these three photos, titles, captions and image descriptions for seven days. Photos may be compressed. Anyone with the full link can open and save a copy.</p>
   <p>Use My links in this browser to remove it early. Clearing browser data loses that control. Copies people saved stay with them.</p>
-  <button id="publish" class="solid wide">Upload & create link</button>
+  <div id="agreement" hidden>
+   <label><input type="checkbox" id="accept-terms" autocomplete="off"><span>I agree to the <a href="../terms.html" target="_blank" rel="noopener noreferrer">Terms of use</a> (v1.0) and confirm I have permission to share this content.</span></label>
+  </div>
+  <button id="publish" class="solid wide" disabled>Upload & create link</button>
   <button class="wide" id="offline">Download HTML instead</button>
  </div>
  <div id="complete" hidden>
@@ -199,7 +208,7 @@ dialog a{text-decoration:underline;text-underline-offset:3px}
  <p id="feedback" role="status"></p>
 </dialog>
 <dialog id="links"><button class="close" aria-label="Close">×</button><h2>My links</h2>
- <p>Links created in this browser. Deleting a link stops new visits. Saved copies still work.</p><div id="entries"></div></dialog>
+ <p>Links created in this browser. Deleting a link stops new visits. Saved copies still work. <a href="../terms.html" target="_blank" rel="noopener noreferrer">Terms of use</a></p><div id="entries"></div></dialog>
 <script id="payload" type="application/json">null</script>
 <script>//---------------------------------------------------------------------
 //
@@ -2800,13 +2809,26 @@ $('manage').onclick=()=>{
   $('links').showModal();
 };
 for(const button of document.querySelectorAll('dialog>.close'))button.onclick=()=>button.closest('dialog').close();
+// Approval is specific to the current upload. Never carry it across previews.
+let uploadAvailable=false;
+function reviewTerms(online){
+  uploadAvailable=online;
+  $('agreement').hidden=!online;
+  $('accept-terms').checked=false;
+  $('publish').hidden=!online;
+  $('publish').disabled=true;
+}
+function canPublish(){
+  return uploadAvailable && $('accept-terms').checked && !busy;
+}
+$('accept-terms').onchange=()=>{$('publish').disabled=!canPublish()};
 $('share').onclick=()=>{
   if(busy)return;
   $('consent').hidden=false;$('complete').hidden=true;$('feedback').textContent='';
   $('review').replaceChildren(...data.frames.map(image));
   $('summary').textContent=[data.title,...data.frames.map(f=>f.heading)].filter(Boolean).join(' · ')||'3 photos';
   const online=location.origin===origin&&storeLinks(historyList());
-  $('publish').hidden=!online;
+  reviewTerms(online);
   if(!online){
     $('feedback').textContent='For links, allow browser storage and open your saved HTML in ';
     const link=element('a','Silkglass Stories ↗');link.href=home;link.target='_blank';link.rel='noopener';
@@ -2843,7 +2865,8 @@ async function readLink(hash){
   return decoded.site?{site:decoded.site}:parse(decoded);
 }
 $('publish').onclick=async()=>{
-  if(busy)return;
+  if(!canPublish())return;
+  $('accept-terms').disabled=true;
   busy=true;$('publish').disabled=true;$('feedback').textContent='Preparing your link…';
   const dialog=$('sharing');
   const lock=e=>e.preventDefault();
@@ -2872,7 +2895,9 @@ $('publish').onclick=async()=>{
     result(item);
   }catch(err){$('feedback').textContent=err.message+' Check My links before retrying.'}
   finally{
-    busy=false;$('publish').disabled=false;dialog.removeEventListener('cancel',lock);
+    busy=false;$('accept-terms').disabled=false;
+    $('accept-terms').checked=false;$('publish').disabled=true;
+    dialog.removeEventListener('cancel',lock);
     dialog.querySelector('.close').disabled=false;$('offline').disabled=false;
   }
 };
@@ -2892,11 +2917,20 @@ function shareSite(){
       site.work.length+' projects',site.writing.length+' articles'].filter(Boolean).join(' · ');
     $('summary').nextElementSibling.textContent='Upload an encrypted copy of the whole site, including contact details, text, links and photos. Images may be compressed. Anyone with the link can view and save it for seven days.';
     $('summary').nextElementSibling.nextElementSibling.textContent='To remove it early, open Photo Stories → My links in this browser. Clearing browser data loses this control.';
-    $('publish').disabled=!storeLinks(historyList());
-    if($('publish').disabled)$('feedback').textContent='Enable local storage to keep your link controls.';
+    const available=location.origin===origin&&storeLinks(historyList());
+    reviewTerms(available);
+    if(!available)$('feedback').textContent='Use the hosted editor and enable browser storage to keep your link controls.';
     $('sharing').showModal();
   });
   parent.postMessage({type:'ready-share'},origin);
+}
+function reportLink(){
+  const link=element('a','Terms & report');
+  link.href='../terms.html#contact';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.id='report-link';
+  return link;
 }
 async function showSite(model){
   for(const src of ['../assets/theme.js','../site.js']){
@@ -2908,10 +2942,12 @@ async function showSite(model){
   const frame=document.createElement('iframe');
   frame.title='Shared Silkglass website';
   frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads');
-  frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:white';
+  frame.style.cssText='position:fixed;inset:36px 0 0;width:100%;height:calc(100% - 36px);border:0;background:white';
   frame.srcdoc=SilkglassSite.createSite(model);
   document.title=String(model.name)+' · Silkglass';
-  document.body.replaceChildren(frame);
+  // Keep the reporting link outside the shared, sandboxed page.
+  document.body.classList.add('hosted-site');
+  document.body.replaceChildren(reportLink(),frame);
 }
 async function start(){
   if(location.hash==='#site')return shareSite();
@@ -2920,6 +2956,7 @@ async function start(){
     if(shared){
       data=await readLink(location.hash);
       if(data.site)return await showSite(data.site);
+      document.body.append(reportLink());
     }
     else if(saved)data=parse(JSON.parse($('payload').textContent));
     else if(location.hash!=='#preview'){

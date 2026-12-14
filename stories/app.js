@@ -300,13 +300,26 @@ $('manage').onclick=()=>{
   $('links').showModal();
 };
 for(const button of document.querySelectorAll('dialog>.close'))button.onclick=()=>button.closest('dialog').close();
+// Approval is specific to the current upload. Never carry it across previews.
+let uploadAvailable=false;
+function reviewTerms(online){
+  uploadAvailable=online;
+  $('agreement').hidden=!online;
+  $('accept-terms').checked=false;
+  $('publish').hidden=!online;
+  $('publish').disabled=true;
+}
+function canPublish(){
+  return uploadAvailable && $('accept-terms').checked && !busy;
+}
+$('accept-terms').onchange=()=>{$('publish').disabled=!canPublish()};
 $('share').onclick=()=>{
   if(busy)return;
   $('consent').hidden=false;$('complete').hidden=true;$('feedback').textContent='';
   $('review').replaceChildren(...data.frames.map(image));
   $('summary').textContent=[data.title,...data.frames.map(f=>f.heading)].filter(Boolean).join(' · ')||'3 photos';
   const online=location.origin===origin&&storeLinks(historyList());
-  $('publish').hidden=!online;
+  reviewTerms(online);
   if(!online){
     $('feedback').textContent='For links, allow browser storage and open your saved HTML in ';
     const link=element('a','Silkglass Stories ↗');link.href=home;link.target='_blank';link.rel='noopener';
@@ -343,7 +356,8 @@ async function readLink(hash){
   return decoded.site?{site:decoded.site}:parse(decoded);
 }
 $('publish').onclick=async()=>{
-  if(busy)return;
+  if(!canPublish())return;
+  $('accept-terms').disabled=true;
   busy=true;$('publish').disabled=true;$('feedback').textContent='Preparing your link…';
   const dialog=$('sharing');
   const lock=e=>e.preventDefault();
@@ -372,7 +386,9 @@ $('publish').onclick=async()=>{
     result(item);
   }catch(err){$('feedback').textContent=err.message+' Check My links before retrying.'}
   finally{
-    busy=false;$('publish').disabled=false;dialog.removeEventListener('cancel',lock);
+    busy=false;$('accept-terms').disabled=false;
+    $('accept-terms').checked=false;$('publish').disabled=true;
+    dialog.removeEventListener('cancel',lock);
     dialog.querySelector('.close').disabled=false;$('offline').disabled=false;
   }
 };
@@ -392,11 +408,20 @@ function shareSite(){
       site.work.length+' projects',site.writing.length+' articles'].filter(Boolean).join(' · ');
     $('summary').nextElementSibling.textContent='Upload an encrypted copy of the whole site, including contact details, text, links and photos. Images may be compressed. Anyone with the link can view and save it for seven days.';
     $('summary').nextElementSibling.nextElementSibling.textContent='To remove it early, open Photo Stories → My links in this browser. Clearing browser data loses this control.';
-    $('publish').disabled=!storeLinks(historyList());
-    if($('publish').disabled)$('feedback').textContent='Enable local storage to keep your link controls.';
+    const available=location.origin===origin&&storeLinks(historyList());
+    reviewTerms(available);
+    if(!available)$('feedback').textContent='Use the hosted editor and enable browser storage to keep your link controls.';
     $('sharing').showModal();
   });
   parent.postMessage({type:'ready-share'},origin);
+}
+function reportLink(){
+  const link=element('a','Terms & report');
+  link.href='../terms.html#contact';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.id='report-link';
+  return link;
 }
 async function showSite(model){
   for(const src of ['../assets/theme.js','../site.js']){
@@ -408,10 +433,12 @@ async function showSite(model){
   const frame=document.createElement('iframe');
   frame.title='Shared Silkglass website';
   frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads');
-  frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:white';
+  frame.style.cssText='position:fixed;inset:36px 0 0;width:100%;height:calc(100% - 36px);border:0;background:white';
   frame.srcdoc=SilkglassSite.createSite(model);
   document.title=String(model.name)+' · Silkglass';
-  document.body.replaceChildren(frame);
+  // Keep the reporting link outside the shared, sandboxed page.
+  document.body.classList.add('hosted-site');
+  document.body.replaceChildren(reportLink(),frame);
 }
 async function start(){
   if(location.hash==='#site')return shareSite();
@@ -420,6 +447,7 @@ async function start(){
     if(shared){
       data=await readLink(location.hash);
       if(data.site)return await showSite(data.site);
+      document.body.append(reportLink());
     }
     else if(saved)data=parse(JSON.parse($('payload').textContent));
     else if(location.hash!=='#preview'){

@@ -63,7 +63,10 @@
   <p id="summary"></p>
   <p>Upload an encrypted copy of these three photos, titles, captions and image descriptions for seven days. Photos may be compressed. Anyone with the full link can open and save a copy.</p>
   <p>Use My links in this browser to remove it early. Clearing browser data loses that control. Copies people saved stay with them.</p>
-  <button id="publish" class="solid wide">Upload & create link</button>
+  <div id="agreement" hidden>
+   <label><input type="checkbox" id="accept-terms" autocomplete="off"><span>I agree to the <a href="../terms.html" target="_blank" rel="noopener noreferrer">Terms of use</a> (v1.0) and confirm I have permission to share this content.</span></label>
+  </div>
+  <button id="publish" class="solid wide" disabled>Upload & create link</button>
   <button class="wide" id="offline">Download HTML instead</button>
  </div>
  <div id="complete" hidden>
@@ -76,7 +79,7 @@
  <p id="feedback" role="status"></p>
 </dialog>
 <dialog id="links"><button class="close" aria-label="Close">×</button><h2>My links</h2>
- <p>Links created in this browser. Deleting a link stops new visits. Saved copies still work.</p><div id="entries"></div></dialog>
+ <p>Links created in this browser. Deleting a link stops new visits. Saved copies still work. <a href="../terms.html" target="_blank" rel="noopener noreferrer">Terms of use</a></p><div id="entries"></div></dialog>
 <script id="payload" type="application/json">null</script>
 <script>/*qr*/</script>
 <script>/*app*/</script>

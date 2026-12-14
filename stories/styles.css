@@ -121,3 +121,9 @@ dialog a{text-decoration:underline;text-underline-offset:3px}
  #create{height:44px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#agreement label{display:flex;align-items:flex-start;gap:10px;line-height:1.45;margin:14px 0 5px;cursor:pointer}
+#accept-terms{flex:none;width:20px;height:20px;accent-color:#006157;margin:1px 0}
+#agreement a:focus-visible,#accept-terms:focus-visible{outline-color:#006157}
+#report-link{position:fixed;z-index:4;right:14px;top:max(12px,env(safe-area-inset-top));color:white;background:#101617d9;border-radius:20px;padding:10px 13px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.hosted-site #report-link{top:0;right:6px;background:#0f1314;padding:8px 10px}

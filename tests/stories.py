@@ -93,8 +93,21 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     offline.close()
     p.set_input_files('#project',path)
     p.click('#share')
+    p.check('#accept-terms')
+    p.click('#sharing .close')
+    p.click('#share')
     assert not uploads
     def publish(f):
+        expect(f.locator('#accept-terms')).not_to_be_checked()
+        expect(f.locator('#agreement a')).to_have_attribute('href','../terms.html')
+        expect(f.locator('#publish')).to_be_disabled()
+        count=len(uploads)
+        f.locator('#accept-terms').check()
+        expect(f.locator('#publish')).to_be_enabled()
+        f.locator('#accept-terms').uncheck()
+        expect(f.locator('#publish')).to_be_disabled()
+        assert len(uploads)==count
+        f.locator('#accept-terms').check()
         f.locator('#publish').click()
         expect(f.locator('#complete')).to_be_visible(timeout=120000 if remote else 12000)
         expect(f.locator('#qr svg')).to_be_visible()
@@ -114,6 +127,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
         r=visit(url,390)
         expect(r.locator('h1')).to_have_text('The summit',timeout=60000)
         expect(r.locator('#create')).to_be_hidden()
+        expect(r.locator('#report-link')).to_have_attribute('href','../terms.html#contact')
         expect(r.locator('section img')).to_have_count(3)
         r.wait_for_function('Array.from(document.images).every(i=>i.naturalWidth>0)')
         for width in [320,390,768,1440]:
@@ -139,6 +153,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
         site=r.frame_locator('iframe')
         expect(site.locator('h1')).to_contain_text('Gallery sample',timeout=60000)
         expect(site.locator('#work img')).to_have_count(2)
+        expect(r.locator('#report-link')).to_have_attribute('href','../terms.html#contact')
         r.close()
     finally:revoke(url)
     assert not errors,errors
