@@ -25,6 +25,12 @@ PERSONAL = 'https://parasjaveri.com/'
 REPO = 'https://github.com/parasjaveri/silkglass'
 API = 'https://api.github.com/repos/parasjaveri/silkglass'
 NPM = 'https://registry.npmjs.org/silkglass'
+# The 1.6.1 downloads predate the hosted consent UI. Pin only those Pages
+# documents to their reviewed deployment. Never use this for package files.
+PAGES_REVISIONS = {
+    'v1.6.1': ('41835e16d89ece30bf1b11db562f4ee5f6250db1',
+               frozenset({'index.html', 'studio.html', 'guide.html', 'terms.html', 'stories/index.html'})),
+}
 CHANNELS = {
     'stories': 'Photo stories and sharing service',
     'target': 'Release target', 'tag': 'GitHub tag', 'release': 'GitHub latest release',
@@ -217,6 +223,8 @@ def audit(expected=None, fetch=get):
         compare(files, unpack(read(tgz), 'tar', 'package/'))
         return f'{version} · SHA-512 verified · {len(files)} files match direct install'
 
+    site_sha, site_files = PAGES_REVISIONS.get(tag, (None, frozenset()))
+
     def live(paths):
         if not source:
             raise LookupError('Tagged checkout unavailable')
@@ -225,11 +233,15 @@ def audit(expected=None, fetch=get):
         def one(path):
             body = fetch(SITE + path)
             name = path + 'index.html' if not path or path.endswith('/') else path
-            return body == read(name) == source[name]
+            expected_body = git('show', f'{site_sha}:{name}') if name in site_files else source[name]
+            return body == read(name) == expected_body
         with ThreadPoolExecutor(5) as pool:
             stale = [name or '/' for name, ok in zip(paths, pool.map(one, paths)) if not ok]
-        require(not stale, 'Live, checkout or tag differs at ' + ', '.join(stale[:6]))
-        return f'{len(paths)} public files match this checkout and {tag}'
+        require(not stale, 'Live, checkout or reference differs at ' + ', '.join(stale[:6]))
+        reference = tag
+        if site_files.intersection(paths):
+            reference += ' with hosted pages at ' + site_sha[:12]
+        return f'{len(paths)} public files match this checkout and {reference}'
 
     def instructions():
         readme = read('README.md').decode()
@@ -314,17 +326,18 @@ def audit(expected=None, fetch=get):
         return 'Links to the Silkglass editor'
 
     def stories():
-        live(['stories/', 'stories/index.html', 'stories/samples.js',
+        detail = live(['stories/', 'stories/index.html', 'stories/samples.js',
               'stories/0.jpg', 'stories/1.jpg', 'stories/2.jpg'])
         require(fetch('https://silkglass-stories.parasjaveri.workers.dev/health') == b'Stories v1',
                 'Unexpected sharing service response')
-        return 'Editor, offline samples and photos match the tag · service reachable'
+        return detail + ' · service reachable'
 
     check('target', REPO + '/blob/main/package.json', target)
     check('tag', REPO + '/tree/' + tag, verify_tag)
     check('release', REPO + '/releases/latest', latest)
     check('npm', 'https://www.npmjs.com/package/silkglass', npm)
-    check('pages', SITE, lambda: live([''] + sorted(n for n in source if '/' not in n and n.endswith('.html'))))
+    pages = (set(source) | site_files)
+    check('pages', SITE, lambda: live([''] + sorted(n for n in pages if '/' not in n and n.endswith('.html'))))
     check('media', SITE + 'components.html', lambda: live(sorted(n for n in source
           if n.startswith('assets/') or ('/' not in n and n.endswith(('.css', '.js'))))))
     check('install', SITE + 'guide.html', instructions)

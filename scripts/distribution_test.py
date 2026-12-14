@@ -50,7 +50,11 @@ class Distribution(unittest.TestCase):
             name = url[len(d.SITE):]
             return (d.ROOT / (name + 'index.html' if not name or name.endswith('/') else name)).read_bytes()
 
+        real_git = d.git
+
         def git(cmd, *args):
+            if cmd == 'show' and not args[0].startswith('refs/tags/'):
+                return real_git(cmd, *args)
             if cmd == 'show':
                 return (d.ROOT / args[0].split(':', 1)[1]).read_bytes()
             if cmd == 'archive':
@@ -73,6 +77,26 @@ class Distribution(unittest.TestCase):
         results = self.simulated()
         for key in d.CHANNELS:
             self.assertEqual(results[key], 'PASS', key)
+
+    def test_hosted_pages_and_downloads_have_separate_references(self):
+        # Stale documents fail even when every release attachment is correct.
+        results = self.simulated({d.SITE + 'terms.html': b'out of date',
+                                  d.SITE + 'stories/index.html': b'no consent'})
+        self.assertEqual(results['pages'], 'MISMATCH')
+        self.assertEqual(results['stories'], 'MISMATCH')
+        for key in ('package', 'npm', 'zip'):
+            self.assertEqual(results[key], 'PASS')
+
+    def test_live_and_checkout_drift_cannot_replace_the_pinned_site(self):
+        original = d.Path.read_bytes
+
+        def drift(path):
+            if path == d.ROOT / 'stories/index.html':
+                return b'unapproved revision'
+            return original(path)
+
+        with patch.object(d.Path, 'read_bytes', drift):
+            self.assertEqual(self.simulated()['stories'], 'MISMATCH')
 
     def test_stale_stories_cannot_pass(self):
         results = self.simulated({d.SITE + 'stories/': b'old'})
