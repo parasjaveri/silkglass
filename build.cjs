@@ -94,4 +94,16 @@ const editor=read('src/editor.html')
   .replace('/* studio actions */',()=>read('src/editor.js'));
 // Keep the original studio URL usable offline, with the same editor and draft.
 write('studio.html',editor);
-write('index.html',read('src/waves.html').replaceAll('{{version}}',version));
+// The component showcase is home. Keep the standalone editor and its existing draft key.
+write('index.html',showcase(true)
+  .replace('rel="canonical" href="https://parasjaveri.github.io/silkglass/components.html"', 'rel="canonical" href="https://parasjaveri.github.io/silkglass/"')
+  .replace('</head>',`<script>
+    function routeEditor() {
+      if (/^#(?:resonance(?:[/].*)?|start)$/.test(location.hash)) {
+        location.replace('studio.html' + location.search + location.hash);
+      }
+    }
+    routeEditor();
+    addEventListener('hashchange', routeEditor);
+  </script>
+</head>`));

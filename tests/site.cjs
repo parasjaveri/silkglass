@@ -76,13 +76,15 @@ delete legacy.layout;
 assert.equal(createSite(legacy),page);
 console.log('PASS · HTML, links, empty sections, embedded font, licences, layout order, image round-trip and reopening');
 
-// The homepage and editor must remain distinct after rebuilding.
+// Keep the interactive component gallery on the homepage after every rebuild.
 {
   const home=fs.readFileSync('index.html','utf8');
-  assert.match(home,/id="hero-wave" layout="hero" palette="ink"/);
-  assert.match(home,/href="studio.html"/);
-  assert.ok(fs.readFileSync('studio.html','utf8').includes('silkglass-draft-1:'));
-  for(const file of ['demo.css','demo.js','silkglass.js','controls.js','player.js']){
-    assert.ok(home.includes('"'+file+'"') && require('../package.json').files.includes(file),file);
+  for(const id of ['eclipse','glide','ink']){
+    assert.ok(home.includes('href="#'+id+'"') && home.includes('id="source-'+id+'"'),id);
   }
+  for(const link of ['studio.html','fold/index.html','guide.html']){
+    assert.ok(home.includes('href="'+link+'"'),link);
+  }
+  assert.ok(home.includes('id="cloth"'));
+  assert.ok(fs.readFileSync('studio.html','utf8').includes('silkglass-draft-1:'));
 }
