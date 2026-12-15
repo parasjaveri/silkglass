@@ -28,8 +28,8 @@ NPM = 'https://registry.npmjs.org/silkglass'
 # The 1.6.1 downloads predate the hosted consent UI. Pin only those Pages
 # documents to their reviewed deployment. Never use this for package files.
 PAGES_REVISIONS = {
-    # The monochrome homepage and editor canonical URL shipped after 1.6.2.
-    'v1.6.2': ('ae2630521353b176360450ac23bc00571e8a03ee',
+    # The interactive component homepage and editor canonical URL shipped after 1.6.2.
+    'v1.6.2': ('41944e9f641e31295eb12388d46154008be6491d',
                frozenset({'index.html', 'studio.html'})),
     'v1.6.1': ('41835e16d89ece30bf1b11db562f4ee5f6250db1',
                frozenset({'index.html', 'studio.html', 'guide.html', 'terms.html', 'stories/index.html'})),
