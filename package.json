@@ -64,6 +64,8 @@
     "assets/theme.js",
     "silkglass.js",
     "silkglass.css",
+    "demo.css",
+    "demo.js",
     "controls.js",
     "portfolio.html",
     "gallery.html",

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silkglass · Animated waves and liquid glass for your website</title>
+  <meta name="description" content="Drag the glass and watch the waves bend. Copy the effect or start with a complete portfolio template. Free and open source.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Silkglass · Animated waves and liquid glass for your website">
+  <meta property="og:description" content="Drag the glass and watch the waves bend. Copy the effect or start with a complete portfolio template. Free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://parasjaveri.github.io/silkglass/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Silkglass, a lens bending a ribbon of fine black lines">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parasjaveri.github.io/silkglass/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="silkglass.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="silkglass.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="demo.js"></script>
+  <script>
+    function openLegacyLink() {
+      const hash = location.hash;
+      if (/^#(resonance(?:\/.*)?|start)$/.test(hash)) location.replace('studio.html' + location.search + hash);
+      if (['#eclipse','#glide','#ink'].includes(hash)) location.replace('components.html' + hash);
+    }
+    openLegacyLink();
+    addEventListener('hashchange', openLegacyLink);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="logo" href="#top" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 54 50"><path pathLength="1" d="M3 19 C16 -9 36 47 51 15"/><path pathLength="1" d="M3 25 C16 -3 36 53 51 21"/><path pathLength="1" d="M3 31 C16 3 36 59 51 27"/><path pathLength="1" d="M3 37 C16 9 36 65 51 33"/></svg></a>
+    <nav class="links" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="studio.html">Editor</a><a href="stories/index.html">Stories</a><a href="components.html">Components</a><a href="guide.html">Guide</a></nav>
+    <a class="source link" href="https://github.com/parasjaveri/silkglass" aria-label="GitHub repository">GitHub <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <silk-glass id="hero-wave" layout="hero" palette="ink" shape="none" aria-hidden="true"></silk-glass>
+      <div class="intro wrap">
+        <h1 id="title">Silk<span class="signed">glass<svg aria-hidden="true" viewBox="0 0 250 28" preserveAspectRatio="none"><path pathLength="1" d="M2 23C48 7 152 0 246 8C218 8 184 12 162 17"/></svg></span></h1>
+        <p>Give your website a moving backdrop that leaves room for the words.</p>
+        <p class="note">One script. <a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE">MIT licensed.</a></p>
+        <div class="actions">
+          <a class="btn" href="#playground">Try the glass <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="link" href="studio.html">Open editor <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <button class="icon playback" aria-controls="hero-wave" aria-label="Pause waves" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button>
+    </section>
+    <section class="wrap section lab" id="playground" aria-labelledby="try">
+      <div class="row">
+        <h2 id="try">Drag the glass. <span>Watch the waves bend.</span></h2>
+        <button class="link reset" id="reset"><svg class="reset" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg> Reset</button>
+      </div>
+      <div class="stage">
+        <silk-glass id="sample" palette="ink" shape="circle" size="184" y=".655"></silk-glass>
+        <button class="icon playback" aria-controls="sample" aria-label="Pause waves" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="play" d="M7 4l12 8-12 8Z"/></svg></button>
+      </div>
+      <div class="options">
+        <div class="pair">
+          <fieldset><legend>Colour</legend><div class="swatches">
+            <label title="Ink"><input type="radio" name="palette" value="ink" aria-label="Ink" checked><span style="--swatch:#111217"></span></label><label title="Cobalt"><input type="radio" name="palette" value="cobalt" aria-label="Cobalt" ><span style="--swatch:#1f55ef"></span></label><label title="Iris"><input type="radio" name="palette" value="iris" aria-label="Iris" ><span style="--swatch:#8842e9"></span></label><label title="Ember"><input type="radio" name="palette" value="ember" aria-label="Ember" ><span style="--swatch:#f45120"></span></label>
+          </div></fieldset>
+          <label class="select">Glass
+            <select id="shape"><option value="circle">Circle</option><option value="pill">Pill</option><option value="square">Square</option><option value="none">Off</option></select>
+          </label>
+        </div>
+        <label class="slider">Bend <output for="strength">100%</output>
+          <input type="range" id="strength" min="0" max="150" step="5" value="100">
+        </label>
+        <label class="slider">Speed <output for="speed">1×</output>
+          <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1">
+        </label>
+        <button id="copy" class="btn">Copy HTML <svg class="copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg></button>
+      </div>
+      <p class="tip" id="tip">Move the lens with a finger, mouse or arrow keys. Click it to return it to the centre.</p>
+      <details id="source">
+        <summary><h3>See your HTML</h3></summary>
+        <pre><code id="snippet"></code></pre>
+      </details>
+      <p class="feedback" role="status"></p>
+    </section>
+    <section id="player" class="wrap section player-section" aria-labelledby="listen">
+      <div class="row"><h2 id="listen">Drag the glass to seek.</h2>
+        <a href="player.html" class="link">Open player <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <silk-player src="assets/after-rain.mp3" track="After Rain" artist="Silkglass original">
+        <a href="assets/after-rain.mp3">Listen to After Rain</a>
+      </silk-player>
+      <div class="row player-caption">
+        <p>Try the original track or open a song from your device. Your file stays in your browser.</p>
+        <button type="button" class="btn" id="copy-player">Copy player HTML <svg class="copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v-2"/></svg></button>
+      </div>
+      <details class="player-code"><summary><h3>See the player code</h3></summary><pre><code id="player-html">&lt;script defer src="https://cdn.jsdelivr.net/npm/silkglass@1.1.0/player.js"&gt;&lt;/script&gt;
+&lt;silk-player&gt;&lt;/silk-player&gt;</code></pre></details>
+    </section>
+    <section class="wrap section split" id="template">
+      <div><h2>Start with a portfolio.</h2>
+      <p class="copy">Put your name, work and writing on one page. The waves fade behind your words.</p>
+      <div class="actions"><a href="portfolio.html" class="btn">View template <svg class="right" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <a class="link" href="https://parasjaveri.github.io/silkglass/releases/Silkglass-{{version}}.zip">Download ZIP <svg class="download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></div></div>
+      <a class="example" href="portfolio.html" aria-label="Preview the portfolio template"><img src="assets/portfolio.jpg" width="1280" height="820" alt="Noa Ellis portfolio layout with ink waves and an animated underline" loading="lazy"></a>
+    </section>
+    <section class="wrap section split" id="guide">
+      <h2>Use it on your site.</h2>
+      <div class="instructions">
+        <h3>Just the wave and lens</h3>
+        <p class="copy">Choose a colour and a shape in the <a href="#playground" class="inline">playground</a>. Copy the HTML into your page where you want the wave to appear.</p>
+        <h3>The whole layout</h3>
+        <p class="copy">Open the <a class="inline" href="studio.html">site editor</a>, add your work and download one HTML file. Reopen it in the editor to make changes.</p>
+        <h3>How the glass works</h3>
+        <p class="copy">The lens reads the moving lines under its rim and bends them inwards. Only the waves pass through the glass, so the text stays sharp.</p>
+        <p class="copy"><a class="link" href="guide.html">Read the full guide <svg class="out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap rail">
+    <span>Made by <a href="https://parasjaveri.com/">Paras Javeri</a></span>
+    <span><a href="https://github.com/parasjaveri/silkglass/blob/main/LICENSE">MIT licence</a><a href="terms.html">Terms</a><a href="#top" class="link">Back to top <svg class="up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></span>
+  </footer>
+</body>
+</html>

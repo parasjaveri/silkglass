@@ -2,7 +2,7 @@
 
 Make a personal website in your browser. Type your name to replace Noa Ellis in the live preview. Add your work, choose a layout and download one HTML file. Open it in Silkglass to edit it again.
 
-[**Make your site**](https://parasjaveri.github.io/silkglass/) · [**See a finished site**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Components**](https://parasjaveri.github.io/silkglass/components.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**Guide & downloads**](https://parasjaveri.github.io/silkglass/guide.html)
+[**Make your site**](https://parasjaveri.github.io/silkglass/studio.html) · [**See a finished site**](https://parasjaveri.github.io/silkglass/portfolio.html) · [**Components**](https://parasjaveri.github.io/silkglass/components.html) · [**Fold a postcard**](https://parasjaveri.github.io/silkglass/fold/) · [**Guide & downloads**](https://parasjaveri.github.io/silkglass/guide.html)
 
 [![Noa Ellis’s finished homepage with a signature underline and an animated silk background](https://parasjaveri.github.io/silkglass/assets/portfolio.jpg)](https://parasjaveri.github.io/silkglass/)
 

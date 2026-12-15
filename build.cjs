@@ -94,4 +94,4 @@ const editor=read('src/editor.html')
   .replace('/* studio actions */',()=>read('src/editor.js'));
 // Keep the original studio URL usable offline, with the same editor and draft.
 write('studio.html',editor);
-write('index.html',editor);
+write('index.html',read('src/waves.html').replaceAll('{{version}}',version));

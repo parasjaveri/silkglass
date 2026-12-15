@@ -75,3 +75,14 @@ const legacy=read(page);
 delete legacy.layout;
 assert.equal(createSite(legacy),page);
 console.log('PASS · HTML, links, empty sections, embedded font, licences, layout order, image round-trip and reopening');
+
+// The homepage and editor must remain distinct after rebuilding.
+{
+  const home=fs.readFileSync('index.html','utf8');
+  assert.match(home,/id="hero-wave" layout="hero" palette="ink"/);
+  assert.match(home,/href="studio.html"/);
+  assert.ok(fs.readFileSync('studio.html','utf8').includes('silkglass-draft-1:'));
+  for(const file of ['demo.css','demo.js','silkglass.js','controls.js','player.js']){
+    assert.ok(home.includes('"'+file+'"') && require('../package.json').files.includes(file),file);
+  }
+}
