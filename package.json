@@ -1,6 +1,6 @@
 {
   "name": "silkglass",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Turn three photos into a scrollable story or create an editable website. Save one HTML file, share a seven-day link or build a Fold postcard.",
   "author": {
     "name": "Paras Javeri",
@@ -33,6 +33,7 @@
   "sideEffects": true,
   "files": [
     "index.html",
+    "terms.html",
     "components.html",
     "resonance.html",
     "story.html",

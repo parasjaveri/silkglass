@@ -3434,11 +3434,11 @@ function foldPaper(rendered,change,scope=document){
 const studio=(async()=>{
   const $=q=>document.querySelector(q);
   const {createSite,website}=SilkglassSite,{pack,unpack,fromHTML,clean,cardFields,makeCard}=SilkglassFold;
-  const sample={name:'Paras Javeri',bio:'I build open-source tools for people who make things.',work:[
-    {title:'Silkglass',url:'https://parasjaveri.github.io/silkglass/',description:'Build a personal website and take it with you in a single HTML file.'},
-    {title:'FlawGate',url:'https://parasjaveri.github.io/flawgate/',description:'Check the numbers in a quote and find gaps in a draft before sending it.'}
+  const sample={name:'Noa Ellis',bio:'I design tools for readers and write about the small details that shape them.',work:[
+    {title:'Margin',description:'A reading app that opens a book at the last sentence you touched, even when you switch screens.'},
+    {title:'The pocket library',description:'A set of field guides for people getting to know their neighbourhood on foot.'}
   ],writing:[],layout:'gallery',type:'serif',colour:'ember',motion:'plain',glass:false};
-  let data=clean({site:sample,url:'https://parasjaveri.com/'}),siteHTML=createSite(data.site);
+  let data=clean({site:sample,url:''}),siteHTML=createSite(data.site);
   let origin='example',version=0,png,notice,loadID=0,hasOpened=false;
   const embedded=document.body.classList.contains('embedded');
   // Do not expose the preview until its card and its website agree.

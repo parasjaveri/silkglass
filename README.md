@@ -148,9 +148,9 @@ Use `layout` to choose `signature` (default), `journal` or `gallery`. A work ite
 
 ## Work offline
 
-Download and extract the [Silkglass 1.6.1 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.6.1.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
+Download and extract the [Silkglass 1.6.2 offline kit](https://parasjaveri.github.io/silkglass/releases/Silkglass-1.6.2.zip). Open `index.html` for the editor or `components.html` to try the components. Choose **Open file** in the editor and select [Signature](portfolio.html), [Journal](journal.html) or [Gallery](gallery.html).
 
-For a pinned installation, download the [1.6.1 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.6.1.tgz) and run `npm install ./silkglass-1.6.1.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
+For a pinned installation, download the [1.6.2 npm archive](https://parasjaveri.github.io/silkglass/releases/silkglass-1.6.2.tgz) and run `npm install ./silkglass-1.6.2.tgz` in that folder. The editor is at `node_modules/silkglass/studio.html`. To rebuild the examples from [example.json](example.json), follow the [contributing guide](https://github.com/parasjaveri/silkglass/blob/main/CONTRIBUTING.md).
 
 ## Existing components
 
